@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartBricks: Radwa Ahmad, Senior Product Designer</title>
+<meta name="description" content="Radwa Ahmad, Senior Product Designer. SmartBricks case studies: onboarding redesign and designing with AI.">
+<link rel="preload" href="assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .badge-wrap { display: grid; place-items: center; perspective: 1000px; }
+  .lanyard { width: 4px; height: 90px; background: linear-gradient(var(--accent), transparent 120%); margin: 0 auto; transition: background-color var(--t-theme); }
+  .badge {
+    width: min(280px, 70vw); aspect-ratio: 5 / 7; border-radius: 26px; padding: 26px;
+    background: var(--ink-2); color: #f4f3f0; border: 1px solid rgba(255,255,255,.12);
+    display: grid; align-content: space-between; transform-origin: 50% -90px;
+    animation: swing 5s ease-in-out infinite; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); cursor: grab;
+    background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 14px 14px;
+  }
+  .badge:active { cursor: grabbing; }
+  .badge__avatar { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font-size: 1.9rem; font-weight: 700; background: var(--lime); color: var(--ink); }
+  .badge h3 { font-size: 1.5rem; margin-top: 16px; }
+  .badge small { display: block; color: #a5a3ad; margin-top: 6px; font-size: .85rem; }
+  .badge footer { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: #a5a3ad; border-top: 1px solid rgba(255,255,255,.12); padding-top: 14px; }
+  @keyframes swing { 0%,100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
+  .cs-card { display: grid; text-decoration: none; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: transform .5s var(--ease-spring), background-color var(--t-theme); }
+  .cs-card:hover { transform: translateY(-8px) rotate(-.4deg); }
+  .cs-card__media { aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; background: var(--violet); position: relative; }
+  .cs-card__media--lime { background: var(--lime); }
+  .cs-card__media img { height: 88%; width: auto; border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.45); transition: transform .6s var(--ease); }
+  .cs-card:hover .cs-card__media img { transform: translateY(-10px) scale(1.04); }
+  .cs-card__body { padding: clamp(22px, 3vw, 32px); display: grid; gap: 10px; }
+  .cs-card__body p { color: var(--text-muted); }
+</style>
+</head>
+<body data-theme="dark">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand__mark">RA</span>Radwa Ahmad</a>
+  <div class="header-actions">
+    <a class="btn" href="https://www.linkedin.com/in/radwaahmadawad/"><span class="btn__label">LinkedIn</span> ↗</a>
+    <button class="btn btn--accent" id="presentBtn" aria-pressed="false" title="Presentation mode (P)">▶ <span class="btn__label">Present</span> <kbd>P</kbd></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="chapter hero" data-theme="dark">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Selected work · SmartBricks</span>
+      <h1 class="reveal" style="margin-top:18px">Making AI real-estate investing feel <em>simple</em></h1>
+      <div class="hero__meta reveal" data-delay="1">
+        <p class="lead">I was the sole Senior Product Designer at SmartBricks, an AI-powered property investment platform for the UAE and UK. I built the design system from scratch and redesigned the core B2C journeys.</p>
+        <div class="chips"><span class="chip chip--accent">Dec 2025 – Nov 2026</span><span class="chip">B2C · Web app</span><span class="chip">Design system</span><span class="chip">AI-assisted workflow</span></div>
+      </div>
+    </div>
+    <div class="badge-wrap reveal" data-delay="2">
+      <div>
+        <div class="lanyard" aria-hidden="true"></div>
+        <div class="badge" role="img" aria-label="Name badge: Radwa Ahmad, Senior Product Designer">
+          <div><div class="badge__avatar">RA</div><h3>Radwa Ahmad</h3><small>Senior Product Designer</small></div>
+          <footer>Product design · AI</footer>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" data-theme="light" id="work">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">Two case studies</span>
+      <h2 class="reveal">Pick a <em>story</em></h2>
+    </div>
+    <div class="grid-2">
+      <a class="cs-card reveal" href="work/smartbricks-onboarding.html">
+        <div class="cs-card__media"><img src="assets/img/smartbricks/onboarding/new-01-who-are-you.png" alt="" loading="lazy"></div>
+        <div class="cs-card__body"><span class="eyebrow">B2C · Onboarding</span><h3>From an 18-question chat to a <em>5-step</em> start</h3><p>14× completed onboardings. Abandonment from 66% to under 20%.</p></div>
+      </a>
+      <a class="cs-card reveal" data-delay="1" href="work/smartbricks-ai.html">
+        <div class="cs-card__media cs-card__media--lime"><img src="assets/img/smartbricks/explore/card-after.png" alt="" loading="lazy"></div>
+        <div class="cs-card__body"><span class="eyebrow">AI · Workflow</span><h3>Designing with <em>AI</em>, without becoming an executor</h3><p>Claude, PostHog and AI prototypes across SmartBricks features, and what it changed for the team.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer"><div class="wrap"><span>© 2026 Radwa Ahmad</span><span><a href="https://www.linkedin.com/in/radwaahmadawad/">LinkedIn</a> · <a href="https://www.behance.net/radwaahmad">Behance</a></span></div></footer>
+<div class="present-hud"><button data-prev aria-label="Previous">←</button><span data-hud-count>1 / 1</span><button data-next aria-label="Next">→</button></div>
+<div class="notes-panel" id="notesPanel" hidden></div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

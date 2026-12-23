@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartBricks Onboarding: Radwa Ahmad</title>
+<meta name="description" content="Case study: redesigning SmartBricks onboarding from an 18-question chat into a 5-step, two-path flow. 14x more completed onboardings.">
+<link rel="preload" href="../assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-theme="dark">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Radwa Ahmad: back to SmartBricks project"><span class="brand__mark">RA</span>Radwa Ahmad</a>
+  <div class="header-actions">
+    <a class="btn" href="smartbricks-ai.html"><span class="btn__label">AI case study</span><span aria-hidden="true">→</span></a>
+    <button class="btn btn--accent" id="presentBtn" aria-pressed="false" title="Presentation mode (P)">▶ <span class="btn__label">Present</span> <kbd>P</kbd></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 01 HERO -->
+<section class="chapter hero" data-theme="dark" id="top">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">SmartBricks · B2C onboarding</span>
+      <h1 class="reveal" style="margin-top:18px">From an 18-question chat to a <em>5-step</em> start</h1>
+      <div class="hero__meta reveal" data-delay="1">
+        <p class="lead">I redesigned the first thing every investor sees on SmartBricks, an AI real-estate investment platform for the UAE and UK. It became a short, two-path flow that gets people into the product fast.</p>
+        <div class="hero__role">
+          <span><b>Role</b> Sole Senior Product Designer</span>
+          <span><b>Team</b> PMs · Engineering · Leadership</span>
+          <span><b>Platform</b> Web app</span>
+        </div>
+        <div class="chips">
+          <span class="chip chip--accent"><span data-count="14">14</span>× completed onboardings</span>
+          <span class="chip">Abandonment 66% → under 20%</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__visual" data-tilt-host>
+      <div class="blob" aria-hidden="true"></div>
+      <div class="phone tilt reveal" data-delay="2">
+        <img src="../assets/img/smartbricks/onboarding/new-01-who-are-you.png" alt="New onboarding first screen: Who are you? Individual investor or Institutional investor" width="430" height="932">
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Tell this one as "the first impression decides everything".</li>
+    <li>I was the only senior designer, so I owned it end to end: research, flows, UI, design system, hand-off.</li>
+    <li>The headline result: 20 → 287 completed onboardings (Dec 2025 → Feb 2026), 14x.</li>
+  </ul></aside>
+</section>
+
+<!-- 02 CONTEXT -->
+<section class="chapter" data-theme="light" id="context">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">01 · Context</span>
+      <h2 class="reveal">The first screen was a <em>chat</em> nobody finished</h2>
+      <p class="lead reveal" data-delay="1">The original onboarding was a third-party "AI Advisor" chat. It asked investors 18 questions one by one, while their property matches stayed blurred behind a "Matching score" bar.</p>
+    </div>
+    <div class="grid-2">
+      <figure class="card reveal" style="margin:0">
+        <img src="../assets/img/smartbricks/onboarding/old-01-chat-start.png" alt="Old onboarding: AI Advisor chat asking question 1 of 18, How experienced are you with real estate investing?" loading="lazy" style="border-radius:14px">
+        <figcaption><b>Question 1 of 18.</b> <span class="muted">Chat bubbles, one question at a time, with "Skip for now" always visible.</span></figcaption>
+      </figure>
+      <figure class="card reveal" data-delay="1" style="margin:0">
+        <img src="../assets/img/smartbricks/onboarding/old-18-of-18-questions.png" alt="Old onboarding: question 18 of 18 with blurred property cards and a 90% matching score" loading="lazy" style="border-radius:14px">
+        <figcaption><b>Question 18 of 18.</b> <span class="muted">Matches stay blurred ("Complete onboarding to get better score") until the very end.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Walk through the old flow quickly. The screens speak for themselves.</li>
+    <li>Point at "1 of 18" and the blurred cards: users had to earn the product before they could see it.</li>
+  </ul></aside>
+</section>
+
+<!-- 03 PROBLEM -->
+<section class="chapter" data-theme="dark" id="problem">
+  <div class="wrap split">
+    <div class="chapter-head" style="margin:0">
+      <span class="eyebrow">02 · The problem</span>
+      <p class="pull reveal">Most people left <em>before</em> they ever saw a property.</p>
+      <p class="lead reveal" data-delay="1">A long questionnaire at the door meant high abandonment and very few completed profiles. Without a profile, the AI couldn't personalise anything, so the product's core value never reached most new users.</p>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><div class="stat__num"><span data-count="66">66</span>%</div><div class="stat__label">onboarding abandonment</div></div>
+      <div class="stat reveal" data-delay="1"><div class="stat__num"><span data-count="18">18</span></div><div class="stat__label">questions before seeing the product</div></div>
+      <div class="stat reveal" data-delay="2"><div class="stat__num"><span data-count="20">20</span></div><div class="stat__label">completed onboardings in Dec 2025</div></div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Business goal: more activated investors means more people reaching the AI recommendations and the paid features.</li>
+    <li>UX goal: get people to value fast, and ask only what the AI actually needs.</li>
+  </ul></aside>
+</section>
+
+<!-- 04 RESEARCH -->
+<section class="chapter" data-theme="light" id="research">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">03 · Research</span>
+      <h2 class="reveal">Understand the drop-off <em>before</em> drawing anything</h2>
+    </div>
+    <div class="flow" style="--n:4">
+      <div class="flow__step reveal"><h4>Problem framing</h4><p>Worked through the PRD with PMs to agree on the real problem and on what the AI actually needs to know.</p></div>
+      <div class="flow__step reveal" data-delay="1"><h4>Competitive analysis</h4><p>Reviewed onboarding in investment and proptech apps, including Stake, SmartCrowd, Huspy and PRYPCO.</p></div>
+      <div class="flow__step reveal" data-delay="2"><h4>Product data</h4><p>Used PostHog funnels to see where people dropped off and how many finished.</p></div>
+      <div class="flow__step reveal" data-delay="3"><h4>AI-assisted synthesis</h4><p>Used Claude to brainstorm and to structure what I'd found into design principles.</p></div>
+    </div>
+    <div class="callout reveal" style="margin-top:20px">
+      <span class="eyebrow">Principles that came out of it</span>
+      <ul class="list-check" style="margin-top:16px">
+        <li><span><b>Value first.</b> Get people into the product fast. The first-time experience decides whether they come back.</span></li>
+        <li><span><b>Ask less.</b> Long questionnaires get skipped anyway, so keep only the questions the AI really uses.</span></li>
+        <li><span><b>Different investors, different paths.</b> Don't force individuals and institutions through the same funnel.</span></li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Research is the core. Say what each source told me, not just the list.</li>
+    <li>AI tie-in: Claude helped synthesis and brainstorming. Decisions were mine and validated with data.</li>
+  </ul></aside>
+</section>
+
+<!-- 05 BEFORE / AFTER -->
+<section class="chapter" data-theme="dark" id="before-after">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">04 · Before → After</span>
+      <h2 class="reveal">Drag to compare</h2>
+    </div>
+    <div class="compare reveal">
+      <span class="chip compare__tag compare__tag--l">Before · 18-question chat</span>
+      <span class="chip chip--accent compare__tag compare__tag--r">After · 5 steps</span>
+      <div class="compare__layer compare__before">
+        <img src="../assets/img/smartbricks/onboarding/old-02-chat-blurred-matches.png" alt="Before: AI Advisor chat with blurred property matches at a 10% matching score" loading="lazy">
+      </div>
+      <div class="compare__layer compare__after" style="grid-auto-flow:column;gap:3%">
+        <img src="../assets/img/smartbricks/onboarding/new-01-who-are-you.png" alt="After: Who are you? screen" loading="lazy">
+        <img src="../assets/img/smartbricks/onboarding/new-step-2.png" alt="After: How do you make investment decisions? selectable chips" loading="lazy">
+        <img src="../assets/img/smartbricks/onboarding/new-04-strategy.png" alt="After: Preferred investment strategy chips" loading="lazy">
+      </div>
+      <div class="compare__handle" aria-hidden="true"></div>
+      <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after onboarding">
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Let them drag it themselves if we're screen sharing.</li>
+    <li>Contrast: conversation vs a structured, scannable form with progress.</li>
+  </ul></aside>
+</section>
+
+<!-- 06 DECISION 1 -->
+<section class="chapter" data-theme="light" id="decision-1">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">05 · Decision 1</span>
+      <h2 class="reveal">Split the journey at the <em>first</em> question</h2>
+      <p class="lead reveal" data-delay="1">"Who are you?" routes individual and institutional investors into different paths, because what happens after onboarding is different for each.</p>
+    </div>
+    <div class="fork">
+      <div class="card reveal">
+        <span class="chip chip--accent" style="justify-self:start">Individual investor</span>
+        <h4>Lands in the app and takes action</h4>
+        <ul>
+          <li>Browses, compares and saves properties themselves.</li>
+          <li>The in-app experience <b>is</b> the product, so this path gets the full personalisation.</li>
+          <li>5 short steps, then straight into a personalised feed.</li>
+        </ul>
+      </div>
+      <div class="card reveal" data-delay="1">
+        <span class="chip" style="justify-self:start">Institutional investor</span>
+        <h4>Gets a human follow-up</h4>
+        <ul>
+          <li>Told that someone from the team will reach out.</li>
+          <li>May browse while waiting, so the in-app depth matters less here.</li>
+          <li>Their own mandate questions, without slowing individuals down.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted reveal" style="margin-top:20px;max-width:70ch"><b style="color:var(--text)">Why it matters:</b> one shared funnel would either overload individuals with institutional questions or under-serve institutions. Splitting early lets each path stay short and relevant.</p>
+  </div>
+  <aside class="notes"><ul>
+    <li>Business: institutions are high-value and sales-led, while individuals are product-led. Different goals call for different flows.</li>
+    <li>"Prefer to describe it instead?" gives a free-text escape hatch for people who don't fit the options.</li>
+  </ul></aside>
+</section>
+
+<!-- 07 DECISION 2 -->
+<section class="chapter" data-theme="dark" id="decision-2">
+  <div class="wrap split">
+    <div>
+      <div class="chapter-head">
+        <span class="eyebrow">06 · Decision 2</span>
+        <h2 class="reveal">18 questions → <em>5</em> steps</h2>
+        <p class="lead reveal" data-delay="1">I kept only what the AI needs to rank a feed: how you decide, your strategy, and what to optimise for. Each step uses tappable chips instead of chat replies, with a "Not sure, help me choose" option.</p>
+      </div>
+      <ul class="list-check reveal" data-delay="2">
+        <li><span><b>Scannable choices.</b> Multi-select chips you can answer in seconds.</span></li>
+        <li><span><b>Clear progress.</b> "Step X of 5" plus a progress bar.</span></li>
+        <li><span><b>No dead ends.</b> "Not sure" options and a back button on every step.</span></li>
+      </ul>
+    </div>
+    <div class="strip" aria-label="New onboarding steps" tabindex="0">
+      <figure><div class="phone"><img src="../assets/img/smartbricks/onboarding/new-step-2.png" alt="How do you make investment decisions? Return, Risk, Market timing selected" loading="lazy"></div><figcaption>How you decide</figcaption></figure>
+      <figure><div class="phone"><img src="../assets/img/smartbricks/onboarding/new-04-strategy.png" alt="Preferred investment strategy, Core and Core+ selected" loading="lazy"></div><figcaption>Your strategy</figcaption></figure>
+      <figure><div class="phone"><img src="../assets/img/smartbricks/onboarding/new-01-who-are-you.png" alt="Who are you? Individual or institutional investor" loading="lazy"></div><figcaption>Who you are</figcaption></figure>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Every question had to earn its place: "does the AI use this to rank?" If not, it's cut.</li>
+    <li>Chips are faster than typing or chat, and work better on mobile.</li>
+  </ul></aside>
+</section>
+
+<!-- 08 DECISION 3: DELIGHT -->
+<section class="chapter" data-theme="violet" id="delight">
+  <div class="wrap split split--rev">
+    <div>
+      <div class="chapter-head">
+        <span class="eyebrow">07 · Decision 3 · Micro-interactions</span>
+        <h2 class="reveal">Make every answer <em>feel</em> useful</h2>
+        <p class="lead reveal" data-delay="1">People will answer questions when they can see what they get back.</p>
+      </div>
+      <ul class="list-check reveal" data-delay="2">
+        <li><span><b>"Personalizing feed · % tailored so far".</b> A live progress meter that fills up as you answer, so effort turns into visible value.</span></li>
+        <li><span><b>"Building your AI investment analyst".</b> A short animated moment after the last step: analysing your mandate, understanding your strategy, calibrating your risk model, configuring your opportunity engine.</span></li>
+        <li><span><b>Blurred chips drifting behind it</b> hint at the tags the AI is preparing for your feed.</span></li>
+      </ul>
+    </div>
+    <div class="hero__visual" data-tilt-host>
+      <div class="phone tilt reveal">
+        <video src="../assets/video/onboarding-animation.mp4" poster="../assets/video/onboarding-animation-poster.jpg" muted loop playsinline data-autoplay aria-label="Post-onboarding animation: Building your AI investment analyst"></video>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Delight with a purpose: it covers the wait for personalisation and frames the AI as working for you.</li>
+    <li>The steps use the user's own words (mandate, strategy, risk), so it feels earned and not like a generic loader.</li>
+  </ul></aside>
+</section>
+
+<!-- 09 DESIGN SYSTEM -->
+<section class="chapter" data-theme="light" id="design-system">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">08 · Design system</span>
+      <h2 class="reveal">Built on a system I created <em>from scratch</em></h2>
+      <p class="lead reveal" data-delay="1">Onboarding was built with the SmartBricks design system, which I set up as a layered token architecture in Figma, so screens stay consistent across mobile, tablet and desktop, and in light and dark mode.</p>
+    </div>
+    <div class="stats" style="margin-bottom:22px">
+      <div class="stat reveal"><div class="stat__num"><span data-count="89">89</span></div><div class="stat__label"><b>Brand</b> primitives: colour scales, font family, weights, scale</div></div>
+      <div class="stat reveal" data-delay="1"><div class="stat__num"><span data-count="71">71</span></div><div class="stat__label"><b>Alias</b> tokens that give primitives meaning</div></div>
+      <div class="stat reveal" data-delay="2"><div class="stat__num"><span data-count="45">45</span></div><div class="stat__label"><b>Mapped</b> tokens with Light + Dark modes (text, icons, surface, border, button)</div></div>
+      <div class="stat reveal" data-delay="3"><div class="stat__num"><span data-count="19">19</span></div><div class="stat__label"><b>Responsive</b> tokens: type sizes per device (360 / 710 / 1306)</div></div>
+    </div>
+    <div class="ds-tabs" role="tablist" aria-label="Design system collections">
+      <button class="ds-tab" role="tab" id="t-brand" aria-controls="p-brand" aria-selected="true">Brand <b>89</b></button>
+      <button class="ds-tab" role="tab" id="t-alias" aria-controls="p-alias" aria-selected="false" tabindex="-1">Alias <b>71</b></button>
+      <button class="ds-tab" role="tab" id="t-mapped" aria-controls="p-mapped" aria-selected="false" tabindex="-1">Mapped <b>45</b></button>
+      <button class="ds-tab" role="tab" id="t-buttons" aria-controls="p-buttons" aria-selected="false" tabindex="-1">Mapped · Buttons</button>
+      <button class="ds-tab" role="tab" id="t-resp" aria-controls="p-resp" aria-selected="false" tabindex="-1">Responsive <b>19</b></button>
+    </div>
+    <div class="ds-panel" role="tabpanel" id="p-brand" aria-labelledby="t-brand"><img src="../assets/img/smartbricks/design-system/ds-brand-primitives.webp" alt="Figma variables: Brand collection with colour primitives" loading="lazy"></div>
+    <div class="ds-panel" role="tabpanel" id="p-alias" aria-labelledby="t-alias" hidden><img src="../assets/img/smartbricks/design-system/ds-alias.webp" alt="Figma variables: Alias collection" loading="lazy"></div>
+    <div class="ds-panel" role="tabpanel" id="p-mapped" aria-labelledby="t-mapped" hidden><img src="../assets/img/smartbricks/design-system/ds-mapped-surface.webp" alt="Figma variables: Mapped surface tokens with light and dark modes" loading="lazy"></div>
+    <div class="ds-panel" role="tabpanel" id="p-buttons" aria-labelledby="t-buttons" hidden><img src="../assets/img/smartbricks/design-system/ds-mapped-buttons.webp" alt="Figma variables: Mapped button tokens" loading="lazy"></div>
+    <div class="ds-panel" role="tabpanel" id="p-resp" aria-labelledby="t-resp" hidden><img src="../assets/img/smartbricks/design-system/ds-responsive-type.webp" alt="Figma variables: Responsive typography for mobile, tablet and desktop" loading="lazy"></div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Brand → Alias → Mapped: change a brand colour once and it flows everywhere, and dark mode comes almost for free.</li>
+    <li>Responsive collection: one heading token resolves to the right size per breakpoint, so engineering hand-off gets simpler.</li>
+  </ul></aside>
+</section>
+
+<!-- 10 OUTCOME -->
+<section class="chapter" data-theme="violet" id="outcome">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">09 · Outcome</span>
+      <h2 class="reveal">More investors made it <em>into</em> the product</h2>
+    </div>
+    <div class="stats">
+      <div class="stat stat--hero reveal"><div class="stat__num"><span data-count="14">14</span>×</div><div class="stat__label">completed onboardings</div></div>
+      <div class="stat reveal" data-delay="1"><div class="stat__num"><span data-count="20">20</span> → <span data-count="287">287</span></div><div class="stat__label">completions per month, Dec 2025 → Feb 2026</div></div>
+      <div class="stat reveal" data-delay="2"><div class="stat__num"><span data-count="66">66</span>% → &lt;<span data-count="20">20</span>%</div><div class="stat__label">onboarding abandonment</div></div>
+    </div>
+    <p class="lead reveal" style="margin-top:28px;max-width:60ch">A shorter, segmented flow meant more new users reached personalised recommendations, which is where the product's value (and its upgrade path) lives.</p>
+  </div>
+  <aside class="notes"><ul>
+    <li>Say the numbers slowly: 20 to 287, 14 times. Abandonment from 66% to under 20%.</li>
+    <li>Tie it to the business: activation feeds everything downstream.</li>
+  </ul></aside>
+</section>
+
+<!-- 11 REFLECTION -->
+<section class="chapter" data-theme="light" id="reflection">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">10 · Reflection</span>
+      <h2 class="reveal">What I'd take <em>forward</em></h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><span class="card__big">01</span><h4>Earn every question</h4><p>If the AI doesn't use an answer, the user shouldn't be asked for it.</p></div>
+      <div class="card reveal" data-delay="1"><span class="card__big">02</span><h4>Segment early</h4><p>One early question can save every user from a funnel that wasn't built for them.</p></div>
+      <div class="card reveal" data-delay="2"><span class="card__big">03</span><h4>Show value while asking</h4><p>Progress and feedback turn a form into the start of the experience.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>If asked about iterations: there were several revamp rounds, and I can talk through them.</li>
+    <li>Next step I'd push for: measure feed engagement by onboarding answers to keep tuning the questions.</li>
+  </ul></aside>
+</section>
+
+<!-- 12 NEXT -->
+<section class="chapter chapter--tight" data-theme="dark" id="next">
+  <div class="wrap">
+    <a class="next-card reveal" href="smartbricks-ai.html">
+      <span class="eyebrow" style="color:inherit">Next case study</span>
+      <h3>Designing with <em>AI</em>, without becoming an executor</h3>
+      <span>How Claude, PostHog and AI prototypes changed my workflow at SmartBricks →</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer"><div class="wrap"><span>© 2026 Radwa Ahmad</span><span><a href="https://www.linkedin.com/in/radwaahmadawad/">LinkedIn</a> · <a href="https://www.behance.net/radwaahmad">Behance</a></span></div></footer>
+
+<div class="present-hud" aria-label="Presentation controls"><button data-prev aria-label="Previous">←</button><span data-hud-count>1 / 1</span><button data-next aria-label="Next">→</button><span style="margin-left:6px">N = notes · Esc</span></div>
+<div class="notes-panel" id="notesPanel" hidden aria-live="polite"></div>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

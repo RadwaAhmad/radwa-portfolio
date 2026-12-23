@@ -1,0 +1,86 @@
+/* Radwa Ahmad: brand tokens */
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../fonts/inter-tight-var.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* palette */
+  --ink: #0e0e11;
+  --ink-2: #18181d;
+  --ink-3: #26262d;
+  --paper: #f5f3ee;
+  --paper-2: #ffffff;
+  --paper-3: #eae7df;
+  --violet: #5b3bff;
+  --violet-soft: #ece8ff;
+  --lime: #d6f65a;
+  --coral: #ff7a59;
+
+  /* type */
+  --font-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --fs-xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.8rem);
+  --fs-sm: clamp(0.88rem, 0.85rem + 0.15vw, 0.95rem);
+  --fs-md: clamp(1rem, 0.96rem + 0.2vw, 1.12rem);
+  --fs-lg: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --fs-xl: clamp(1.7rem, 1.3rem + 1.8vw, 2.9rem);
+  --fs-2xl: clamp(2.3rem, 1.5rem + 3.6vw, 4.8rem);
+  --fs-hero: clamp(2.7rem, 1.4rem + 5.6vw, 6.6rem);
+
+  /* shape & motion */
+  --r-sm: 12px;
+  --r-md: 20px;
+  --r-lg: 32px;
+  --r-pill: 999px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --t-theme: 700ms;
+
+  --wrap: 1240px;
+  --gutter: clamp(20px, 4vw, 56px);
+}
+
+/* Theme values: the page body switches between these while scrolling */
+[data-theme="dark"] {
+  --bg: var(--ink);
+  --surface: var(--ink-2);
+  --surface-2: var(--ink-3);
+  --text: #f4f3f0;
+  --text-muted: #a5a3ad;
+  --line: rgba(255, 255, 255, .12);
+  --accent: var(--lime);
+  --accent-ink: var(--ink);
+  --chip-bg: rgba(255, 255, 255, .08);
+}
+[data-theme="light"] {
+  --bg: var(--paper);
+  --surface: var(--paper-2);
+  --surface-2: var(--paper-3);
+  --text: #121216;
+  --text-muted: #5c5a63;
+  --line: rgba(14, 14, 17, .12);
+  --accent: var(--violet);
+  --accent-ink: #fff;
+  --chip-bg: var(--violet-soft);
+}
+[data-theme="violet"] {
+  --bg: var(--violet);
+  --surface: rgba(255, 255, 255, .1);
+  --surface-2: rgba(255, 255, 255, .16);
+  --text: #ffffff;
+  --text-muted: rgba(255, 255, 255, .78);
+  --line: rgba(255, 255, 255, .22);
+  --accent: var(--lime);
+  --accent-ink: var(--ink);
+  --chip-bg: rgba(255, 255, 255, .14);
+}
