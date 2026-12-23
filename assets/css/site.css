@@ -276,9 +276,13 @@ html.presenting .present-hud button { cursor: pointer; font: inherit; width: 38p
 }
 
 /* compare: multi-image "after" layer + larger landscape "before" */
-.compare__before img { width: 92%; height: auto; max-height: 92%; object-fit: contain; }
+.compare--landscape .compare__before img { width: 92%; height: auto; max-height: 92%; object-fit: contain; }
 .compare__after { justify-content: center; }
 .compare__after img { height: 88%; width: auto; max-width: none; }
 @media (max-width: 640px) {
   .compare__after img:not(:first-child) { display: none; }
 }
+/* keep slider images fully inside the frame on every screen size */
+.compare__layer { display: flex; align-items: center; justify-content: center; gap: 3%; }
+.compare__layer img { max-height: 100%; max-width: 100%; min-width: 0; object-fit: contain; }
+.compare__after img { max-width: none; }
