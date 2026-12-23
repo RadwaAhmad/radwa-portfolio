@@ -271,7 +271,7 @@ html.presenting .present-hud button { cursor: pointer; font: inherit; width: 38p
   .reveal { opacity: 1; transform: none; }
 }
 @media (max-width: 640px) {
-  .btn .btn__label { display: none; }
+  .btn .btn__label, .btn kbd { display: none; }
   .hero__visual { min-height: 0; }
 }
 
