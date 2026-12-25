@@ -428,3 +428,22 @@ html.presenting .present-hud button { cursor: pointer; font: inherit; width: 38p
 .hero--photo .glass--c { display: none; }
 .hero--photo .glass { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); }
 .hero--photo { padding-bottom: clamp(120px, 15vh, 180px); }
+
+/* Hero photo: black & white street scene (Unsplash) */
+.hero--photo .hero__bg {
+  background:
+    linear-gradient(90deg, rgba(14,14,17,.92) 0%, rgba(14,14,17,.7) 45%, rgba(14,14,17,.35) 100%),
+    linear-gradient(180deg, transparent 55%, var(--ink) 100%),
+    url(../img/photos/city-street.webp) center 72% / cover no-repeat;
+  background-color: var(--ink);
+  filter: grayscale(1) contrast(1.05);
+}
+.hero--photo .hero__bg::after { display: none; }
+@media (max-width: 899px) {
+  .hero--photo .hero__bg {
+    background:
+      linear-gradient(180deg, rgba(14,14,17,.75) 0%, rgba(14,14,17,.85) 60%, var(--ink) 100%),
+      url(../img/photos/city-street-sm.webp) center 70% / cover no-repeat;
+    background-color: var(--ink);
+  }
+}
