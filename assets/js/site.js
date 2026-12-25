@@ -188,10 +188,11 @@
     }
     el.tabIndex = 0; el.setAttribute('role', 'button');
     el.setAttribute('aria-label', `Open ${img.alt || 'screen'} in zoom viewer`);
-    el.addEventListener('click', () => openViewer(idx));
-    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openViewer(idx); } });
+    el.addEventListener('click', () => openViewer(el));
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openViewer(el); } });
   });
 
+  let vList = shots;
   let viewer, vImg, vStage, vCap, vPct, vIdx = 0, vZoom = 1, vBase = 0;
   function buildViewer() {
     viewer = document.createElement('dialog'); viewer.className = 'viewer';
@@ -224,7 +225,7 @@
     vStage.addEventListener('pointerdown', (e) => { if (vZoom <= 1 || e.pointerType !== 'mouse') return; drag = { x: e.clientX, y: e.clientY, l: vStage.scrollLeft, t: vStage.scrollTop }; vStage.classList.add('is-drag'); e.preventDefault(); });
     window.addEventListener('pointermove', (e) => { if (!drag) return; vStage.scrollLeft = drag.l - (e.clientX - drag.x); vStage.scrollTop = drag.t - (e.clientY - drag.y); });
     window.addEventListener('pointerup', () => { drag = null; vStage?.classList.remove('is-drag'); });
-    viewer.addEventListener('close', () => { document.documentElement.classList.remove('viewer-open'); shots[vIdx]?.focus({ preventScroll: true }); });
+    viewer.addEventListener('close', () => { document.documentElement.classList.remove('viewer-open'); vList[vIdx]?.focus({ preventScroll: true }); });
   }
   function setZoom(z, e) {
     const old = vZoom; vZoom = Math.min(4, Math.max(1, z));
@@ -237,20 +238,41 @@
     vPct.textContent = `${Math.round(vZoom * 100)}%`;
   }
   function show(i) {
-    vIdx = (i + shots.length) % shots.length;
-    const src = shots[vIdx].querySelector('img');
+    vIdx = (i + vList.length) % vList.length;
+    const src = vList[vIdx].querySelector('img');
     vImg.src = src.currentSrc || src.src; vImg.alt = src.alt;
-    vCap.textContent = shots[vIdx].closest('figure')?.querySelector('figcaption')?.textContent || src.alt;
-    const wide = src.naturalWidth > src.naturalHeight * 0.9 || shots[vIdx].classList.contains('shot--desk');
+    vCap.textContent = vList[vIdx].closest('figure')?.querySelector('figcaption')?.textContent || src.alt;
+    const wide = src.naturalWidth > src.naturalHeight * 0.9 || vList[vIdx].classList.contains('shot--desk');
     vStage.classList.toggle('is-phone', !wide);
     vZoom = 1; vImg.style.width = ''; vStage.classList.remove('is-zoomed'); vPct.textContent = '100%';
     vStage.scrollTo(0, 0);
-    viewer.querySelectorAll('[data-v="prev"],[data-v="next"]').forEach((b) => (b.hidden = shots.length < 2));
+    viewer.querySelectorAll('[data-v="prev"],[data-v="next"]').forEach((b) => (b.hidden = vList.length < 2));
   }
-  function openViewer(i) {
+  function openViewer(el) {
     if (!viewer) buildViewer();
-    show(i); document.documentElement.classList.add('viewer-open'); viewer.showModal();
+    const g = el.closest('[data-viewer-group]');
+    vList = g ? shots.filter((s) => g.contains(s)) : shots.filter((s) => !s.closest('[data-viewer-group]'));
+    show(vList.indexOf(el)); document.documentElement.classList.add('viewer-open'); viewer.showModal();
   }
+
+  /* 10. Flow explorer: two segmented toggles pick one of 4 filmstrips */
+  document.querySelectorAll('.flowx').forEach((fx) => {
+    const state = { flow: 'ind', view: 'm' };
+    const render = () => {
+      fx.querySelectorAll('.seg button').forEach((b) => {
+        const on = state[b.dataset.k] === b.dataset.v; b.setAttribute('aria-pressed', on);
+      });
+      fx.querySelectorAll('.flowx__panel').forEach((p) => { p.hidden = p.dataset.flow !== state.flow || p.dataset.view !== state.view; });
+      const cur = fx.querySelector('.flowx__panel:not([hidden]) .flowx__strip'); if (cur) cur.scrollLeft = 0;
+    };
+    fx.addEventListener('click', (e) => {
+      const b = e.target.closest('.seg button'); if (b) { state[b.dataset.k] = b.dataset.v; render(); return; }
+      const a = e.target.closest('[data-strip]'); if (!a) return;
+      const strip = fx.querySelector('.flowx__panel:not([hidden]) .flowx__strip');
+      strip?.scrollBy({ left: (a.dataset.strip === 'next' ? 1 : -1) * strip.clientWidth * 0.8, behavior: 'smooth' });
+    });
+    render();
+  });
 
   updateHud();
 })();
