@@ -447,3 +447,7 @@ html.presenting .present-hud button { cursor: pointer; font: inherit; width: 38p
     background-color: var(--ink);
   }
 }
+
+/* desktop + mobile shown together */
+.shots--pair { grid-template-columns: minmax(0, 1fr) minmax(0, 290px); align-items: end; }
+@media (max-width: 760px) { .shots--pair { grid-template-columns: 1fr; } .shots--pair .shot:not(.shot--desk) { max-width: 300px; margin-inline: auto; } }
