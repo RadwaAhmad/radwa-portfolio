@@ -491,3 +491,4 @@ html.viewer-open { overflow: hidden; }
 .viewer__stage.is-zoomed > img { max-width: none; cursor: grab; }
 .viewer__stage.is-zoomed.is-drag > img { cursor: grabbing; }
 @media (max-width: 640px) { .viewer__tools [data-z="-"], .viewer__tools [data-z="+"], .viewer__pct { display: none; } .viewer__stage { padding: 12px; } }
+.stats--words .stat__num { font-size: var(--fs-lg, 1.6rem); }
