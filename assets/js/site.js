@@ -149,5 +149,23 @@
   }, { threshold: 0.4 });
   document.querySelectorAll('video[data-autoplay]').forEach((v) => vidIO.observe(v));
 
+  /* 9. Long screenshots: scroll inside their frame on hover (desktop) or tap (touch) */
+  const shots = [...document.querySelectorAll('.shot:not(.shot--wide)')];
+  const measure = (el) => {
+    const img = el.querySelector('img'); if (!img || !img.complete) return;
+    const diff = img.getBoundingClientRect().height - el.getBoundingClientRect().height;
+    el.classList.toggle('is-long', diff > 8);
+    el.style.setProperty('--shift', `${-Math.max(0, diff)}px`);
+    el.style.setProperty('--scroll-dur', `${Math.min(9, Math.max(1.5, diff / 450))}s`);
+  };
+  shots.forEach((el) => {
+    const img = el.querySelector('img');
+    img?.addEventListener('load', () => measure(el)); measure(el);
+    el.tabIndex = 0;
+    el.addEventListener('click', () => el.classList.toggle('is-scrolled'));
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter') el.classList.toggle('is-scrolled'); });
+  });
+  window.addEventListener('resize', () => shots.forEach(measure));
+
   updateHud();
 })();
