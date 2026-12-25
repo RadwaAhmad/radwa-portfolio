@@ -519,3 +519,6 @@ html.viewer-open { overflow: hidden; }
 .flowx__nav { display: flex; gap: 8px; justify-content: flex-end; }
 .flowx__nav button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); cursor: pointer; font: inherit; }
 @media (max-width: 640px) { .flowx__item { flex-basis: 120px; } .flowx__item:has(.shot--desk) { flex-basis: 240px; } .flowx__nav { display: none; } .seg button { padding: 7px 11px; font-size: 12px; } }
+
+/* Mobile: calmer description size */
+@media (max-width: 640px) { .lead { font-size: 1.05rem; line-height: 1.5; } }
