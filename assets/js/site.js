@@ -130,6 +130,7 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (document.querySelector('dialog.viewer[open]')) return;
     if (/input|textarea|select/i.test(e.target.tagName) && e.target.type !== 'range') return;
     const k = e.key;
     if (k === 'p' || k === 'P') { togglePresent(); return; }
@@ -149,23 +150,107 @@
   }, { threshold: 0.4 });
   document.querySelectorAll('video[data-autoplay]').forEach((v) => vidIO.observe(v));
 
-  /* 9. Long screenshots: scroll inside their frame on hover (desktop) or tap (touch) */
-  const shots = [...document.querySelectorAll('.shot:not(.shot--wide)')];
-  const measure = (el) => {
-    const img = el.querySelector('img'); if (!img || !img.complete) return;
-    const diff = img.getBoundingClientRect().height - el.getBoundingClientRect().height;
-    el.classList.toggle('is-long', diff > 8);
-    el.style.setProperty('--shift', `${-Math.max(0, diff)}px`);
-    el.style.setProperty('--scroll-dur', `${Math.min(9, Math.max(1.5, diff / 450))}s`);
-  };
-  shots.forEach((el) => {
-    const img = el.querySelector('img');
-    img?.addEventListener('load', () => measure(el)); measure(el);
-    el.tabIndex = 0;
-    el.addEventListener('click', () => el.classList.toggle('is-scrolled'));
-    el.addEventListener('keydown', (e) => { if (e.key === 'Enter') el.classList.toggle('is-scrolled'); });
+  /* 9. Long screenshots: hover zones (top = up, bottom = down, middle = stop) + click-to-zoom viewer */
+  const shots = [...document.querySelectorAll('.shot')];
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  shots.forEach((el, idx) => {
+    const img = el.querySelector('img'); if (!img) return;
+    const st = { off: 0, max: 0, speed: 0, raf: 0 };
+    const apply = () => { img.style.transform = `translateY(${-st.off}px)`;
+      el.classList.toggle('at-top', st.off <= 1); el.classList.toggle('at-bottom', st.off >= st.max - 1); };
+    const measure = () => {
+      if (el.classList.contains('shot--wide')) return;
+      st.max = Math.max(0, img.getBoundingClientRect().height - el.getBoundingClientRect().height);
+      el.classList.toggle('is-long', st.max > 8); st.off = Math.min(st.off, st.max); apply();
+    };
+    const tick = () => {
+      st.off = Math.min(st.max, Math.max(0, st.off + st.speed)); apply();
+      st.raf = (st.speed < 0 && st.off > 0) || (st.speed > 0 && st.off < st.max) ? requestAnimationFrame(tick) : 0;
+    };
+    img.addEventListener('load', measure); measure();
+    window.addEventListener('resize', measure);
+    if (canHover) {
+      el.addEventListener('mousemove', (e) => {
+        if (!el.classList.contains('is-long')) return;
+        const r = el.getBoundingClientRect(); const y = (e.clientY - r.top) / r.height;
+        const zone = 0.35; const fast = Math.max(6, st.max / 220);
+        st.speed = y < zone ? -fast * (1 - y / zone) - 1 : y > 1 - zone ? fast * ((y - (1 - zone)) / zone) + 1 : 0;
+        el.dataset.zone = st.speed < 0 ? 'up' : st.speed > 0 ? 'down' : 'mid';
+        if (st.speed && !st.raf) st.raf = requestAnimationFrame(tick);
+      });
+      el.addEventListener('mouseleave', () => { st.speed = 0; delete el.dataset.zone; });
+      el.addEventListener('wheel', (e) => {
+        if (!el.classList.contains('is-long') || e.ctrlKey) return;
+        const next = Math.min(st.max, Math.max(0, st.off + e.deltaY));
+        if (next === st.off) return; // at an end: let the page scroll
+        e.preventDefault(); st.off = next; apply();
+      }, { passive: false });
+    }
+    el.tabIndex = 0; el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', `Open ${img.alt || 'screen'} in zoom viewer`);
+    el.addEventListener('click', () => openViewer(idx));
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openViewer(idx); } });
   });
-  window.addEventListener('resize', () => shots.forEach(measure));
+
+  let viewer, vImg, vStage, vCap, vPct, vIdx = 0, vZoom = 1, vBase = 0;
+  function buildViewer() {
+    viewer = document.createElement('dialog'); viewer.className = 'viewer';
+    viewer.innerHTML = `<div class="viewer__bar"><span class="viewer__cap"></span>
+      <div class="viewer__tools"><button type="button" data-z="-" aria-label="Zoom out">−</button><span class="viewer__pct">100%</span>
+      <button type="button" data-z="+" aria-label="Zoom in">+</button><button type="button" data-z="fit">Fit</button>
+      <button type="button" data-v="prev" aria-label="Previous screen">←</button><button type="button" data-v="next" aria-label="Next screen">→</button>
+      <button type="button" data-v="close" aria-label="Close">✕</button></div></div>
+      <div class="viewer__stage"><img alt=""></div>`;
+    document.body.append(viewer);
+    vImg = viewer.querySelector('img'); vStage = viewer.querySelector('.viewer__stage');
+    vCap = viewer.querySelector('.viewer__cap'); vPct = viewer.querySelector('.viewer__pct');
+    viewer.addEventListener('click', (e) => {
+      const z = e.target.closest('[data-z]')?.dataset.z, v = e.target.closest('[data-v]')?.dataset.v;
+      if (z === '+') setZoom(vZoom * 1.25); else if (z === '-') setZoom(vZoom / 1.25); else if (z === 'fit') setZoom(1);
+      else if (v === 'close') viewer.close(); else if (v === 'prev') show(vIdx - 1); else if (v === 'next') show(vIdx + 1);
+      else if (e.target === vStage) viewer.close();
+    });
+    viewer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(vIdx + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(vIdx - 1); }
+      else if (e.key === '+' || e.key === '=') setZoom(vZoom * 1.25);
+      else if (e.key === '-') setZoom(vZoom / 1.25);
+      else if (e.key === '0') setZoom(1);
+      e.stopPropagation();
+    });
+    vStage.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); setZoom(vZoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1), e); }, { passive: false });
+    vImg.addEventListener('dblclick', (e) => setZoom(vZoom > 1.4 ? 1 : 2, e));
+    let drag = null;
+    vStage.addEventListener('pointerdown', (e) => { if (vZoom <= 1 || e.pointerType !== 'mouse') return; drag = { x: e.clientX, y: e.clientY, l: vStage.scrollLeft, t: vStage.scrollTop }; vStage.classList.add('is-drag'); e.preventDefault(); });
+    window.addEventListener('pointermove', (e) => { if (!drag) return; vStage.scrollLeft = drag.l - (e.clientX - drag.x); vStage.scrollTop = drag.t - (e.clientY - drag.y); });
+    window.addEventListener('pointerup', () => { drag = null; vStage?.classList.remove('is-drag'); });
+    viewer.addEventListener('close', () => { document.documentElement.classList.remove('viewer-open'); shots[vIdx]?.focus({ preventScroll: true }); });
+  }
+  function setZoom(z, e) {
+    const old = vZoom; vZoom = Math.min(4, Math.max(1, z));
+    const r = vStage.getBoundingClientRect();
+    const px = e ? e.clientX - r.left : r.width / 2, py = e ? e.clientY - r.top : r.height / 2;
+    const cx = (vStage.scrollLeft + px) / old, cy = (vStage.scrollTop + py) / old;
+    if (old === 1 && vZoom > 1) vBase = vImg.getBoundingClientRect().width;
+    vStage.classList.toggle('is-zoomed', vZoom > 1); vImg.style.width = vZoom > 1 ? `${vBase * vZoom}px` : '';
+    vStage.scrollLeft = cx * vZoom - px; vStage.scrollTop = cy * vZoom - py;
+    vPct.textContent = `${Math.round(vZoom * 100)}%`;
+  }
+  function show(i) {
+    vIdx = (i + shots.length) % shots.length;
+    const src = shots[vIdx].querySelector('img');
+    vImg.src = src.currentSrc || src.src; vImg.alt = src.alt;
+    vCap.textContent = shots[vIdx].closest('figure')?.querySelector('figcaption')?.textContent || src.alt;
+    const wide = src.naturalWidth > src.naturalHeight * 0.9 || shots[vIdx].classList.contains('shot--desk');
+    vStage.classList.toggle('is-phone', !wide);
+    vZoom = 1; vImg.style.width = ''; vStage.classList.remove('is-zoomed'); vPct.textContent = '100%';
+    vStage.scrollTo(0, 0);
+    viewer.querySelectorAll('[data-v="prev"],[data-v="next"]').forEach((b) => (b.hidden = shots.length < 2));
+  }
+  function openViewer(i) {
+    if (!viewer) buildViewer();
+    show(i); document.documentElement.classList.add('viewer-open'); viewer.showModal();
+  }
 
   updateHud();
 })();
