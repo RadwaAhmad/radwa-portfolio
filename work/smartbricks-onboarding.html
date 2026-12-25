@@ -6,8 +6,8 @@
 <title>SmartBricks Onboarding: Radwa Ahmad</title>
 <meta name="description" content="Case study: redesigning SmartBricks onboarding from an 18-question chat into a 5-step, two-path flow. 14x more completed onboardings.">
 <link rel="preload" href="../assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/tokens.css?v=202612251838">
-<link rel="stylesheet" href="../assets/css/site.css?v=202612251838">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=202612251842">
+<link rel="stylesheet" href="../assets/css/site.css?v=202612251842">
 </head>
 <body data-theme="dark">
 <a class="skip" href="#main">Skip to content</a>
@@ -139,16 +139,14 @@
       <span class="eyebrow">04 · Before → After</span>
       <h2 class="reveal">Drag to compare</h2>
     </div>
-    <div class="compare compare--landscape reveal">
+    <div class="compare compare--landscape compare--desk reveal">
       <span class="chip compare__tag compare__tag--l">Before · 18-question chat</span>
       <span class="chip chip--accent compare__tag compare__tag--r">After · 5 steps</span>
       <div class="compare__layer compare__before">
         <img src="../assets/img/smartbricks/onboarding/old-02-chat-blurred-matches.png" alt="Before: AI Advisor chat with blurred property matches at a 10% matching score" loading="lazy">
       </div>
-      <div class="compare__layer compare__after" style="grid-auto-flow:column;gap:3%">
-        <img src="../assets/img/smartbricks/onboarding/new-01-who-are-you.png" alt="After: Who are you? screen" loading="lazy">
-        <img src="../assets/img/smartbricks/onboarding/new-step-2.png" alt="After: How do you make investment decisions? selectable chips" loading="lazy">
-        <img src="../assets/img/smartbricks/onboarding/new-04-strategy.png" alt="After: Preferred investment strategy chips" loading="lazy">
+      <div class="compare__layer compare__after">
+        <img src="../assets/img/smartbricks/onboarding/d-02-experienced.webp" alt="After: desktop step 2 of 5, What best describes you?, with the live mandate summary on the right" loading="lazy">
       </div>
       <div class="compare__handle" aria-hidden="true"></div>
       <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after onboarding">
@@ -156,7 +154,7 @@
   </div>
   <aside class="notes"><ul>
     <li>Let them drag it themselves if we're screen sharing.</li>
-    <li>Contrast: conversation vs a structured, scannable form with progress.</li>
+    <li>Contrast, desktop to desktop: a chat with blurred matches vs a structured step with progress and a live summary of your mandate.</li>
   </ul></aside>
 </section>
 
@@ -216,6 +214,11 @@
       <figure><div class="phone"><img src="../assets/img/smartbricks/onboarding/new-04-strategy.png" alt="Preferred investment strategy, Core and Core+ selected" loading="lazy"></div><figcaption>Your strategy</figcaption></figure>
       <figure><div class="phone"><img src="../assets/img/smartbricks/onboarding/new-01-who-are-you.png" alt="Who are you? Individual or institutional investor" loading="lazy"></div><figcaption>Who you are</figcaption></figure>
     </div>
+  </div>
+
+  <div class="wrap" style="margin-top:clamp(40px,6vw,72px)">
+    <div class="chapter-head"><span class="eyebrow">Desktop flow</span><p class="muted">The same 5 steps on desktop, with a live summary of the investor's mandate that fills in as they answer.</p></div>
+    <div class="shots shots--desk"><figure class="shot-fig reveal"><div class="shot shot--desk shot--wide"><img src="../assets/img/smartbricks/onboarding/d-01-who-are-you.webp" alt="Desktop onboarding: Step 1 · Who are you?" loading="lazy"></div><figcaption>Step 1 · Who are you?</figcaption></figure><figure class="shot-fig reveal"><div class="shot shot--desk shot--wide"><img src="../assets/img/smartbricks/onboarding/d-02-experienced.webp" alt="Desktop onboarding: Step 2 · Experience adapts the questions" loading="lazy"></div><figcaption>Step 2 · Experience adapts the questions</figcaption></figure><figure class="shot-fig reveal"><div class="shot shot--desk shot--wide"><img src="../assets/img/smartbricks/onboarding/d-05-objectives.webp" alt="Desktop onboarding: Step 5 · Top 3 objectives" loading="lazy"></div><figcaption>Step 5 · Top 3 objectives</figcaption></figure><figure class="shot-fig reveal"><div class="shot shot--desk shot--wide"><img src="../assets/img/smartbricks/onboarding/d-06-enough-to-start.webp" alt="Desktop onboarding: Enough to start: see matches or refine" loading="lazy"></div><figcaption>Enough to start: see matches or refine</figcaption></figure><figure class="shot-fig reveal"><div class="shot shot--desk shot--wide"><img src="../assets/img/smartbricks/onboarding/d-07-refine-scope.webp" alt="Desktop onboarding: Optional refine · Scope" loading="lazy"></div><figcaption>Optional refine · Scope</figcaption></figure><figure class="shot-fig reveal"><div class="shot shot--desk shot--wide"><img src="../assets/img/smartbricks/onboarding/d-08-refine-constraints.webp" alt="Desktop onboarding: Optional refine · Constraints" loading="lazy"></div><figcaption>Optional refine · Constraints</figcaption></figure><figure class="shot-fig reveal"><div class="shot shot--desk shot--wide"><img src="../assets/img/smartbricks/onboarding/d-09-building-analyst.webp" alt="Desktop onboarding: Building your AI analyst" loading="lazy"></div><figcaption>Building your AI analyst</figcaption></figure><figure class="shot-fig reveal"><div class="shot shot--desk shot--wide"><img src="../assets/img/smartbricks/onboarding/d-10-summary.webp" alt="Desktop onboarding: Your mandate summary" loading="lazy"></div><figcaption>Your mandate summary</figcaption></figure></div>
   </div>
   <aside class="notes"><ul>
     <li>Every question had to earn its place: "does the AI use this to rank?" If not, it's cut.</li>
@@ -340,6 +343,6 @@
 <div class="present-hud" aria-label="Presentation controls"><button data-prev aria-label="Previous">←</button><span data-hud-count>1 / 1</span><button data-next aria-label="Next">→</button><span style="margin-left:6px">N = notes · Esc</span></div>
 <div class="notes-panel" id="notesPanel" hidden aria-live="polite"></div>
 
-<script src="../assets/js/site.js?v=202612251838"></script>
+<script src="../assets/js/site.js?v=202612251842"></script>
 </body>
 </html>

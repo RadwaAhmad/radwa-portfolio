@@ -492,3 +492,7 @@ html.viewer-open { overflow: hidden; }
 .viewer__stage.is-zoomed.is-drag > img { cursor: grabbing; }
 @media (max-width: 640px) { .viewer__tools [data-z="-"], .viewer__tools [data-z="+"], .viewer__pct { display: none; } .viewer__stage { padding: 12px; } }
 .stats--words .stat__num { font-size: var(--fs-lg, 1.6rem); }
+/* desktop vs desktop compare */
+.compare--desk .compare__after img { height: auto; width: 92%; max-height: 92%; max-width: 92%; object-fit: contain; border-radius: 10px; box-shadow: 0 20px 50px -30px rgba(0,0,0,.4); }
+.compare--desk .compare__before img { border-radius: 10px; box-shadow: 0 20px 50px -30px rgba(0,0,0,.4); }
+@media (max-width: 640px) { .compare.compare--desk { aspect-ratio: 4 / 3; } }
