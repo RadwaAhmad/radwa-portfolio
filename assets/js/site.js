@@ -274,5 +274,14 @@
     render();
   });
 
+  /* 11. Annotated screens: pins and notes highlight each other */
+  document.querySelectorAll('[data-annot]').forEach((a) => {
+    const set = (n) => a.querySelectorAll('[data-pin]').forEach((el) => el.classList.toggle('is-on', el.dataset.pin === n));
+    a.addEventListener('mouseover', (e) => { const t = e.target.closest('[data-pin]'); if (t) set(t.dataset.pin); });
+    a.addEventListener('focusin', (e) => { const t = e.target.closest('[data-pin]'); if (t) set(t.dataset.pin); });
+    a.addEventListener('click', (e) => { const t = e.target.closest('.pin'); if (t) set(t.dataset.pin); });
+    a.addEventListener('mouseleave', () => set(''));
+  });
+
   updateHud();
 })();

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore: SmartBricks · Radwa Ahmad</title>
+<meta name="description" content="SmartBricks feature spotlight: Explore page. Designed by Radwa Ahmad, Senior Product Designer.">
+<link rel="preload" href="../assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css?v=202612262332">
+<link rel="stylesheet" href="../assets/css/site.css?v=202612262332">
+</head>
+<body data-theme="dark">
+<!-- Text taken from Radwa's SB. slides (Explore section). -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="brand" href="smartbricks.html#more" aria-label="Radwa Ahmad: back to all SmartBricks work"><span class="brand__mark">RA</span>Radwa Ahmad</a>
+  <div class="header-actions">
+    <a class="btn" href="spotlight-property-details.html">Property details →</a>
+    <button class="btn btn--accent" id="presentBtn" aria-pressed="false" title="Presentation mode (P)">▶ <span class="btn__label">Present</span> <kbd>P</kbd></button>
+  </div>
+</header>
+<main id="main">
+<section class="chapter hero" data-theme="dark" id="top" style="min-height:80svh">
+  <div class="wrap">
+    <span class="eyebrow">SmartBricks · Feature spotlight · 1/8</span>
+    <h1 class="reveal" style="margin-top:18px;max-width:16ch;font-size:var(--fs-2xl)">Explore is where investors decide which property deserves a <em>closer look</em></h1>
+    <div class="hero__meta reveal" data-delay="1">
+      <p class="lead">Every listing carries an AI valuation and a SmartBricks Score, and Explore is the main way into those signals and into each property page.</p>
+      <div class="chips"><span class="chip chip--accent">Desktop + mobile</span><span class="chip">Navigation & filters</span></div>
+    </div>
+  </div>
+  <aside class="notes"><ul><li>No metrics for Explore, so the story is what was wrong and what I changed.</li><li>Three problems: filters, missing context, the hover sidebar.</li></ul></aside>
+</section>
+<section class="chapter" data-theme="light" id="before-after">
+  <div class="wrap">
+    <div class="chapter-head"><span class="eyebrow">Before → After · desktop</span><h2 class="reveal">What was wrong, what <em>changed</em></h2><p class="annot__hint">Hover or tap a number to see the note.</p></div>
+    <div class="annot annot--bad reveal" data-annot><span class="annot__tag">Before</span><div class="annot__body"><div class="annot__stage"><img src="../assets/img/smartbricks/annot/explore-before.webp" alt="Old Explore page on desktop with mixed filter tabs and a hover sidebar" loading="lazy"><button class="pin" type="button" style="--x:15.0%;--y:25.5%" data-pin="1" aria-label="Note 1: Filtering was inconsistent and hard to use">1</button><button class="pin" type="button" style="--x:37.8%;--y:22.9%" data-pin="2" aria-label="Note 2: Filters with no context">2</button><button class="pin" type="button" style="--x:11.3%;--y:73.4%" data-pin="3" aria-label="Note 3: The hover sidebar caused friction">3</button></div><ol class="annot__notes"><li data-pin="1"><div><h4>Filtering was inconsistent and hard to use</h4><p>Explore mixed tabs, dropdowns and segmented controls, and each had different clicked states.</p></div></li><li data-pin="2"><div><h4>Filters with no context</h4><p>Users couldn&#x27;t tell what &quot;highest&quot; meant, what threshold it used or how many results to expect.</p></div></li><li data-pin="3"><div><h4>The hover sidebar caused friction</h4><p>It opened on hover, so users triggered it by accident and it covered the content. It was hard for keyboard, screen-reader and motor-impaired users, and it clashed with iOS Stage Manager.</p></div></li></ol></div></div>
+    <div class="annot annot--good reveal" data-annot><span class="annot__tag">After · latest iteration</span><div class="annot__body"><div class="annot__stage"><img src="../assets/img/smartbricks/annot/explore-after.webp" alt="New Explore page on desktop with a top navigation bar, filter chips and a Personalized listing toggle" loading="lazy"><button class="pin" type="button" style="--x:11.7%;--y:8.4%" data-pin="1" aria-label="Note 1: Clear top navigation">1</button><button class="pin" type="button" style="--x:11.7%;--y:17.1%" data-pin="2" aria-label="Note 2: Consistent filters">2</button><button class="pin" type="button" style="--x:12.0%;--y:25.0%" data-pin="3" aria-label="Note 3: A separate on/off switch">3</button></div><ol class="annot__notes"><li data-pin="1"><div><h4>Clear top navigation</h4><p>Home, Residential, Commercial, Portfolio and Advisor sit in one fixed bar. It replaces the hover sidebar and groups destinations in one place.</p></div></li><li data-pin="2"><div><h4>Consistent filters</h4><p>One chip, one sheet and one set of states replaced tabs, dropdowns and segmented controls.</p></div></li><li data-pin="3"><div><h4>A separate on/off switch</h4><p>A &quot;Personalized listing&quot; toggle sits above the filters and controls the whole list. Filters stay filters, and the toggle decides whether results are tailored to the user. If onboarding isn&#x27;t complete, a prompt next to the page title (&quot;Finalize onboarding to personalize listing&quot;) replaces the toast.</p></div></li></ol></div></div>
+  </div>
+  <aside class="notes"><ul><li>Red pins first: mixed filter controls, "highest" with no context, a sidebar that opened by accident.</li><li>Then blue: one top bar, one filter pattern, and personalisation as its own switch.</li></ul></aside>
+</section>
+<section class="chapter" data-theme="light" id="mobile">
+  <div class="wrap">
+    <div class="chapter-head"><span class="eyebrow">Before → After · mobile</span><h2 class="reveal">The same fixes on a <em>phone</em></h2></div>
+    <div class="ba-mobile reveal"><figure><img src="../assets/img/smartbricks/annot/explore-m-before.webp" alt="Old Explore on mobile" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="../assets/img/smartbricks/annot/explore-m-after.webp" alt="New Explore on mobile: residential list with the Personalized listing toggle, and the commercial list" loading="lazy"><figcaption>After</figcaption></figure></div>
+  </div>
+</section>
+<section class="chapter chapter--tight" data-theme="dark" id="next">
+  <div class="wrap spot-nav"><a class="btn" href="smartbricks.html#more">← All work</a><a class="btn btn--accent" href="spotlight-property-details.html">Property details →</a></div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Radwa Ahmad</span><span><a href="https://www.linkedin.com/in/radwaahmadawad/">LinkedIn</a> · <a href="https://www.behance.net/radwaahmad">Behance</a></span></div></footer>
+<div class="present-hud" aria-label="Presentation controls"><button data-prev aria-label="Previous">←</button><span data-hud-count>1 / 1</span><button data-next aria-label="Next">→</button><span style="margin-left:6px">N = notes · Esc</span></div>
+<div class="notes-panel" id="notesPanel" hidden aria-live="polite"></div>
+<script src="../assets/js/site.js?v=202612262332"></script>
+</body>
+</html>

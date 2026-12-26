@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system: SmartBricks · Radwa Ahmad</title>
+<meta name="description" content="SmartBricks design system: replacing a design system while the product kept shipping. Designed by Radwa Ahmad, Senior Product Designer.">
+<link rel="preload" href="../assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css?v=202612262332">
+<link rel="stylesheet" href="../assets/css/site.css?v=202612262332">
+</head>
+<body data-theme="dark">
+<!-- Story written from Radwa's answers (26 Dec). No numbers by design. -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="brand" href="smartbricks.html#more" aria-label="Radwa Ahmad: back to all SmartBricks work"><span class="brand__mark">RA</span>Radwa Ahmad</a>
+  <div class="header-actions">
+    <a class="btn" href="smartbricks-onboarding.html">Onboarding →</a>
+    <button class="btn btn--accent" id="presentBtn" aria-pressed="false" title="Presentation mode (P)">▶ <span class="btn__label">Present</span> <kbd>P</kbd></button>
+  </div>
+</header>
+<main id="main">
+<section class="chapter hero" data-theme="dark" id="top" style="min-height:86svh">
+  <div class="wrap">
+    <span class="eyebrow">SmartBricks · Design system</span>
+    <h1 class="reveal" style="margin-top:18px;max-width:17ch;font-size:var(--fs-2xl)">Replacing a design system <em>while</em> the product kept shipping</h1>
+    <div class="hero__meta reveal" data-delay="1">
+      <p class="lead">SmartBricks already had a design system, but the screens no longer agreed with each other. There was no time to stop and rebuild, so I built the new system underneath the product, starting with tokens, and retired the old one feature by feature.</p>
+      <div class="chips"><span class="chip chip--accent">Tokens first</span><span class="chip">Atomic, built as needed</span><span class="chip">Used in code</span></div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>One line: there was a system, the product had drifted from it, and I replaced it without pausing delivery.</li>
+    <li>Order of the story: what I found, the decision, tokens, components, hand-off, what was hard, what changed.</li>
+  </ul></aside>
+</section>
+
+<section class="chapter" data-theme="light" id="before">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">01 · What I found</span>
+      <h2 class="reveal">The old system was there. The screens had stopped <em>following</em> it.</h2>
+      <p class="lead reveal" data-delay="1">Buttons, colours and spacing changed from one page to the next. Explore filtered with tabs, dropdowns and segmented controls, each with its own selected state. Onboarding was a chat thread that looked like a different product.</p>
+    </div>
+    <div class="ba-mobile ba-mobile--even ba-mobile--old reveal">
+      <figure><img src="../assets/img/smartbricks/onboarding/old-02-chat-blurred-matches.png" alt="Old onboarding: a chat thread with blurred property matches" loading="lazy"><figcaption>Old onboarding: a chat</figcaption></figure>
+      <figure><img src="../assets/img/smartbricks/explore/explore-old-tabs.png" alt="Old Explore on mobile: five filter tabs, each with a different look" loading="lazy"><figcaption>Old Explore: tabs, dropdowns and pills for one job</figcaption></figure>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Point at the Explore strip: same screen, five tabs, and the controls don't match each other.</li>
+    <li>Then onboarding: a chat. Two parts of one product, two visual languages.</li>
+  </ul></aside>
+</section>
+
+<section class="chapter" data-theme="light" id="decision">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">02 · The decision</span>
+      <h2 class="reveal">Don't pause the product. Swap the system <em>underneath</em> it.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal" data-delay="0"><span class="card__big">01</span><h4>The old system stays live</h4><p>Nothing is frozen. Features keep shipping on what exists today.</p></div>
+      <div class="card reveal" data-delay="1"><span class="card__big">02</span><h4>Every touched screen moves over</h4><p>When a feature changes a screen, that screen comes out on the new system.</p></div>
+      <div class="card reveal" data-delay="2"><span class="card__big">03</span><h4>The old one fades out</h4><p>Step by step, there is less of the old system left, until nothing uses it.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>A big redesign would have stopped delivery. This way the new system arrived through the work we were already doing.</li>
+  </ul></aside>
+</section>
+
+<section class="chapter" data-theme="light" id="tokens">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">03 · Tokens first</span>
+      <h2 class="reveal">Start with the <em>decisions</em>, not the components</h2>
+      <p class="lead reveal" data-delay="1">Before drawing a single button, I set up the values every button would use: colours first, then type that resizes per device. Each layer gives the one below it a meaning, so changing a brand colour once changes it everywhere it's used.</p>
+    </div>
+    <div class="stats stats--words" style="margin-bottom:22px">
+      <div class="stat reveal"><div class="stat__num">Brand</div><div class="stat__label">The raw values: colour scales, font family, weights, sizes</div></div>
+      <div class="stat reveal" data-delay="1"><div class="stat__num">Alias</div><div class="stat__label">Names that say what a value is for</div></div>
+      <div class="stat reveal" data-delay="2"><div class="stat__num">Mapped</div><div class="stat__label">What components use: text, icons, surfaces, borders, buttons</div></div>
+      <div class="stat reveal" data-delay="3"><div class="stat__num">Responsive</div><div class="stat__label">One type token, the right size on mobile, tablet and desktop</div></div>
+    </div>
+    <div class="ds-tabs" role="tablist" aria-label="Design system collections">
+      <button class="ds-tab" role="tab" id="t-brand" aria-controls="p-brand" aria-selected="true">Brand</button>
+      <button class="ds-tab" role="tab" id="t-alias" aria-controls="p-alias" aria-selected="false" tabindex="-1">Alias</button>
+      <button class="ds-tab" role="tab" id="t-mapped" aria-controls="p-mapped" aria-selected="false" tabindex="-1">Mapped</button>
+      <button class="ds-tab" role="tab" id="t-buttons" aria-controls="p-buttons" aria-selected="false" tabindex="-1">Mapped · Buttons</button>
+      <button class="ds-tab" role="tab" id="t-resp" aria-controls="p-resp" aria-selected="false" tabindex="-1">Responsive</button>
+    </div>
+    <div class="ds-panel" role="tabpanel" id="p-brand" aria-labelledby="t-brand"><img src="../assets/img/smartbricks/design-system/ds-brand-primitives.webp" alt="Figma variables: Brand collection with colour primitives" loading="lazy"></div>
+    <div class="ds-panel" role="tabpanel" id="p-alias" aria-labelledby="t-alias" hidden><img src="../assets/img/smartbricks/design-system/ds-alias.webp" alt="Figma variables: Alias collection" loading="lazy"></div>
+    <div class="ds-panel" role="tabpanel" id="p-mapped" aria-labelledby="t-mapped" hidden><img src="../assets/img/smartbricks/design-system/ds-mapped-surface.webp" alt="Figma variables: Mapped surface tokens with light and dark modes" loading="lazy"></div>
+    <div class="ds-panel" role="tabpanel" id="p-buttons" aria-labelledby="t-buttons" hidden><img src="../assets/img/smartbricks/design-system/ds-mapped-buttons.webp" alt="Figma variables: Mapped button tokens" loading="lazy"></div>
+    <div class="ds-panel" role="tabpanel" id="p-resp" aria-labelledby="t-resp" hidden><img src="../assets/img/smartbricks/design-system/ds-responsive-type.webp" alt="Figma variables: Responsive typography for mobile, tablet and desktop" loading="lazy"></div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Walk the tabs left to right: Brand, Alias, Mapped, Buttons, Responsive.</li>
+    <li>If asked about the Dark column in Mapped: it mirrors Light. The product didn't need a dark theme, so we never designed or shipped one.</li>
+  </ul></aside>
+</section>
+
+<section class="chapter" data-theme="light" id="components">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">04 · Components, as features needed them</span>
+      <h2 class="reveal">The library grew in the same order as the <em>product</em></h2>
+      <p class="lead reveal" data-delay="1">The system is atomic: small parts first, built when a flow asked for them. Onboarding needed buttons, chips, radio buttons and checkboxes, so that's when they were built. Each new flow reused what was there and added only what was missing.</p>
+    </div>
+    <div class="chapter-head" style="margin-top:56px"><span class="eyebrow">Where each piece came from</span><p class="muted">Screenshots from the Smart Design System file in Figma.</p></div>
+    <div class="ds-gallery"><figure class="reveal"><div class="ds-gallery__img"><img src="../assets/img/smartbricks/design-system/c-radio.webp" alt="Radio button and checkbox components in Figma, selected and unselected, with and without a subtitle" loading="lazy"></div><figcaption><span class="eyebrow">Onboarding</span><h4>Radio buttons and checkboxes</h4><p>The answer cards in onboarding. Title, or title and subtitle, each selected or not.</p></figcaption></figure><figure class="reveal"><div class="ds-gallery__img"><img src="../assets/img/smartbricks/design-system/c-search.webp" alt="Mobile and desktop search input components; the desktop one opens popular searches and Ask SmartBricks Advisor" loading="lazy"></div><figcaption><span class="eyebrow">Explore</span><h4>Search</h4><p>One search for mobile and desktop. On desktop it opens popular searches and suggestions to ask the SmartBricks Advisor.</p></figcaption></figure><figure class="reveal wide"><div class="ds-gallery__img"><img src="../assets/img/smartbricks/design-system/c-buttons.webp" alt="Button components in Figma: primary, secondary, ghost and disabled, with hover and loading states, in three sizes for desktop and mobile" loading="lazy"></div><figcaption><span class="eyebrow">Everywhere</span><h4>Buttons, and the library around them</h4><p>Primary, secondary, ghost and disabled, each with hover and loading, in three sizes for desktop and mobile. The page list on the left is the library as it grew.</p></figcaption></figure><figure class="reveal"><div class="ds-gallery__img"><img src="../assets/img/smartbricks/design-system/c-bottomnav.webp" alt="Bottom navigation components: Home, Residential, Commercial, Portfolio and Advisor, each with a selected state" loading="lazy"></div><figcaption><span class="eyebrow">Navigation</span><h4>Bottom navigation</h4><p>Home, Residential, Commercial, Portfolio and Advisor, with a selected state for each. The same destinations as the new top bar on desktop.</p></figcaption></figure><figure class="reveal"><div class="ds-gallery__img"><img src="../assets/img/smartbricks/design-system/c-score.webp" alt="SmartBricks score and SmartBricks valuation components, and the analysis container that holds both" loading="lazy"></div><figcaption><span class="eyebrow">Property details</span><h4>Score and valuation</h4><p>The trust components: the SmartBricks score, the valuation, and the container that puts them side by side.</p></figcaption></figure></div>
+    <div class="chapter-head" style="margin-top:72px"><span class="eyebrow">Same component, before and after</span><p class="muted">The property card shows up all over the product, so it shows the change best.</p></div>
+    <div class="ba-mobile ba-mobile--even ba-mobile--short reveal">
+      <figure><img src="../assets/img/smartbricks/explore/card-before.png" alt="Old property card" loading="lazy"><figcaption>Before</figcaption></figure>
+      <figure><img src="../assets/img/smartbricks/explore/card-after.png" alt="New property card built on the new tokens" loading="lazy"><figcaption>After</figcaption></figure>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>No component was built "just in case". Each one came from a screen that needed it.</li>
+    <li>Walk the gallery by flow: onboarding answers, Explore search, buttons everywhere, navigation, then the score and valuation on the property page.</li>
+  </ul></aside>
+</section>
+
+<section class="chapter" data-theme="light" id="handoff">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">05 · Hand-off</span>
+      <h2 class="reveal">Design and code used the <em>same</em> names</h2>
+      <p class="lead reveal" data-delay="1">Engineering added the tokens to the codebase. A colour or a text size had one name in Figma and the same name in code, so a hand-off pointed to a token instead of a value to copy.</p>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>This is where the back-and-forth dropped: there was nothing to measure or guess, only a token to use.</li>
+  </ul></aside>
+</section>
+
+<section class="chapter" data-theme="light" id="hard">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">06 · What was hard</span>
+      <h2 class="reveal">Building the system with no <em>pause</em> button</h2>
+      <p class="lead reveal" data-delay="1">The team moved fast. There was no separate design-system sprint, so components were made the moment a flow needed them. We went through the screens each flow needed and built what came up, quickly, while the feature itself was being designed.</p>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>Honest trade-off: speed decided the order, not a roadmap for the system.</li>
+  </ul></aside>
+</section>
+
+<section class="chapter" data-theme="dark" id="changed">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">07 · What changed</span>
+      <h2 class="reveal">Fewer questions in hand-off, <em>cleaner</em> releases</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal" data-delay="0"><span class="card__big">01</span><h4>Fewer back-and-forths</h4><p>Everything was linked to the system, so developers had fewer questions about what a screen should look like.</p></div>
+      <div class="card reveal" data-delay="1"><span class="card__big">02</span><h4>Cleaner, faster shipping</h4><p>New screens were put together from parts that already existed in design and in code.</p></div>
+      <div class="card reveal" data-delay="2"><span class="card__big">03</span><h4>One product again</h4><p>Onboarding, Explore and the property pages now share the same buttons, colours and type.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>No numbers here on purpose. Say what you saw: fewer questions, cleaner releases.</li>
+  </ul></aside>
+</section>
+
+<section class="chapter chapter--tight" data-theme="dark" id="next">
+  <div class="wrap spot-nav"><a class="btn" href="smartbricks.html">← All SmartBricks work</a><a class="btn btn--accent" href="smartbricks-onboarding.html">Onboarding case study →</a></div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Radwa Ahmad</span><span><a href="https://www.linkedin.com/in/radwaahmadawad/">LinkedIn</a> · <a href="https://www.behance.net/radwaahmad">Behance</a></span></div></footer>
+<div class="present-hud" aria-label="Presentation controls"><button data-prev aria-label="Previous">←</button><span data-hud-count>1 / 1</span><button data-next aria-label="Next">→</button><span style="margin-left:6px">N = notes · Esc</span></div>
+<div class="notes-panel" id="notesPanel" hidden aria-live="polite"></div>
+<script src="../assets/js/site.js?v=202612262332"></script>
+</body>
+</html>

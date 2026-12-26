@@ -6,8 +6,8 @@
 <title>Radwa Ahmad, Senior Product Designer</title>
 <meta name="description" content="Radwa Ahmad, Senior Product Designer in fintech and real estate. Work from SmartBricks and Thndr.">
 <link rel="preload" href="assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=202612260350">
-<link rel="stylesheet" href="assets/css/site.css?v=202612260350">
+<link rel="stylesheet" href="assets/css/tokens.css?v=202612262332">
+<link rel="stylesheet" href="assets/css/site.css?v=202612262332">
 <style>
   .badge-wrap { display: grid; place-items: center; perspective: 1200px; }
   .lanyard { width: 4px; height: 90px; background: linear-gradient(var(--accent), transparent 120%); margin: 0 auto; }
@@ -42,6 +42,11 @@
   .cs-card__body p { color: var(--text-muted); }
   .home-hero .hero__bg { background: radial-gradient(60% 70% at 85% 40%, rgba(91,59,255,.28), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(214,246,90,.12), transparent 70%), var(--ink); filter: none; }
   .contact-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .cs-card__media--arch { background: linear-gradient(180deg, rgba(14,14,17,.55), rgba(14,14,17,0) 45%, rgba(14,14,17,.35)), #2a2420 url(assets/img/photos/arch-curves-sm.webp) center 75% / cover no-repeat; place-items: start center; }
+  .cs-card__media--arch .cs-card__logo { height: auto; width: min(25%, 150px); margin-top: 6%; border-radius: 0; box-shadow: none; filter: drop-shadow(0 2px 12px rgba(0,0,0,.35)); }
+  .cs-card:hover .cs-card__media--arch .cs-card__logo { transform: none; }
+  .cs-card__meta { position: absolute; bottom: 14px; font-size: .78rem; font-weight: 600; color: #fff; opacity: .9; }
+  .cs-card__meta--l { left: 20px; } .cs-card__meta--r { right: 20px; }
   .cs-card__media--photo { background: #6fa6e8; }
   .cs-card__media--photo img { height: 100%; width: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
   .cs-card__media--text { background: var(--ink-2); color: #f4f3f0; padding: 28px; place-items: end start; }
@@ -133,8 +138,8 @@
     </div>
     <div class="grid-2">
       <a class="cs-card reveal" href="work/smartbricks.html">
-        <div class="cs-card__media"><img src="assets/img/smartbricks/onboarding/new-01-who-are-you.png" alt="" loading="lazy"></div>
-        <div class="cs-card__body"><span class="eyebrow">SmartBricks · Real estate · AI</span><h3>Making AI real-estate investing feel <em>simple</em></h3><p>Sole Senior Product Designer, Dec 2025 – Nov 2026. Onboarding, design system, AI workflow and 7 feature spotlights.</p></div>
+        <div class="cs-card__media cs-card__media--arch"><img class="cs-card__logo" src="assets/img/logos/smartbricks-white.svg" alt="SmartBricks"><span class="cs-card__meta cs-card__meta--l">2025 – 2026</span><span class="cs-card__meta cs-card__meta--r">Product design</span></div>
+        <div class="cs-card__body"><span class="eyebrow">SmartBricks · Real estate · AI</span><h3>Making AI real-estate investing feel <em>simple</em></h3><p>Sole Senior Product Designer, Dec 2025 – Nov 2026. Onboarding, design system, AI workflow and 8 feature spotlights.</p></div>
       </a>
       <a class="cs-card reveal" data-delay="1" href="work/thndr-clouds.html">
         <div class="cs-card__media cs-card__media--photo"><img src="assets/img/thndr/cover.webp" alt="" loading="lazy"></div>
@@ -179,6 +184,6 @@
   b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); base += 180; set(base); } });
 })();
 </script>
-<script src="assets/js/site.js?v=202612260350"></script>
+<script src="assets/js/site.js?v=202612262332"></script>
 </body>
 </html>
