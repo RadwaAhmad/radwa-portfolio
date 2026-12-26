@@ -3,27 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmartBricks: Radwa Ahmad, Senior Product Designer</title>
-<meta name="description" content="Radwa Ahmad, Senior Product Designer. SmartBricks case studies: onboarding redesign and designing with AI.">
+<title>Radwa Ahmad, Senior Product Designer</title>
+<meta name="description" content="Radwa Ahmad, Senior Product Designer in fintech and real estate. Work from SmartBricks and Thndr.">
 <link rel="preload" href="assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=202612252011">
-<link rel="stylesheet" href="assets/css/site.css?v=202612252011">
+<link rel="stylesheet" href="assets/css/tokens.css?v=202612260329">
+<link rel="stylesheet" href="assets/css/site.css?v=202612260329">
 <style>
-  .badge-wrap { display: grid; place-items: center; perspective: 1000px; }
-  .lanyard { width: 4px; height: 90px; background: linear-gradient(var(--accent), transparent 120%); margin: 0 auto; transition: background-color var(--t-theme); }
+  .badge-wrap { display: grid; place-items: center; perspective: 1200px; }
+  .lanyard { width: 4px; height: 90px; background: linear-gradient(var(--accent), transparent 120%); margin: 0 auto; }
+  .badge-swing { transform-origin: 50% -90px; animation: swing 5s ease-in-out infinite; }
+  .badge-swing.is-held { animation-play-state: paused; }
   .badge {
-    width: min(280px, 70vw); aspect-ratio: 5 / 7; border-radius: 26px; padding: 26px;
-    background: var(--ink-2); color: #f4f3f0; border: 1px solid rgba(255,255,255,.12);
-    display: grid; align-content: space-between; transform-origin: 50% -90px;
-    animation: swing 5s ease-in-out infinite; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); cursor: grab;
-    background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 14px 14px;
+    width: min(280px, 70vw); aspect-ratio: 5 / 7; position: relative; transform-style: preserve-3d;
+    cursor: grab; touch-action: none; user-select: none; transition: transform .7s var(--ease-spring);
   }
-  .badge:active { cursor: grabbing; }
+  .badge.is-drag { transition: none; cursor: grabbing; }
+  .badge__face { position: absolute; inset: 0; border-radius: 26px; padding: 26px; display: grid; align-content: space-between;
+    background: var(--ink-2); color: #f4f3f0; border: 1px solid rgba(255,255,255,.12); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 14px 14px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+  .badge__face--back { transform: rotateY(180deg); background-color: var(--lime); color: var(--ink); background-image: radial-gradient(rgba(0,0,0,.08) 1px, transparent 1px); }
+  .badge__face--back a { color: var(--ink); display: block; font-weight: 600; text-decoration: none; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,.15); font-size: .95rem; }
+  .badge__face--back a:hover { text-decoration: underline; }
   .badge__avatar { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font-size: 1.9rem; font-weight: 700; background: var(--lime); color: var(--ink); }
   .badge h3 { font-size: 1.5rem; margin-top: 16px; }
   .badge small { display: block; color: #a5a3ad; margin-top: 6px; font-size: .85rem; }
   .badge footer { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: #a5a3ad; border-top: 1px solid rgba(255,255,255,.12); padding-top: 14px; }
+  .badge__face--back footer { color: rgba(0,0,0,.6); border-color: rgba(0,0,0,.15); }
+  .badge-hint { text-align: center; font-size: .75rem; color: #8d8b95; margin-top: 18px; letter-spacing: .04em; }
   @keyframes swing { 0%,100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
+  @media (prefers-reduced-motion: reduce) { .badge-swing { animation: none; } }
   .cs-card { display: grid; text-decoration: none; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: transform .5s var(--ease-spring), background-color var(--t-theme); }
   .cs-card:hover { transform: translateY(-8px) rotate(-.4deg); }
   .cs-card__media { aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; background: var(--violet); position: relative; }
@@ -32,6 +40,35 @@
   .cs-card:hover .cs-card__media img { transform: translateY(-10px) scale(1.04); }
   .cs-card__body { padding: clamp(22px, 3vw, 32px); display: grid; gap: 10px; }
   .cs-card__body p { color: var(--text-muted); }
+  .home-hero .hero__bg { background: radial-gradient(60% 70% at 85% 40%, rgba(91,59,255,.28), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(214,246,90,.12), transparent 70%), var(--ink); filter: none; }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .cs-card__media--photo { background: #6fa6e8; }
+  .cs-card__media--photo img { height: 100%; width: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
+  .cs-card__media--text { background: var(--ink-2); color: #f4f3f0; padding: 28px; place-items: end start; }
+  .cs-card__media--text strong { font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1; letter-spacing: -.03em; }
+  .cs-card__media--text span { display: block; color: #a5a3ad; margin-top: 10px; font-size: .9rem; }
+  .cs-card .eyebrow-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .xp { list-style: none; margin: 0; padding: 0; display: grid; }
+  .xp li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .xp li:last-child { border-bottom: 1px solid var(--line); }
+  .xp b { font-weight: 600; }
+  .xp p { grid-column: 1 / -1; margin: 0; color: var(--text-muted); font-size: var(--fs-sm); max-width: 70ch; }
+  .xp time { color: var(--text-muted); font-size: var(--fs-sm); white-space: nowrap; }
+  .home-hero h1 { font-size: clamp(2.6rem, 1.6rem + 4.4vw, 5.6rem); }
+  .home-hero .lead { max-width: 52ch; }
+  @media (max-width: 899px) {
+    .home-hero { padding-top: 110px; padding-bottom: 72px; }
+    .home-hero .split { gap: 8px; }
+    .home-hero .badge-wrap { order: -1; margin-bottom: 8px; }
+    .home-hero .lanyard { height: 40px; }
+    .home-hero .badge-swing { transform-origin: 50% -40px; }
+    .home-hero .badge { width: 190px; }
+    .home-hero .badge__face { padding: 18px; border-radius: 20px; }
+    .home-hero .badge__avatar { width: 56px; height: 56px; font-size: 1.3rem; }
+    .home-hero .badge h3 { font-size: 1.15rem; margin-top: 10px; }
+    .home-hero .badge__face--back a { padding: 7px 0; font-size: .82rem; }
+    .contact-row .btn { flex: 1 1 auto; justify-content: center; }
+  }
 </style>
 </head>
 <body data-theme="dark">
@@ -46,63 +83,102 @@
 </header>
 
 <main id="main">
-<section class="chapter hero hero--photo" data-theme="dark">
+<section class="chapter hero home-hero" data-theme="dark">
   <div class="hero__bg" aria-hidden="true"></div>
-  <div class="pill-field" aria-hidden="true"><div class="pill-row is-soft" style="--dur:55s"><span class="pill">Central AC</span><span class="pill">Study Room</span><span class="pill">Gym</span><span class="pill pill--green">High ROI <i>↗</i></span><span class="pill">Balcony</span><span class="pill pill--violet">Core+</span><span class="pill">Liquidity</span><span class="pill">Sea view</span><span class="pill">Central AC</span><span class="pill">Study Room</span><span class="pill">Gym</span><span class="pill pill--green">High ROI <i>↗</i></span><span class="pill">Balcony</span><span class="pill pill--violet">Core+</span><span class="pill">Liquidity</span><span class="pill">Sea view</span></div><div class="pill-row" style="--dur:45s"><span class="pill pill--violet">✦ Onboarding flow</span><span class="pill">Personalized feed</span><span class="pill pill--blue">Market timing</span><span class="pill">Value Add</span><span class="pill">Cash flow</span><span class="pill pill--green">Return</span><span class="pill pill--violet">✦ Onboarding flow</span><span class="pill">Personalized feed</span><span class="pill pill--blue">Market timing</span><span class="pill">Value Add</span><span class="pill">Cash flow</span><span class="pill pill--green">Return</span></div><div class="pill-row is-soft" style="--dur:60s"><span class="pill pill--green">● Undervalued</span><span class="pill pill--blue">● Verified</span><span class="pill pill--pink">High Demand <i>↗</i></span><span class="pill">Ready</span><span class="pill">Off-plan</span><span class="pill pill--pink">Risk</span><span class="pill pill--lime">✦ Best Value</span><span class="pill pill--green">● Undervalued</span><span class="pill pill--blue">● Verified</span><span class="pill pill--pink">High Demand <i>↗</i></span><span class="pill">Ready</span><span class="pill">Off-plan</span><span class="pill pill--pink">Risk</span><span class="pill pill--lime">✦ Best Value</span></div></div>
   <div class="wrap split">
     <div>
-      <span class="eyebrow">Selected work · SmartBricks</span>
-      <h1 class="reveal grad-text" style="margin-top:18px">Making AI real-estate investing feel <em>simple</em></h1>
+      <span class="eyebrow">Radwa Ahmad · Senior Product Designer</span>
+      <h1 class="reveal grad-text" style="margin-top:18px">I turn complex products into <em>simple</em> decisions</h1>
       <div class="hero__meta reveal" data-delay="1">
-        <p class="lead">I was the sole Senior Product Designer at SmartBricks, an AI-powered property investment platform for the UAE. I built the design system from scratch and redesigned the core B2C journeys.</p>
-        <div class="chips"><span class="chip chip--accent">Dec 2025 – Nov 2026</span><span class="chip">B2C · Web app</span><span class="chip">Design system</span><span class="chip">AI-assisted workflow</span></div>
+        <p class="lead">I work on products with a lot going on: many questions, many numbers, many rules. At SmartBricks I cut onboarding from 18 questions to 5. At Thndr I designed Clouds, a savings feature.</p>
+        <div class="chips"><span class="chip chip--accent">Sole designer</span><span class="chip">Data-informed</span><span class="chip">Design systems</span><span class="chip">AI in my workflow</span></div>
+        <div class="contact-row">
+          <a class="btn btn--accent" href="mailto:radwaawad88@gmail.com">Email me</a>
+          <a class="btn" href="tel:+201146768213">Call</a>
+          <a class="btn" href="assets/Radwa-Ahmad-Awad-CV.pdf" download>Download CV ↓</a>
+        </div>
       </div>
     </div>
     <div class="badge-wrap reveal" data-delay="2">
       <div>
         <div class="lanyard" aria-hidden="true"></div>
-        <div class="badge" role="img" aria-label="Name badge: Radwa Ahmad, Senior Product Designer">
-          <div><div class="badge__avatar">RA</div><h3>Radwa Ahmad</h3><small>Senior Product Designer</small></div>
-          <footer>Product design · AI</footer>
+        <div class="badge-swing">
+          <div class="badge" id="badge" tabindex="0" role="button" aria-label="Name badge. Drag to spin, click to flip for contact details">
+            <div class="badge__face">
+              <div><div class="badge__avatar">RA</div><h3>Radwa Ahmad</h3><small>Senior Product Designer</small></div>
+              <footer>Complex → simple</footer>
+            </div>
+            <div class="badge__face badge__face--back">
+              <div><b style="font-size:1.1rem">Get in touch</b>
+                <a href="mailto:radwaawad88@gmail.com">radwaawad88@gmail.com</a>
+                <a href="tel:+201146768213">+20 114 676 8213</a>
+                <a href="assets/Radwa-Ahmad-Awad-CV.pdf" download>Download CV ↓</a>
+                <a href="https://www.linkedin.com/in/radwaahmadawad/">LinkedIn ↗</a></div>
+              <footer>Tap to flip back</footer>
+            </div>
+          </div>
         </div>
+        <p class="badge-hint">Drag to spin · tap to flip</p>
       </div>
     </div>
   </div>
 </section>
 
+
 <section class="chapter" data-theme="light" id="work">
   <div class="wrap">
     <div class="chapter-head">
-      <span class="eyebrow">Two case studies</span>
-      <h2 class="reveal">Pick a <em>story</em></h2>
+      <span class="eyebrow">Selected work</span>
+      <h2 class="reveal">Selected <em>work</em></h2>
     </div>
     <div class="grid-2">
-      <a class="cs-card reveal" href="work/smartbricks-onboarding.html">
+      <a class="cs-card reveal" href="work/smartbricks.html">
         <div class="cs-card__media"><img src="assets/img/smartbricks/onboarding/new-01-who-are-you.png" alt="" loading="lazy"></div>
-        <div class="cs-card__body"><span class="eyebrow">B2C · Onboarding</span><h3>From an 18-question chat to a <em>5-step</em> start</h3><p>14× completed onboardings. Abandonment from 66% to under 20%.</p></div>
+        <div class="cs-card__body"><span class="eyebrow">SmartBricks · Real estate · AI</span><h3>Making AI real-estate investing feel <em>simple</em></h3><p>Sole Senior Product Designer, Dec 2025 – Nov 2026. Onboarding, design system, AI workflow and 7 feature spotlights.</p></div>
       </a>
-      <a class="cs-card reveal" data-delay="1" href="work/smartbricks-ai.html">
-        <div class="cs-card__media cs-card__media--lime"><img src="assets/img/smartbricks/explore/card-after.png" alt="" loading="lazy"></div>
-        <div class="cs-card__body"><span class="eyebrow">AI · Workflow</span><h3>Designing with <em>AI</em>, without becoming an executor</h3><p>Claude, PostHog and AI prototypes across SmartBricks features, and what it changed for the team.</p></div>
+      <a class="cs-card reveal" data-delay="1" href="work/thndr-clouds.html">
+        <div class="cs-card__media cs-card__media--photo"><img src="assets/img/thndr/cover.webp" alt="" loading="lazy"></div>
+        <div class="cs-card__body"><span class="eyebrow">Thndr · Fintech · Savings</span><h3>Thndr <em>Clouds</em>: giving idle cash a reason to stay</h3><p>Sole designer, Jun 2024 – Dec 2025. Engagement went from 2% to 30%.</p></div>
       </a>
     </div>
   </div>
 </section>
-<section class="chapter" data-theme="light" id="more">
+
+<section class="chapter" data-theme="light" id="experience">
   <div class="wrap">
     <div class="chapter-head">
-      <span class="eyebrow">More SmartBricks work</span>
-      <h2 class="reveal">Feature <em>spotlights</em></h2>
-      <p class="lead reveal" data-delay="1">Shorter looks at other parts of the product I designed: the problem, what I designed, the screens and the results.</p>
+      <span class="eyebrow">Experience</span>
+      <h2 class="reveal">Where I've <em>worked</em></h2>
     </div>
-    <div class="feat-grid"><a class="feat-card reveal" data-delay="0" href="work/spotlight-property-details.html"><div class="feat-card__img"><img src="assets/img/smartbricks/features/pdp-desktop-top.webp" alt="" loading="lazy"></div><div class="feat-card__body"><h4>Property details page</h4><p>+33% median session time</p></div></a><a class="feat-card reveal" data-delay="1" href="work/spotlight-guest-mode.html"><div class="feat-card__img"><img src="assets/img/smartbricks/features/guest-signin.webp" alt="" loading="lazy"></div><div class="feat-card__body"><h4>Guest mode</h4><p>3.3% → 25.1% saw the product</p></div></a><a class="feat-card reveal" data-delay="2" href="work/spotlight-upgrade-to-pro.html"><div class="feat-card__img"><img src="assets/img/smartbricks/features/pro-sheet.webp" alt="" loading="lazy"></div><div class="feat-card__body"><h4>Upgrade to Pro & banners</h4><p>Plans, upsell sheet & banners</p></div></a><a class="feat-card reveal" data-delay="0" href="work/spotlight-advisor.html"><div class="feat-card__img"><img src="assets/img/smartbricks/features/adv-m-start.webp" alt="" loading="lazy"></div><div class="feat-card__body"><h4>SmartBricks Advisor</h4><p>AI investment chat</p></div></a><a class="feat-card reveal" data-delay="1" href="work/spotlight-rent-sale-optimisation.html"><div class="feat-card__img"><img src="assets/img/smartbricks/features/rent-toggle-d.webp" alt="" loading="lazy"></div><div class="feat-card__body"><h4>Rent & sale optimisation</h4><p>Rent + sale toggle</p></div></a><a class="feat-card reveal" data-delay="2" href="work/spotlight-home.html"><div class="feat-card__img"><img src="assets/img/smartbricks/features/home-d-default.webp" alt="" loading="lazy"></div><div class="feat-card__body"><h4>Home page</h4><p>Mobile + desktop</p></div></a><a class="feat-card reveal" data-delay="0" href="work/spotlight-portfolio.html"><div class="feat-card__img"><img src="assets/img/smartbricks/features/port-uae.webp" alt="" loading="lazy"></div><div class="feat-card__body"><h4>Portfolio</h4><p>Track and add properties</p></div></a></div>
+    <ul class="xp reveal">
+      <li><b>Senior Product Designer · SmartBricks</b><time>Dec 2025 – Nov 2026</time><p>Sole product designer. Redesigned onboarding, explore, property cards, portfolio and guest mode, and built the design system while shipping features.</p></li>
+      <li><b>Product Designer · Thndr</b><time>Jun 2024 – Dec 2025</time><p>Sole designer of Thndr Clouds. Also designed internal admin tools and early banking features, and drafted a UX writing guide.</p></li>
+      <li><b>Product Designer · Chaizer</b><time>Jul 2022 – Jul 2023</time><p>Remote, sole product designer across the company's digital platforms.</p></li>
+      <li><b>UX Designer · Voktech</b><time>Apr 2022 – Jun 2022</time><p>Designed apps for expenses, invoices, inventory and reports.</p></li>
+      <li><b>Customer Champion, Quality Team · Voktech</b><time>Jan 2020 – Apr 2022</time><p>Tested products before launch and represented the client's voice.</p></li>
+    </ul>
   </div>
 </section>
 </main>
 
-<footer class="site-footer"><div class="wrap"><span>© 2026 Radwa Ahmad</span><span><a href="https://www.linkedin.com/in/radwaahmadawad/">LinkedIn</a> · <a href="https://www.behance.net/radwaahmad">Behance</a></span></div></footer>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Radwa Ahmad</span><span><a href="mailto:radwaawad88@gmail.com">Email</a> · <a href="tel:+201146768213">Phone</a> · <a href="https://www.linkedin.com/in/radwaahmadawad/">LinkedIn</a> · <a href="https://www.behance.net/radwaahmad">Behance</a></span></div></footer>
 <div class="present-hud"><button data-prev aria-label="Previous">←</button><span data-hud-count>1 / 1</span><button data-next aria-label="Next">→</button></div>
 <div class="notes-panel" id="notesPanel" hidden></div>
-<script src="assets/js/site.js?v=202612252011"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 1. Badge: drag to spin, click/tap to flip
+  const b = document.getElementById('badge'), sw = b.parentElement;
+  let base = 0, rot = 0, startX = 0, moved = false, down = false;
+  const set = (r) => { b.style.transform = `rotateY(${r}deg)`; };
+  b.addEventListener('pointerdown', (e) => { if (e.target.closest('a')) return; down = true; moved = false; startX = e.clientX; b.setPointerCapture(e.pointerId); b.classList.add('is-drag'); sw.classList.add('is-held'); });
+  b.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - startX; if (Math.abs(dx) > 4) moved = true; rot = base + dx * 0.9; set(rot); });
+  const end = () => { if (!down) return; down = false; b.classList.remove('is-drag'); sw.classList.remove('is-held');
+    base = moved ? Math.round(rot / 180) * 180 : base + 180; set(base); };
+  b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
+  b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); base += 180; set(base); } });
+})();
+</script>
+<script src="assets/js/site.js?v=202612260329"></script>
 </body>
 </html>

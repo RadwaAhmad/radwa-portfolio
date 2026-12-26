@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thndr Clouds · Radwa Ahmad</title>
+<meta name="description" content="Thndr Clouds, a savings feature inside an investing app. Case study by Radwa Ahmad, Senior Product Designer.">
+<link rel="preload" href="../assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css?v=202612260329">
+<link rel="stylesheet" href="../assets/css/site.css?v=202612260329">
+<style>
+  .th-cover { margin-top: clamp(32px, 5vw, 56px); border-radius: var(--r-lg); overflow: hidden; }
+  .th-cover img { display: block; width: 100%; height: auto; }
+  .th-fig { margin: 0; display: grid; gap: 10px; }
+  .th-fig .shot { border-radius: 18px; background: #1b1b1f; }
+  .th-steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 0; }
+  .th-steps li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .th-steps li::before { content: counter(s, decimal-leading-zero); grid-row: span 2; font-weight: 700; color: var(--accent); }
+  .th-steps b { font-weight: 600; }
+  .th-steps p { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); max-width: 62ch; }
+  .th-problem { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; }
+  .th-problem li { padding: 14px 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+  .th-two { display: grid; gap: 22px; }
+  @media (min-width: 900px) { .th-two { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .hero--sky .hero__bg {
+    background:
+      linear-gradient(90deg, rgba(14,14,17,.88) 0%, rgba(14,14,17,.55) 42%, rgba(14,14,17,.05) 100%),
+      linear-gradient(180deg, transparent 60%, var(--ink) 100%),
+      url(../assets/img/thndr/sky.webp) center 30% / cover no-repeat;
+    background-color: var(--ink); filter: none; }
+  .hero--sky .hero__bg::after { display: none; }
+  @media (max-width: 899px) {
+    .hero--sky .hero__bg { background:
+      linear-gradient(180deg, rgba(14,14,17,.55) 0%, rgba(14,14,17,.8) 55%, var(--ink) 100%),
+      url(../assets/img/thndr/sky-sm.webp) 70% 20% / cover no-repeat;
+      background-color: var(--ink); }
+  }
+</style>
+</head>
+<body data-theme="dark">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="brand" href="../index.html#work" aria-label="Radwa Ahmad: back to home"><span class="brand__mark">RA</span>Radwa Ahmad</a>
+  <div class="header-actions">
+    <a class="btn" href="../index.html#work">All work →</a>
+    <button class="btn btn--accent" id="presentBtn" aria-pressed="false" title="Presentation mode (P)">▶ <span class="btn__label">Present</span> <kbd>P</kbd></button>
+  </div>
+</header>
+<main id="main">
+
+<section class="chapter hero hero--photo hero--sky" data-theme="dark" id="top">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow">Thndr · Fintech · Savings</span>
+    <h1 class="reveal" style="margin-top:18px;max-width:18ch;font-size:var(--fs-2xl)">Thndr <em>Clouds</em>: giving idle cash a reason to stay</h1>
+    <div class="hero__meta reveal" data-delay="1">
+      <p class="lead">I was the sole product designer on Clouds, Thndr's savings feature. Users create named savings pots inside the investing app, set a goal if they want one, and earn returns on money that used to sit still.</p>
+      <div class="chips"><span class="chip chip--accent">Jun 2024 – Dec 2025</span><span class="chip">Mobile app</span><span class="chip">Sole designer</span></div>
+    </div>
+    <figure class="th-cover reveal" data-delay="2"><img src="../assets/img/thndr/cover.webp" alt="Thndr Clouds: a phone showing a savings cloud called Trip to Bali"></figure>
+  </div>
+  <aside class="notes"><ul><li>One-line version: users were leaving cash idle in their wallets, Clouds gave it a goal and a return.</li><li>I was the only designer, working with the Design Manager and the PM.</li></ul></aside>
+</section>
+
+<section class="chapter" data-theme="light" id="problem">
+  <div class="wrap th-two">
+    <div class="chapter-head" style="margin:0">
+      <span class="eyebrow">01 · The problem</span>
+      <p class="pull reveal">Users kept cash sitting in their investment wallets. They called it <em>"money in the drawer"</em> (<bdi lang="ar" dir="rtl">فلوس في الدرج</bdi>).</p>
+    </div>
+    <div class="reveal" data-delay="1">
+      <p class="muted" style="margin:0">There was no structured or goal-based way to save inside the app. So that cash either sat there or left. This caused three things:</p>
+      <ul class="th-problem">
+        <li>Some users withdrew everything, and Thndr lost them.</li>
+        <li>Users had no clear way to grow that money with intention.</li>
+        <li>The cash earned nothing while it waited.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><ul><li>Start with the users' own words: "money in the drawer".</li><li>The brief came as a PRD from the PM. My job was to make saving feel easy and automatic.</li></ul></aside>
+</section>
+
+<section class="chapter" data-theme="light" id="design">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">02 · What I designed</span>
+      <h2 class="reveal">A savings pot that feels <em>personal</em></h2>
+      <p class="muted">Creating a Cloud takes three steps. The goal is optional, so nobody gets stuck on it.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal" data-delay="0"><span class="card__big">01</span><h4>Name it</h4><p>"What are you saving for?" with suggestions like Trip, New home and Emergencies, so users don't start from a blank field.</p></div>
+      <div class="card reveal" data-delay="1"><span class="card__big">02</span><h4>Make it theirs</h4><p>Users pick an image for the Cloud. It is a small step, but it makes the pot feel like their own.</p></div>
+      <div class="card reveal" data-delay="2"><span class="card__big">03</span><h4>Top up, goal optional</h4><p>Top up from the investing wallet. A goal can be skipped and changed anytime in the Cloud's settings.</p></div>
+    </div>
+    <figure class="th-fig reveal" style="margin-top:28px"><div class="shot shot--wide"><img src="../assets/img/thndr/create-flow.webp" alt="Create cloud flow: name, image, goal, top up" loading="lazy"></div><figcaption>Create cloud flow: name, image, goal, then top up.</figcaption></figure>
+  </div>
+  <aside class="notes"><ul><li>Walk the flow left to right. Point out "Skip goal and create cloud": the goal never blocks.</li></ul></aside>
+</section>
+
+<section class="chapter" data-theme="light" id="screens">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">03 · Key screens</span>
+      <h2 class="reveal">From empty to <em>active</em></h2>
+    </div>
+    <div class="th-two">
+      <figure class="th-fig reveal"><div class="shot shot--wide"><img src="../assets/img/thndr/listing-empty.webp" alt="Clouds listing, empty state" loading="lazy"></div><figcaption><b>Empty state.</b> Explains what Clouds do in two cards and gives one clear action: create your first cloud.</figcaption></figure>
+      <figure class="th-fig reveal" data-delay="1"><div class="shot shot--wide"><img src="../assets/img/thndr/listing-active.webp" alt="Clouds listing, active state" loading="lazy"></div><figcaption><b>Active state.</b> Each Cloud shows its name, balance and progress toward the goal, so users can scan them at a glance.</figcaption></figure>
+      <figure class="th-fig reveal"><div class="shot shot--wide"><img src="../assets/img/thndr/goal-calc.webp" alt="Goal calculator" loading="lazy"></div><figcaption><b>Goal calculator.</b> Enter an amount, a duration and how often to top up. It suggests a top-up and estimates the gains.</figcaption></figure>
+      <figure class="th-fig reveal" data-delay="1"><div class="shot shot--wide"><img src="../assets/img/thndr/created.webp" alt="Savings cloud created confirmation screens" loading="lazy"></div><figcaption><b>Confirmation.</b> A light moment after creating or topping up, with a nudge to keep the Cloud topped up.</figcaption></figure>
+    </div>
+  </div>
+  <aside class="notes"><ul><li>Goal calculator: the point is turning a big target into a monthly number.</li><li>All amounts in the calculator are labelled as estimates in the product.</li></ul></aside>
+</section>
+
+<section class="chapter" data-theme="light" id="process">
+  <div class="wrap th-two">
+    <div>
+      <div class="chapter-head" style="margin-bottom:18px">
+        <span class="eyebrow">04 · How I worked</span>
+        <h2 class="reveal">Tested <em>three</em> times before launch</h2>
+      </div>
+      <ol class="th-steps reveal">
+        <li><b>Started from the PRD</b><p>Reviewed it with the PM to agree on goals, scope and user stories.</p></li>
+        <li><b>Looked at behaviour and other apps</b><p>Why users left money idle, and how other apps handle saving spaces.</p></li>
+        <li><b>Mapped the flows</b><p>Create a Cloud, top up, set a goal: every key action and decision point.</p></li>
+        <li><b>Wireframes, then high fidelity</b><p>With feedback from the Design Manager and PM along the way.</p></li>
+        <li><b>Prototype and usability testing</b><p>Three rounds with small groups of real users. Round 1 checked first reactions, rounds 2 and 3 tested the revised flows and copy.</p></li>
+        <li><b>Refined and handed off</b><p>Clearer copy and onboarding, aligned with the Thndr design system, then specs for developers.</p></li>
+      </ol>
+    </div>
+    <div class="reveal" data-delay="1">
+      <div class="stats">
+        <div class="stat"><span class="stat__num">30+</span><span class="stat__label">screens</span></div>
+        <div class="stat"><span class="stat__num">7+</span><span class="stat__label">flows</span></div>
+        <div class="stat"><span class="stat__num">15+</span><span class="stat__label">states beyond the happy path</span></div>
+      </div>
+      <figure class="th-fig" style="margin-top:22px"><div class="shot shot--wide"><img src="../assets/img/thndr/wireframes.webp" alt="Clouds wireframes" loading="lazy"></div><figcaption>Wireframes for the main flows.</figcaption></figure>
+    </div>
+  </div>
+  <aside class="notes"><ul><li>States beyond the happy path: empty, no goal, skipped steps and similar.</li></ul></aside>
+</section>
+
+<section class="chapter" data-theme="dark" id="impact">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">05 · What changed</span>
+      <h2 class="reveal">Clouds became where the <em>cash</em> lives</h2>
+    </div>
+    <div class="stats">
+      <div class="stat stat--hero reveal"><span class="stat__num">2% → 30%</span><span class="stat__label">engagement, from the first version to after launch</span></div>
+      <div class="stat reveal" data-delay="1"><span class="stat__num">10×</span><span class="stat__label">deposits among Clouds users compared to non-Cloud users</span></div>
+      <div class="stat reveal" data-delay="2"><span class="stat__num">80%</span><span class="stat__label">of wallet cash now comes from users who use Clouds</span></div>
+    </div>
+  </div>
+  <aside class="notes"><ul><li>2% → 30%: engagement with the first version vs after launch.</li><li>10×: Clouds users deposit ten times more than users without Clouds.</li><li>80%: most of the cash in wallets now belongs to Clouds users.</li></ul></aside>
+</section>
+
+<section class="chapter chapter--tight" data-theme="dark" id="next">
+  <div class="wrap spot-nav"><a class="btn" href="../index.html#work">← All work</a><a class="btn btn--accent" href="smartbricks.html">SmartBricks →</a></div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Radwa Ahmad</span><span><a href="https://www.linkedin.com/in/radwaahmadawad/">LinkedIn</a> · <a href="https://www.behance.net/radwaahmad">Behance</a></span></div></footer>
+<div class="present-hud" aria-label="Presentation controls"><button data-prev aria-label="Previous">←</button><span data-hud-count>1 / 1</span><button data-next aria-label="Next">→</button><span style="margin-left:6px">N = notes · Esc</span></div>
+<div class="notes-panel" id="notesPanel" hidden aria-live="polite"></div>
+<script src="../assets/js/site.js?v=202612260329"></script>
+</body>
+</html>
