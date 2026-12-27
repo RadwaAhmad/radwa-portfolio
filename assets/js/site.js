@@ -20,7 +20,7 @@
   /* 2. Reveal on scroll */
   const revealIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); revealIO.unobserve(e.target); } });
-  }, { threshold: 0.15 });
+  }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.reveal').forEach((el) => revealIO.observe(el));
 
   /* 3. Count-up numbers: <span data-count="287" data-decimals="0" data-prefix="" data-suffix="">287</span> */
