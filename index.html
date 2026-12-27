@@ -6,8 +6,8 @@
 <title>Radwa Ahmad, Senior Product Designer</title>
 <meta name="description" content="Radwa Ahmad, Senior Product Designer in fintech and real estate. Work from SmartBricks and Thndr.">
 <link rel="preload" href="assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=202612270428">
-<link rel="stylesheet" href="assets/css/site.css?v=202612270428">
+<link rel="stylesheet" href="assets/css/tokens.css?v=202612271112">
+<link rel="stylesheet" href="assets/css/site.css?v=202612271112">
 <style>
   .badge-wrap { display: grid; place-items: center; perspective: 1200px; }
   .lanyard { width: 4px; height: 90px; background: linear-gradient(var(--accent), transparent 120%); margin: 0 auto; }
@@ -32,6 +32,19 @@
   .badge-hint { text-align: center; font-size: .75rem; color: #8d8b95; margin-top: 18px; letter-spacing: .04em; }
   @keyframes swing { 0%,100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
   @media (prefers-reduced-motion: reduce) { .badge-swing { animation: none; } }
+  .impact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .impact__tile { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: clamp(170px, 16vw, 220px); padding: clamp(20px, 2.2vw, 28px); border-radius: 22px; color: #0e0e11; transition: transform .4s var(--ease-spring); }
+  .impact__tile:hover { transform: translateY(-4px); }
+  .impact__num { font-size: clamp(2rem, 1.2rem + 2vw, 2.75rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; margin-left: -.05em; }
+  .impact__label { font-size: var(--fs-sm); line-height: 1.4; max-width: 32ch; opacity: .78; }
+  .impact__tile:nth-child(1) { background: #5b3bff; color: #fff; }
+  .impact__tile:nth-child(2) { background: #d6f65a; }
+  .impact__tile:nth-child(3) { background: #cfe4ff; }
+  .impact__tile:nth-child(4) { background: #ffd9c2; }
+  .impact__tile:nth-child(5) { background: #e4dcff; }
+  .impact__tile:nth-child(6) { background: #0e0e11; color: #f5f3ee; }
+  @media (max-width: 1100px) { .impact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .impact { grid-template-columns: 1fr; gap: 10px; } .impact__tile { min-height: 0; gap: 22px; padding: 20px; border-radius: 18px; } }
   .cs-card { display: grid; text-decoration: none; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: transform .5s var(--ease-spring), background-color var(--t-theme); }
   .cs-card:hover { transform: translateY(-8px) rotate(-.4deg); }
   .cs-card__media { aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; background: var(--violet); position: relative; }
@@ -130,6 +143,18 @@
 </section>
 
 
+<section class="chapter" data-theme="light" id="impact">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">Impact</span>
+      <h2 class="reveal">What moved after the work <em>shipped</em></h2>
+      <p class="lead reveal" data-delay="1">Each number belongs to one piece of work, measured after it shipped.</p>
+    </div>
+    <div class="impact"><div class="impact__tile reveal"><span class="impact__num">14×</span><span class="impact__label">more investors completed onboarding, SmartBricks</span></div><div class="impact__tile reveal"><span class="impact__num">2% → 30%</span><span class="impact__label">engagement with Thndr Clouds, from the first version to after launch</span></div><div class="impact__tile reveal"><span class="impact__num">66% → &lt;20%</span><span class="impact__label">onboarding abandonment, SmartBricks</span></div><div class="impact__tile reveal"><span class="impact__num">10×</span><span class="impact__label">deposits among Thndr Clouds users compared to non-Cloud users</span></div><div class="impact__tile reveal"><span class="impact__num">3.3% → 25.1%</span><span class="impact__label">of SmartBricks visitors got to see the product, with guest mode</span></div><div class="impact__tile reveal"><span class="impact__num">+33%</span><span class="impact__label">median session time on SmartBricks property pages</span></div></div>
+  </div>
+  <aside class="notes"><ul><li>Lead with 14× and 2% → 30%: one per company.</li><li>Every number here is also on its case-study page, with its time period.</li></ul></aside>
+</section>
+
 <section class="chapter" data-theme="light" id="work">
   <div class="wrap">
     <div class="chapter-head">
@@ -184,6 +209,6 @@
   b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); base += 180; set(base); } });
 })();
 </script>
-<script src="assets/js/site.js?v=202612270428"></script>
+<script src="assets/js/site.js?v=202612271112"></script>
 </body>
 </html>

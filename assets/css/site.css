@@ -606,3 +606,13 @@ html.viewer-open { overflow: hidden; }
 .ds-gallery figcaption p { margin: 0; font-size: .92rem; line-height: 1.5; color: var(--text-muted); }
 @media (max-width: 760px) { .ds-gallery { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .site-header .btn { white-space: nowrap; } .brand { white-space: nowrap; } }
+/* Stats in one playful row (Thndr process) */
+.stats--row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.stats--row .stat { padding: 18px 16px; border: 0; color: #0e0e11; gap: 6px; }
+.stats--row .stat:nth-child(1) { background: #cfe4ff; transform: rotate(-2deg); }
+.stats--row .stat:nth-child(2) { background: #e6f7a8; transform: rotate(1.5deg) translateY(6px); }
+.stats--row .stat:nth-child(3) { background: #e4dcff; transform: rotate(-1deg); }
+.stats--row .stat:hover { transform: rotate(0) translateY(-4px); }
+.stats--row .stat__num { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3rem); }
+.stats--row .stat__label { color: rgba(14,14,17,.7); font-size: .85rem; line-height: 1.3; }
+@media (max-width: 640px) { .stats--row .stat { padding: 14px 12px; border-radius: 16px; } .stats--row .stat__label { font-size: .78rem; } }
