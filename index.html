@@ -6,8 +6,8 @@
 <title>Radwa Ahmad, Senior Product Designer</title>
 <meta name="description" content="Radwa Ahmad, Senior Product Designer in fintech and real estate. Work from SmartBricks and Thndr.">
 <link rel="preload" href="assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=202612271857">
-<link rel="stylesheet" href="assets/css/site.css?v=202612271857">
+<link rel="stylesheet" href="assets/css/tokens.css?v=202612272032">
+<link rel="stylesheet" href="assets/css/site.css?v=202612272032">
 <style>
   .badge-wrap { position: relative; isolation: isolate; display: grid; place-items: center; perspective: 1200px; }
   .badge-wrap::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 46%; width: min(560px, 120%); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
@@ -94,7 +94,7 @@
   .jart { position: relative; width: clamp(150px, 22vw, 270px); aspect-ratio: 1; }
   .jburst { position: absolute; inset: -26%; width: 152%; height: 152%; transition: transform 1.2s var(--ease-spring); }
   .jphoto { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--bc); box-shadow: 0 20px 40px -22px rgba(0,0,0,.45); }
-  .jphoto img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); mix-blend-mode: luminosity; opacity: .28; }
+  .jphoto img { width: 100%; height: 100%; object-fit: cover; opacity: .26; }
   .jlogo { position: absolute; inset: 0; display: grid; place-items: center; }
   .jlogo img { width: 62%; height: 62%; object-fit: contain; }
   .jlogo--sb img { width: 50%; height: 50%; }
@@ -114,14 +114,14 @@
   .js .jstop.is-in .jart, .js .jstop.is-in .jtxt { opacity: 1; transform: none; }
   .jstop.is-in .jburst { transform: rotate(18deg); }
   @media (max-width: 640px) {
-    .jstop { grid-template-columns: 1fr; gap: 26px; min-height: 0; padding: 34px 0; }
-    .jstop .jart { width: 52vw; order: 0 !important; }
-    .jstop:nth-child(odd) .jart { justify-self: end; margin-right: 6vw; }
-    .jstop:nth-child(even) .jart { justify-self: start; margin-left: 6vw; }
+    .jstop { grid-template-columns: 1fr; gap: 22px; min-height: 0; padding: 28px 0; }
+    .jstop .jart { width: 17vw; max-width: 75px; order: 0 !important; }
+    .jstop:nth-child(odd) .jart { justify-self: end; margin-right: 10vw; }
+    .jstop:nth-child(even) .jart { justify-self: start; margin-left: 10vw; }
     .jstop .jtxt { max-width: 30ch; position: relative; background: var(--paper); border-radius: 14px; padding: 10px 8px; }
     .jstop:nth-child(odd) .jtxt { justify-self: end; text-align: right; }
     .jstop:nth-child(even) .jtxt { justify-self: start; text-align: left; }
-    .jline { font-size: 1rem; } .jring text { font-size: 11px; }
+    .jline { font-size: 1rem; } .jring text { font-size: 17px; letter-spacing: .14em; }
   }
   @media (prefers-reduced-motion: reduce) { .js .jstop .jart, .js .jstop .jtxt { opacity: 1; transform: none; transition: none; } }
   .cs-card { display: grid; text-decoration: none; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: transform .5s var(--ease-spring), background-color var(--t-theme); }
@@ -264,19 +264,19 @@
     <div class="journey" data-journey>
       <svg class="jpath" aria-hidden="true"><path/></svg>
       <div class="jstop" data-burst="rays" data-c="#d6f65a" data-label="Proptech · Dubai ·">
-        <div class="jart" style="--bc:#0e0e11"><div class="jphoto"><img src="assets/img/photos/arch-curves-sm.webp" alt="" loading="lazy"></div><span class="jlogo jlogo--sb"><img src="assets/img/logos/smartbricks-mark.svg" alt="SmartBricks"></span></div>
+        <div class="jart" style="--bc:#0e0e11"><div class="jphoto"><img src="assets/img/experience/smartbricks.webp" alt="" loading="lazy" width="400" height="400"></div><span class="jlogo jlogo--sb"><img src="assets/img/logos/smartbricks-mark.svg" alt="SmartBricks"></span></div>
         <div class="jtxt"><span class="jyr">2025 – 2026</span><div class="jdates">Dec 2025 – Nov 2026</div><div class="jrole">Senior Product Designer <span>· SmartBricks</span></div><p class="jline">The only designer. Rebuilt onboarding, explore and guest mode, and built the design system while features kept shipping.</p></div>
       </div>
       <div class="jstop" data-burst="star" data-c="#f5e100" data-label="Fintech · Investing ·">
-        <div class="jart" style="--bc:#ffff00"><div class="jphoto"><img src="assets/img/thndr/sky-sm.webp" alt="" loading="lazy"></div><span class="jlogo"><img src="assets/img/logos/thndr.webp" alt="Thndr"></span></div>
+        <div class="jart" style="--bc:#ffff00"><div class="jphoto"><img src="assets/img/experience/thndr.webp" alt="" loading="lazy" width="400" height="400"></div><span class="jlogo"><img src="assets/img/logos/thndr.webp" alt="Thndr"></span></div>
         <div class="jtxt"><span class="jyr">2024 – 2025</span><div class="jdates">Jun 2024 – Dec 2025</div><div class="jrole">Product Designer <span>· Thndr</span></div><p class="jline">Designed Thndr Clouds from the first sketch to launch, plus internal admin tools and early banking features.</p></div>
       </div>
       <div class="jstop" data-burst="petals" data-c="#4cc94f" data-label="Remote · All platforms ·">
-        <div class="jart" style="--bc:#252525"><div class="jphoto"><img src="assets/img/photos/city-street-sm.webp" alt="" loading="lazy"></div><span class="jlogo jlogo--wide"><img src="assets/img/logos/chaizer.webp" alt="Chaizer"></span></div>
+        <div class="jart" style="--bc:#252525"><div class="jphoto"><img src="assets/img/experience/chaizer.webp" alt="" loading="lazy" width="400" height="400"></div><span class="jlogo jlogo--wide"><img src="assets/img/logos/chaizer.webp" alt="Chaizer"></span></div>
         <div class="jtxt"><span class="jyr">2022 – 2023</span><div class="jdates">Jul 2022 – Jul 2023</div><div class="jrole">Product Designer <span>· Chaizer</span></div><p class="jline">Fully remote, and the only designer across the company's digital platforms.</p></div>
       </div>
       <div class="jstop" data-burst="asterisk" data-c="#4aa3ff" data-label="Where it started ·">
-        <div class="jart" style="--bc:#ffffff"><div class="jphoto"><img src="assets/img/photos/crowd-crossing.webp" alt="" loading="lazy"></div><span class="jlogo"><img src="assets/img/logos/voktech.webp" alt="Voktech"></span></div>
+        <div class="jart" style="--bc:#ffffff"><div class="jphoto"><img src="assets/img/experience/voktech.webp" alt="" loading="lazy" width="400" height="400"></div><span class="jlogo"><img src="assets/img/logos/voktech.webp" alt="Voktech"></span></div>
         <div class="jtxt"><span class="jyr">2020 – 2022</span><div class="jrole">Voktech</div><ul class="jsub"><li>UX Designer<span>Apr 2022 – Jun 2022</span></li><li>Customer Champion, Quality Team<span>Jan 2020 – Apr 2022</span></li></ul><p class="jline">Started by testing products before launch and speaking for the client, then moved into designing them.</p></div>
       </div>
     </div>
@@ -330,7 +330,7 @@
   const stops = [...j.querySelectorAll('.jstop')];
   stops.forEach((st, i) => { const art = st.querySelector('.jart'), t = st.dataset.label;
     art.insertAdjacentHTML('afterbegin', `<svg class="jburst" viewBox="0 0 200 200" aria-hidden="true">${shapes[st.dataset.burst](st.dataset.c)}</svg>`);
-    art.insertAdjacentHTML('beforeend', `<svg class="jring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="jr${i}" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#jr${i}">${t} ${t}</textPath></text></svg>`); });
+    art.insertAdjacentHTML('beforeend', `<svg class="jring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="jr${i}" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#jr${i}">${matchMedia('(max-width: 640px)').matches ? t : t + ' ' + t}</textPath></text></svg>`); });
   const p = j.querySelector('.jpath path'); let L = 0;
   const draw = () => { if (reduce) { p.style.strokeDashoffset = 0; return; } const r = j.getBoundingClientRect(), vh = innerHeight;
     const k = Math.min(1, Math.max(0, (vh * .75 - r.top) / (r.height - vh * .25))); p.style.strokeDashoffset = L * (1 - k); };
@@ -343,10 +343,12 @@
   if (!reduce) { j.classList.add('js');
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .3 });
     stops.forEach((s) => io.observe(s)); }
-  addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
+  let tick = false, near = false;
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; }, { rootMargin: '200px 0px' }).observe(j);
+  addEventListener('scroll', () => { if (near && !tick) { tick = true; requestAnimationFrame(() => { tick = false; draw(); }); } }, { passive: true });
   addEventListener('resize', build); addEventListener('load', build); build();
 })();
 </script>
-<script src="assets/js/site.js?v=202612271857"></script>
+<script src="assets/js/site.js?v=202612272032"></script>
 </body>
 </html>

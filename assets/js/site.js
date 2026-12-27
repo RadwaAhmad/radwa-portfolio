@@ -9,18 +9,13 @@
   const themeIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) {
+        body.dataset.theme = e.target.dataset.theme || 'dark';
         current = chapters.indexOf(e.target);
         updateHud();
       }
     });
   }, { rootMargin: '-50% 0px -50% 0px' });
   chapters.forEach((c) => themeIO.observe(c));
-  /* Header and page colours follow the section directly under the header bar */
-  let themeTick = false;
-  const syncTheme = () => { themeTick = false; const line = 40;
-    for (const c of chapters) { const r = c.getBoundingClientRect(); if (r.top <= line && r.bottom > line) { body.dataset.theme = c.dataset.theme || 'dark'; return; } } };
-  addEventListener('scroll', () => { if (!themeTick) { themeTick = true; requestAnimationFrame(syncTheme); } }, { passive: true });
-  addEventListener('resize', syncTheme); syncTheme();
 
   /* 2. Reveal on scroll */
   const revealIO = new IntersectionObserver((entries) => {
