@@ -6,12 +6,31 @@
 <title>Radwa Ahmad, Senior Product Designer</title>
 <meta name="description" content="Radwa Ahmad, Senior Product Designer in fintech and real estate. Work from SmartBricks and Thndr.">
 <link rel="preload" href="assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=202612271419">
-<link rel="stylesheet" href="assets/css/site.css?v=202612271419">
+<link rel="stylesheet" href="assets/css/tokens.css?v=202612271429">
+<link rel="stylesheet" href="assets/css/site.css?v=202612271429">
 <style>
-  .badge-wrap { display: grid; place-items: center; perspective: 1200px; }
-  .lanyard { width: 4px; height: 90px; background: linear-gradient(var(--accent), transparent 120%); margin: 0 auto; }
-  .badge-swing { transform-origin: 50% -90px; animation: swing 5s ease-in-out infinite; }
+  .badge-wrap { position: relative; isolation: isolate; display: grid; place-items: center; perspective: 1200px; }
+  .badge-wrap::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 46%; width: min(560px, 120%); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(245,243,238,.13), rgba(245,243,238,.05) 55%, transparent); pointer-events: none;
+    opacity: calc((1 - var(--back, 0)) * (1 - var(--edge, 0) * .6)); transition: opacity .7s var(--ease); }
+  .badge-wrap::after { content: ""; position: absolute; z-index: -1; left: 50%; top: 46%; width: min(560px, 120%); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(214,246,90,.2), rgba(214,246,90,.07) 55%, transparent); pointer-events: none;
+    opacity: calc(var(--back, 0) * (1 - var(--edge, 0) * .6)); transition: opacity .7s var(--ease); }
+  .badge-wrap.is-spinning::before, .badge-wrap.is-spinning::after { transition: none; }
+  .hang-pin { position: relative; z-index: 3; display: block; width: 20px; height: 20px; margin: 0 auto -8px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff 0 12%, #d9d9de 30%, #8a8a93 70%, #4a4a52 100%); box-shadow: 0 4px 8px rgba(0,0,0,.55), inset 0 -2px 3px rgba(0,0,0,.35); }
+  .lanyard { position: relative; width: 12px; height: 90px; margin: 0 auto; border-radius: 0 0 3px 3px;
+    background: linear-gradient(90deg, rgba(0,0,0,.22), transparent 28%, rgba(255,255,255,.18) 50%, transparent 72%, rgba(0,0,0,.22)), var(--accent);
+    filter: drop-shadow(10px 14px 5px rgba(0,0,0,.75)); }
+  .lanyard::before, .lanyard::after { content: ""; position: absolute; top: 4px; bottom: 4px; width: 1px; background: repeating-linear-gradient(180deg, rgba(0,0,0,.35) 0 4px, transparent 4px 8px); }
+  .lanyard::before { left: 2px; } .lanyard::after { right: 2px; }
+  .badge-clip { position: relative; z-index: 2; display: block; width: 26px; height: 30px; margin: -4px auto -14px; filter: drop-shadow(0 4px 4px rgba(0,0,0,.5)); }
+  .badge-clip::before { content: ""; position: absolute; left: 50%; top: 0; width: 14px; height: 14px; transform: translateX(-50%); border-radius: 50%; border: 3px solid #c9c9cf; box-sizing: border-box; }
+  .badge-clip::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; border-radius: 6px; background: linear-gradient(180deg, #f4f4f6, #b9b9c1 55%, #85858e); box-shadow: inset 0 1px 0 #fff; }
+  .badge__face::before { content: ""; position: absolute; left: 50%; top: 12px; width: 46px; height: 8px; transform: translateX(-50%); border-radius: 99px; background: rgba(0,0,0,.45); box-shadow: inset 0 2px 3px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.12); }
+  .badge__face--back::before { background: rgba(0,0,0,.25); box-shadow: inset 0 2px 3px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.4); }
+  .badge__title { font-size: 1.1rem; }
+  .badge-swing { transform-origin: 50% 0; animation: swing 5s ease-in-out infinite; }
   .badge-swing.is-held { animation-play-state: paused; }
   .badge {
     width: min(280px, 70vw); aspect-ratio: 5 / 7; position: relative; transform-style: preserve-3d;
@@ -20,7 +39,7 @@
   .badge.is-drag { transition: none; cursor: grabbing; }
   .badge__face { position: absolute; inset: 0; border-radius: 26px; padding: 26px; display: grid; align-content: space-between;
     background: var(--ink-2); color: #f4f3f0; border: 1px solid rgba(255,255,255,.12); backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 14px 14px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+    background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 14px 14px; box-shadow: 18px 34px 40px -14px rgba(0,0,0,.85), 0 2px 0 rgba(255,255,255,.04) inset; }
   .badge__face--back { transform: rotateY(180deg); background-color: var(--lime); color: var(--ink); background-image: radial-gradient(rgba(0,0,0,.08) 1px, transparent 1px); }
   .badge__face--back a { color: var(--ink); display: block; font-weight: 600; text-decoration: none; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,.15); font-size: .95rem; }
   .badge__face--back a:hover { text-decoration: underline; }
@@ -79,13 +98,18 @@
     .home-hero { padding-top: 110px; padding-bottom: 72px; }
     .home-hero .split { gap: 8px; }
     .home-hero .badge-wrap { order: -1; margin-bottom: 8px; }
-    .home-hero .lanyard { height: 40px; }
-    .home-hero .badge-swing { transform-origin: 50% -40px; }
+    .home-hero .lanyard { height: 44px; width: 10px; }
+    .home-hero .hang-pin { width: 16px; height: 16px; margin-bottom: -6px; }
+    .home-hero .badge-clip { transform: scale(.85); }
     .home-hero .badge { width: 190px; }
-    .home-hero .badge__face { padding: 18px; border-radius: 20px; }
-    .home-hero .badge__avatar { width: 56px; height: 56px; font-size: 1.3rem; }
-    .home-hero .badge h3 { font-size: 1.15rem; margin-top: 10px; }
-    .home-hero .badge__face--back a { padding: 7px 0; font-size: .82rem; }
+    .home-hero .badge__face { padding: 26px 16px 14px; border-radius: 20px; }
+    .home-hero .badge__face::before { top: 9px; width: 36px; height: 6px; }
+    .home-hero .badge__avatar { width: 50px; height: 50px; font-size: 1.1rem; }
+    .home-hero .badge h3 { font-size: 1rem; margin-top: 10px; }
+    .home-hero .badge small { font-size: .74rem; margin-top: 4px; }
+    .home-hero .badge footer { font-size: .6rem; padding-top: 10px; }
+    .home-hero .badge__title { font-size: .92rem; }
+    .home-hero .badge__face--back a { padding: 6px 0; font-size: .74rem; }
     .contact-row .btn { flex: 1 1 auto; justify-content: center; }
   }
 </style>
@@ -113,19 +137,22 @@
     </div>
     <div class="badge-wrap reveal" data-delay="2">
       <div>
-        <div class="lanyard" aria-hidden="true"></div>
+        <span class="hang-pin" aria-hidden="true"></span>
         <div class="badge-swing">
+          <div class="lanyard" aria-hidden="true"></div>
+          <span class="badge-clip" aria-hidden="true"></span>
           <div class="badge" id="badge" tabindex="0" role="button" aria-label="Name badge. Drag to spin, click to flip for contact details">
             <div class="badge__face">
               <div><div class="badge__avatar"><img src="assets/img/me/radwa-320.webp" alt="Radwa Ahmad" width="84" height="84"></div><h3>Radwa Ahmad</h3><small>Senior Product Designer</small></div>
               <footer>Complex → simple</footer>
             </div>
             <div class="badge__face badge__face--back">
-              <div><b style="font-size:1.1rem">Get in touch</b>
+              <div><b class="badge__title">Get in touch</b>
                 <a href="mailto:radwaawad88@gmail.com">radwaawad88@gmail.com</a>
                 <a href="tel:+201146768213">+20 114 676 8213</a>
                 <a href="assets/Radwa-Ahmad-Awad-CV.pdf" download>Download CV ↓</a>
-                <a href="https://www.linkedin.com/in/radwaahmadawad/">LinkedIn ↗</a></div>
+                <a href="https://www.linkedin.com/in/radwaahmadawad/">LinkedIn ↗</a>
+                <a href="https://www.behance.net/radwaahmad">Behance ↗</a></div>
               <footer>Tap to flip back</footer>
             </div>
           </div>
@@ -194,15 +221,17 @@
   // 1. Badge: drag to spin, click/tap to flip
   const b = document.getElementById('badge'), sw = b.parentElement;
   let base = 0, rot = 0, startX = 0, moved = false, down = false;
-  const set = (r) => { b.style.transform = `rotateY(${r}deg)`; };
-  b.addEventListener('pointerdown', (e) => { if (e.target.closest('a')) return; down = true; moved = false; startX = e.clientX; b.setPointerCapture(e.pointerId); b.classList.add('is-drag'); sw.classList.add('is-held'); });
+  const wrap = b.closest('.badge-wrap');
+  const set = (r) => { b.style.transform = `rotateY(${r}deg)`; const a = r * Math.PI / 180;
+    wrap.style.setProperty('--back', Math.cos(a) < 0 ? 1 : 0); wrap.style.setProperty('--edge', Math.abs(Math.sin(a)).toFixed(3)); };
+  b.addEventListener('pointerdown', (e) => { if (e.target.closest('a')) return; down = true; moved = false; startX = e.clientX; b.setPointerCapture(e.pointerId); b.classList.add('is-drag'); sw.classList.add('is-held'); wrap.classList.add('is-spinning'); });
   b.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - startX; if (Math.abs(dx) > 4) moved = true; rot = base + dx * 0.9; set(rot); });
-  const end = () => { if (!down) return; down = false; b.classList.remove('is-drag'); sw.classList.remove('is-held');
+  const end = () => { if (!down) return; down = false; b.classList.remove('is-drag'); sw.classList.remove('is-held'); wrap.classList.remove('is-spinning');
     base = moved ? Math.round(rot / 180) * 180 : base + 180; set(base); };
   b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
   b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); base += 180; set(base); } });
 })();
 </script>
-<script src="assets/js/site.js?v=202612271419"></script>
+<script src="assets/js/site.js?v=202612271429"></script>
 </body>
 </html>
