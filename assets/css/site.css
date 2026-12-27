@@ -618,3 +618,14 @@ html.viewer-open { overflow: hidden; }
 @media (max-width: 640px) { .stats--row .stat { padding: 14px 12px; border-radius: 16px; } .stats--row .stat__label { font-size: .78rem; } }
 .brand__mark--photo { overflow: hidden; padding: 0; }
 .brand__mark--photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Each section paints its own theme; a change of theme slides in as a rounded sheet (no full-page fade) */
+:where(.chapter[data-theme]) { background-color: var(--bg); color: var(--text); }
+.chapter[data-theme="dark"] + .chapter:not([data-theme="dark"]),
+.chapter[data-theme="light"] + .chapter:not([data-theme="light"]),
+.chapter[data-theme="violet"] + .chapter:not([data-theme="violet"]) {
+  --sheet: clamp(24px, 3vw, 40px);
+  margin-top: calc(-1 * var(--sheet)); border-radius: var(--sheet) var(--sheet) 0 0;
+  box-shadow: 0 -18px 40px -24px rgba(0, 0, 0, .35);
+}
+html.presenting .chapter { margin-top: 0; border-radius: 0; box-shadow: none; }

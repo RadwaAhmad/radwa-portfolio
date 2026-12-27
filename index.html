@@ -6,8 +6,8 @@
 <title>Radwa Ahmad, Senior Product Designer</title>
 <meta name="description" content="Radwa Ahmad, Senior Product Designer in fintech and real estate. Work from SmartBricks and Thndr.">
 <link rel="preload" href="assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=202612271612">
-<link rel="stylesheet" href="assets/css/site.css?v=202612271612">
+<link rel="stylesheet" href="assets/css/tokens.css?v=202612271857">
+<link rel="stylesheet" href="assets/css/site.css?v=202612271857">
 <style>
   .badge-wrap { position: relative; isolation: isolate; display: grid; place-items: center; perspective: 1200px; }
   .badge-wrap::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 46%; width: min(560px, 120%); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
@@ -82,6 +82,48 @@
     .impact-glow { width: 90vw; height: 90vw; }
   }
   @media (max-width: 360px) { .impact__tile { padding: 14px 12px; } .impact__num { font-size: 1.02rem; } .impact__tile:nth-child(1), .impact__tile:nth-child(5) { flex-direction: column; align-items: flex-start; } .impact__tile:nth-child(1) .impact__label, .impact__tile:nth-child(5) .impact__label { text-align: left; } .impact__label { font-size: .72rem; } }
+  /* Experience: winding path */
+  .journey { position: relative; padding: 10px 0 40px; }
+  .jpath { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .jpath path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+  .jstop { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(20px, 5vw, 80px); min-height: clamp(300px, 40vw, 440px); }
+  .jstop:nth-child(even) .jart { order: 2; justify-self: start; }
+  .jstop:nth-child(odd) .jart { justify-self: end; }
+  .jstop:nth-child(odd) .jtxt { justify-self: start; }
+  .jstop:nth-child(even) .jtxt { justify-self: end; text-align: right; }
+  .jart { position: relative; width: clamp(150px, 22vw, 270px); aspect-ratio: 1; }
+  .jburst { position: absolute; inset: -26%; width: 152%; height: 152%; transition: transform 1.2s var(--ease-spring); }
+  .jphoto { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--bc); box-shadow: 0 20px 40px -22px rgba(0,0,0,.45); }
+  .jphoto img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); mix-blend-mode: luminosity; opacity: .28; }
+  .jlogo { position: absolute; inset: 0; display: grid; place-items: center; }
+  .jlogo img { width: 62%; height: 62%; object-fit: contain; }
+  .jlogo--sb img { width: 50%; height: 50%; }
+  .jlogo--wide img { width: 84%; height: 84%; }
+  .jring { position: absolute; inset: -14%; width: 128%; height: 128%; overflow: visible; transform: rotate(-20deg); pointer-events: none; }
+  .jring text { font-size: 9.5px; font-weight: 700; letter-spacing: .28em; fill: var(--ink); text-transform: uppercase; font-family: var(--font-sans); }
+  .jtxt { max-width: 34ch; }
+  .jyr { display: inline; font-size: clamp(1.8rem, 1.1rem + 2.4vw, 3rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.15; padding: 0 .12em; background: linear-gradient(transparent 52%, var(--lime) 52%, var(--lime) 90%, transparent 90%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .jdates { margin-top: 12px; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--violet); }
+  .jrole { margin-top: 10px; font-weight: 600; font-size: clamp(.95rem, .8rem + .5vw, 1.15rem); }
+  .jrole span { color: var(--text-muted); font-weight: 500; }
+  .jsub { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .jsub li { font-size: clamp(.88rem, .78rem + .35vw, 1rem); font-weight: 600; }
+  .jsub li span { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--violet); margin-top: 2px; }
+  .jline { margin-top: 10px; color: var(--text-muted); font-family: var(--font-serif); font-style: italic; font-size: clamp(1rem, .85rem + .5vw, 1.25rem); line-height: 1.45; }
+  .js .jstop .jart, .js .jstop .jtxt { opacity: 0; transform: translateY(30px) scale(.94); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .js .jstop.is-in .jart, .js .jstop.is-in .jtxt { opacity: 1; transform: none; }
+  .jstop.is-in .jburst { transform: rotate(18deg); }
+  @media (max-width: 640px) {
+    .jstop { grid-template-columns: 1fr; gap: 26px; min-height: 0; padding: 34px 0; }
+    .jstop .jart { width: 52vw; order: 0 !important; }
+    .jstop:nth-child(odd) .jart { justify-self: end; margin-right: 6vw; }
+    .jstop:nth-child(even) .jart { justify-self: start; margin-left: 6vw; }
+    .jstop .jtxt { max-width: 30ch; position: relative; background: var(--paper); border-radius: 14px; padding: 10px 8px; }
+    .jstop:nth-child(odd) .jtxt { justify-self: end; text-align: right; }
+    .jstop:nth-child(even) .jtxt { justify-self: start; text-align: left; }
+    .jline { font-size: 1rem; } .jring text { font-size: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .js .jstop .jart, .js .jstop .jtxt { opacity: 1; transform: none; transition: none; } }
   .cs-card { display: grid; text-decoration: none; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: transform .5s var(--ease-spring), background-color var(--t-theme); }
   .cs-card:hover { transform: translateY(-8px) rotate(-.4deg); }
   .cs-card__media { aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; background: var(--violet); position: relative; }
@@ -219,13 +261,25 @@
       <span class="eyebrow">Experience</span>
       <h2 class="reveal">Where I've <em>worked</em></h2>
     </div>
-    <ul class="xp reveal">
-      <li><b>Senior Product Designer · SmartBricks</b><time>Dec 2025 – Nov 2026</time><p>Sole product designer. Redesigned onboarding, explore, property cards, portfolio and guest mode, and built the design system while shipping features.</p></li>
-      <li><b>Product Designer · Thndr</b><time>Jun 2024 – Dec 2025</time><p>Sole designer of Thndr Clouds. Also designed internal admin tools and early banking features, and drafted a UX writing guide.</p></li>
-      <li><b>Product Designer · Chaizer</b><time>Jul 2022 – Jul 2023</time><p>Remote, sole product designer across the company's digital platforms.</p></li>
-      <li><b>UX Designer · Voktech</b><time>Apr 2022 – Jun 2022</time><p>Designed apps for expenses, invoices, inventory and reports.</p></li>
-      <li><b>Customer Champion, Quality Team · Voktech</b><time>Jan 2020 – Apr 2022</time><p>Tested products before launch and represented the client's voice.</p></li>
-    </ul>
+    <div class="journey" data-journey>
+      <svg class="jpath" aria-hidden="true"><path/></svg>
+      <div class="jstop" data-burst="rays" data-c="#d6f65a" data-label="Proptech · Dubai ·">
+        <div class="jart" style="--bc:#0e0e11"><div class="jphoto"><img src="assets/img/photos/arch-curves-sm.webp" alt="" loading="lazy"></div><span class="jlogo jlogo--sb"><img src="assets/img/logos/smartbricks-mark.svg" alt="SmartBricks"></span></div>
+        <div class="jtxt"><span class="jyr">2025 – 2026</span><div class="jdates">Dec 2025 – Nov 2026</div><div class="jrole">Senior Product Designer <span>· SmartBricks</span></div><p class="jline">The only designer. Rebuilt onboarding, explore and guest mode, and built the design system while features kept shipping.</p></div>
+      </div>
+      <div class="jstop" data-burst="star" data-c="#f5e100" data-label="Fintech · Investing ·">
+        <div class="jart" style="--bc:#ffff00"><div class="jphoto"><img src="assets/img/thndr/sky-sm.webp" alt="" loading="lazy"></div><span class="jlogo"><img src="assets/img/logos/thndr.webp" alt="Thndr"></span></div>
+        <div class="jtxt"><span class="jyr">2024 – 2025</span><div class="jdates">Jun 2024 – Dec 2025</div><div class="jrole">Product Designer <span>· Thndr</span></div><p class="jline">Designed Thndr Clouds from the first sketch to launch, plus internal admin tools and early banking features.</p></div>
+      </div>
+      <div class="jstop" data-burst="petals" data-c="#4cc94f" data-label="Remote · All platforms ·">
+        <div class="jart" style="--bc:#252525"><div class="jphoto"><img src="assets/img/photos/city-street-sm.webp" alt="" loading="lazy"></div><span class="jlogo jlogo--wide"><img src="assets/img/logos/chaizer.webp" alt="Chaizer"></span></div>
+        <div class="jtxt"><span class="jyr">2022 – 2023</span><div class="jdates">Jul 2022 – Jul 2023</div><div class="jrole">Product Designer <span>· Chaizer</span></div><p class="jline">Fully remote, and the only designer across the company's digital platforms.</p></div>
+      </div>
+      <div class="jstop" data-burst="asterisk" data-c="#4aa3ff" data-label="Where it started ·">
+        <div class="jart" style="--bc:#ffffff"><div class="jphoto"><img src="assets/img/photos/crowd-crossing.webp" alt="" loading="lazy"></div><span class="jlogo"><img src="assets/img/logos/voktech.webp" alt="Voktech"></span></div>
+        <div class="jtxt"><span class="jyr">2020 – 2022</span><div class="jrole">Voktech</div><ul class="jsub"><li>UX Designer<span>Apr 2022 – Jun 2022</span></li><li>Customer Champion, Quality Team<span>Jan 2020 – Apr 2022</span></li></ul><p class="jline">Started by testing products before launch and speaking for the client, then moved into designing them.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 </main>
@@ -263,6 +317,36 @@
   io.observe(document.querySelector('.impact'));
 })();
 </script>
-<script src="assets/js/site.js?v=202612271612"></script>
+<script>
+(() => {
+  const j = document.querySelector('[data-journey]'); if (!j) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shapes = {
+    rays: (c) => { let s = ''; for (let i = 0; i < 24; i++) s += `<rect x="98" y="8" width="5" height="44" rx="2" fill="${c}" transform="rotate(${i * 15} 100 100)"/>`; return s; },
+    star: (c) => `<path d="M100 2 L116 84 L198 100 L116 116 L100 198 L84 116 L2 100 L84 84Z" fill="${c}"/>`,
+    petals: (c) => `<path d="M100 100 L100 14 A86 86 0 0 1 186 100Z M100 100 L100 186 A86 86 0 0 1 14 100Z" fill="${c}"/>`,
+    asterisk: (c) => { let s = ''; for (let i = 0; i < 4; i++) s += `<rect x="84" y="4" width="32" height="192" rx="6" fill="${c}" transform="rotate(${i * 45} 100 100)"/>`; return s; }
+  };
+  const stops = [...j.querySelectorAll('.jstop')];
+  stops.forEach((st, i) => { const art = st.querySelector('.jart'), t = st.dataset.label;
+    art.insertAdjacentHTML('afterbegin', `<svg class="jburst" viewBox="0 0 200 200" aria-hidden="true">${shapes[st.dataset.burst](st.dataset.c)}</svg>`);
+    art.insertAdjacentHTML('beforeend', `<svg class="jring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="jr${i}" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#jr${i}">${t} ${t}</textPath></text></svg>`); });
+  const p = j.querySelector('.jpath path'); let L = 0;
+  const draw = () => { if (reduce) { p.style.strokeDashoffset = 0; return; } const r = j.getBoundingClientRect(), vh = innerHeight;
+    const k = Math.min(1, Math.max(0, (vh * .75 - r.top) / (r.height - vh * .25))); p.style.strokeDashoffset = L * (1 - k); };
+  const build = () => { const jr = j.getBoundingClientRect(), W = jr.width, H = jr.height;
+    const pts = [...j.querySelectorAll('.jphoto')].map((e) => { const r = e.getBoundingClientRect(); return [r.left - jr.left + r.width / 2, r.top - jr.top + r.height / 2]; });
+    let d = `M${W / 2},0 C${W / 2},${pts[0][1] * .5} ${pts[0][0]},${pts[0][1] * .5} ${pts[0][0]},${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) { const [x1, y1] = pts[i - 1], [x2, y2] = pts[i], k = (y2 - y1) * .62; d += ` C${x1},${y1 + k} ${x2},${y2 - k} ${x2},${y2}`; }
+    const [lx, ly] = pts[pts.length - 1]; d += ` C${lx},${ly + (H - ly) * .6} ${W / 2},${ly + (H - ly) * .4} ${W / 2},${H}`;
+    p.setAttribute('d', d); L = p.getTotalLength(); p.style.strokeDasharray = L; draw(); };
+  if (!reduce) { j.classList.add('js');
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .3 });
+    stops.forEach((s) => io.observe(s)); }
+  addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
+  addEventListener('resize', build); addEventListener('load', build); build();
+})();
+</script>
+<script src="assets/js/site.js?v=202612271857"></script>
 </body>
 </html>
