@@ -6,8 +6,8 @@
 <title>SmartBricks: Radwa Ahmad, Senior Product Designer</title>
 <meta name="description" content="Radwa Ahmad, Senior Product Designer. SmartBricks case studies: onboarding redesign and designing with AI.">
 <link rel="preload" href="../assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/tokens.css?v=202612271112">
-<link rel="stylesheet" href="../assets/css/site.css?v=202612271112">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=202612271419">
+<link rel="stylesheet" href="../assets/css/site.css?v=202612271419">
 <style>
   .badge-wrap { display: grid; place-items: center; perspective: 1000px; }
   .lanyard { width: 4px; height: 90px; background: linear-gradient(var(--accent), transparent 120%); margin: 0 auto; transition: background-color var(--t-theme); }
@@ -30,10 +30,79 @@
   .cs-card__media--lime { background: var(--lime); }
   .cs-card__media img { height: 88%; width: auto; border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.45); transition: transform .6s var(--ease); }
   .cs-card:hover .cs-card__media img { transform: translateY(-10px) scale(1.04); }
-  .cs-card__media--tokens { background: var(--ink-2); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; padding: 0 12%; }
-  .cs-card__media--tokens span { font-weight: 600; font-size: clamp(.9rem, 1.2vw, 1.05rem); color: #f4f3f0; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(244,243,240,.18); }
-  .cs-card__media--tokens span:nth-child(2) { margin-left: 8%; } .cs-card__media--tokens span:nth-child(3) { margin-left: 16%; }
-  .cs-card__media--tokens span:nth-child(4) { margin-left: 24%; background: var(--lime); color: var(--ink); border-color: transparent; }
+  .cs-card__media--ask { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; padding: 0 10%; color: #fff; }
+  .cs-card__media--ask .ask__q { font-weight: 600; font-size: clamp(.95rem, 1.2vw, 1.15rem); letter-spacing: -.01em; }
+  .cs-card__media--ask .ask__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cs-card__media--ask .ask__chips span { font-weight: 500; font-size: clamp(.78rem, 1vw, .92rem); padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); color: rgba(255,255,255,.85); }
+  .cs-card__media--ask .ask__chips .on { background: var(--lime); color: var(--ink); border-color: transparent; font-weight: 600; }
+  .cs-card__media--ask .ask__bar { width: 100%; display: grid; gap: 6px; font-size: .78rem; color: rgba(255,255,255,.8); }
+  .cs-card__media--ask .ask__bar i { display: block; height: 6px; border-radius: 99px; background: rgba(255,255,255,.22); overflow: hidden; }
+  .cs-card__media--ask .ask__bar i::after { content: ""; display: block; height: 100%; width: 40%; border-radius: inherit; background: #fff; transition: width .8s var(--ease); }
+  .cs-card:hover .cs-card__media--ask .ask__bar i::after { width: 70%; }
+  @media (max-width: 1100px) { .cs-card__media--ask { gap: 10px; } .cs-card__media--ask .ask__q { font-size: .9rem; } .cs-card__media--ask .ask__chips span { padding: 4px 10px; font-size: .78rem; } .cs-card__media--ask .ask__chips span:nth-child(n+5) { display: none; } }
+  @media (max-width: 640px) { .cs-card__media--ask .ask__q { font-size: .95rem; } .cs-card__media--ask .ask__chips { gap: 6px; } .cs-card__media--ask .ask__chips span { padding: 4px 10px; font-size: .75rem; } .cs-card__media--ask .ask__chips span:nth-child(n+5) { display: none; } }
+  @media (min-width: 641px) and (max-width: 1100px), (max-width: 360px) { .cs-card__media--ask .ask__chips span:nth-child(n+4) { display: none; } }
+  .cs-card__media--flow { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; padding: 0 12%; }
+  .cs-card__media--flow .step { position: relative; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: clamp(.88rem, 1.1vw, 1rem); color: var(--ink); padding: 5px 14px 5px 5px; border-radius: 999px; border: 1.5px solid rgba(14,14,17,.55); background: rgba(255,255,255,.4); }
+  .cs-card__media--flow .step + .step::before { content: ""; position: absolute; left: 19px; bottom: 100%; width: 1.5px; height: 12px; background: rgba(14,14,17,.55); }
+  .cs-card__media--flow .step i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; flex: none; }
+  .cs-card__media--flow .step svg { width: 16px; height: 16px; }
+  .cs-card__media--flow .step--decision { background: var(--ink); color: var(--lime); border-color: var(--ink); }
+  .cs-card__media--flow .step--decision i { background: var(--lime); color: var(--ink); }
+  .cs-card__media--stack { background: var(--ink-2); display: flex; flex-direction: column-reverse; justify-content: center; align-items: center; gap: 8px; padding: 0 10%; }
+  .cs-card__media--stack span { display: grid; place-items: center; height: clamp(34px, 3.4vw, 44px); border-radius: 12px; font-weight: 600; font-size: clamp(.85rem, 1.1vw, 1rem); color: #f4f3f0; background: rgba(244,243,240,.08); border: 1px solid rgba(244,243,240,.16); transition: transform .5s var(--ease-spring); }
+  .cs-card__media--stack span:nth-child(1) { width: 92%; } .cs-card__media--stack span:nth-child(2) { width: 74%; } .cs-card__media--stack span:nth-child(3) { width: 56%; }
+  .cs-card__media--stack span:nth-child(4) { width: 38%; background: var(--lime); color: var(--ink); border-color: transparent; }
+  .cs-card:hover .cs-card__media--stack span:nth-child(4) { transform: translateY(-6px); }
+  .cs-card:hover .cs-card__media--stack span:nth-child(3) { transform: translateY(-3px); }
+  @media (max-width: 1100px) { .cs-card__media--flow { gap: 8px; } .cs-card__media--flow .step { font-size: .8rem; padding: 3px 12px 3px 3px; gap: 8px; } .cs-card__media--flow .step + .step::before { height: 8px; left: 15px; } .cs-card__media--flow .step i { width: 22px; height: 22px; } .cs-card__media--flow .step svg { width: 13px; height: 13px; } .cs-card__media--stack { gap: 6px; } .cs-card__media--stack span { height: 30px; font-size: .8rem; } }
+  .stack { --peek: 64px; --stack-top: 92px; display: grid; gap: 28px; padding-bottom: 4vh; }
+  .sc { position: sticky; top: calc(var(--stack-top) + var(--i) * var(--peek)); margin-bottom: calc((2 - var(--i)) * var(--peek)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: var(--peek) 1fr; height: clamp(380px, 54vh, 470px); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); border: 1px solid var(--line); color: inherit; text-decoration: none;
+    box-shadow: 0 -10px 30px -18px rgba(14,14,17,.28); transform-origin: 50% 0; transform: scale(calc(1 - var(--p, 0) * .04)); will-change: transform; }
+  .sc::after { content: ""; position: absolute; inset: 0; background: #0e0e11; opacity: calc(var(--p, 0) * .18); pointer-events: none; }
+  .sc__tab { grid-column: 1; grid-row: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 clamp(22px, 3vw, 36px); border-bottom: 1px solid var(--line); }
+  .sc__tab .eyebrow { margin: 0; }
+  .sc__go { font-size: .85rem; font-weight: 600; white-space: nowrap; }
+  .sc__go span { display: inline-block; transition: transform .35s var(--ease); }
+  .sc:hover .sc__go span, .sc:focus-visible .sc__go span { transform: translateX(4px); }
+  .sc .cs-card__media { grid-column: 2; grid-row: 1 / -1; aspect-ratio: auto; height: 100%; }
+  .sc__body { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(22px, 3vw, 36px); }
+  .sc__body h3 { font-size: clamp(1.6rem, 1rem + 2vw, 2.6rem); line-height: 1.05; letter-spacing: -.03em; margin: 0; }
+  .sc__body p { margin: 0; color: var(--text-muted); max-width: 44ch; }
+  .sc:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+  @media (max-width: 760px) {
+    .stack { --peek: 52px; --stack-top: 80px; gap: 20px; }
+    .sc { grid-template-columns: 1fr; grid-template-rows: var(--peek) 170px 1fr; height: min(460px, calc(100svh - var(--stack-top) - 2 * var(--peek) - 12px)); border-radius: 22px; }
+    .sc__tab { padding: 0 20px; }
+    .sc__go { font-size: .8rem; }
+    .sc .cs-card__media { grid-column: 1; grid-row: 2; }
+    .sc__body { grid-row: 3; padding: 18px 20px; gap: 8px; justify-content: flex-start; overflow: hidden; }
+    .sc__body h3 { font-size: 1.5rem; }
+    .sc__body p { font-size: .92rem; }
+  }
+  @media (max-width: 760px) {
+    .stack { --peek: 58px; gap: 16px; }
+    .sc { grid-template-rows: var(--peek) auto minmax(0, 1fr); border: 0; border-radius: 26px; box-shadow: 0 -8px 24px -14px rgba(14,14,17,.35); }
+    .sc:nth-child(1) { background: var(--violet); color: #fff; }
+    .sc:nth-child(2) { background: var(--lime); color: var(--ink); }
+    .sc:nth-child(3) { background: var(--ink-2); color: #f4f3f0; }
+    .sc__tab { border: 0; padding: 0 18px; align-items: flex-end; }
+    .sc__tab .eyebrow { padding: 6px 12px; border-radius: 999px; font-size: .7rem; letter-spacing: .06em; background: var(--lime); color: var(--ink); }
+    .sc__tab .eyebrow::before { display: none; }
+    .sc:nth-child(2) .sc__tab .eyebrow { background: var(--ink); color: var(--lime); }
+    .sc__go { font-size: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.16); }
+    .sc:nth-child(2) .sc__go { background: rgba(14,14,17,.08); }
+    .sc__go span { font-size: 1rem; }
+    .sc__body { grid-row: 2; padding: 14px 18px 16px; gap: 8px; overflow: visible; }
+    .sc__body h3 { font-size: 1.55rem; color: inherit; }
+    .sc__body p { color: inherit; opacity: .78; font-size: .9rem; }
+    .sc .cs-card__media { grid-row: 3; margin: 0 12px 12px; height: auto; min-height: 0; border-radius: 18px; }
+    .sc:nth-child(1) .cs-card__media { background: rgba(255,255,255,.1); }
+    .sc:nth-child(2) .cs-card__media { background: rgba(14,14,17,.06); }
+    .sc:nth-child(3) .cs-card__media { background: rgba(255,255,255,.06); }
+  }
+  @media (max-width: 360px) { .sc__go { display: none; } .sc__body h3 { font-size: 1.3rem; } }
+  @media (prefers-reduced-motion: reduce) { .sc { transform: none; } .sc::after { display: none; } }
   .cs-card__body { padding: clamp(22px, 3vw, 32px); display: grid; gap: 10px; }
   .cs-card__body p { color: var(--text-muted); }
 </style>
@@ -42,7 +111,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="site-header">
-  <a class="brand" href="../index.html" aria-label="Radwa Ahmad: back to home"><span class="brand__mark">RA</span>Radwa Ahmad</a>
+  <a class="brand" href="../index.html" aria-label="Radwa Ahmad: back to home"><span class="brand__mark brand__mark--photo"><img src="../assets/img/me/radwa-96.webp" alt="" width="30" height="30"></span>Radwa Ahmad</a>
   <div class="header-actions">
     <a class="btn" href="https://www.linkedin.com/in/radwaahmadawad/"><span class="btn__label">LinkedIn</span> ↗</a>
     <button class="btn btn--accent" id="presentBtn" aria-pressed="false" title="Presentation mode (P)">▶ <span class="btn__label">Present</span> <kbd>P</kbd></button>
@@ -70,19 +139,10 @@
       <span class="eyebrow">Three stories</span>
       <h2 class="reveal">Pick a <em>story</em></h2>
     </div>
-    <div class="grid-3">
-      <a class="cs-card reveal" href="smartbricks-onboarding.html">
-        <div class="cs-card__media"><img src="../assets/img/smartbricks/onboarding/new-01-who-are-you.png" alt="" loading="lazy"></div>
-        <div class="cs-card__body"><span class="eyebrow">B2C · Onboarding</span><h3>From an 18-question chat to a <em>5-step</em> start</h3><p>14× completed onboardings. Abandonment from 66% to under 20%.</p></div>
-      </a>
-      <a class="cs-card reveal" data-delay="1" href="smartbricks-ai.html">
-        <div class="cs-card__media cs-card__media--lime"><img src="../assets/img/smartbricks/explore/card-after.png" alt="" loading="lazy"></div>
-        <div class="cs-card__body"><span class="eyebrow">AI · Workflow</span><h3>Designing with <em>AI</em>, without becoming an executor</h3><p>Claude, PostHog and AI prototypes across SmartBricks features, and what it changed for the team.</p></div>
-      </a>
-      <a class="cs-card reveal" data-delay="2" href="smartbricks-design-system.html">
-        <div class="cs-card__media cs-card__media--tokens" aria-hidden="true"><span>Brand</span><span>Alias</span><span>Mapped</span><span>Responsive</span></div>
-        <div class="cs-card__body"><span class="eyebrow">Design system</span><h3>Replacing a design system <em>while</em> shipping</h3><p>Tokens first, components as features needed them, and the same names in Figma and code.</p></div>
-      </a>
+    <div class="stack" data-stack>
+      <a class="sc" href="smartbricks-onboarding.html" style="--i:0"><span class="sc__tab"><span class="eyebrow">B2C · Onboarding</span><span class="sc__go" aria-hidden="true">Read the story <span>→</span></span></span><div class="cs-card__media cs-card__media--ask" aria-hidden="true"><span class="ask__q">How do you make investment decisions?</span><span class="ask__chips"><span class="on">Return</span><span class="on">Risk</span><span>Liquidity</span><span class="on">Market timing</span><span>Cash flow</span><span>Location</span></span><span class="ask__bar">Personalizing feed ✦<i></i></span></div><span class="sc__body"><h3>From an 18-question chat to a <em>5-step</em> start</h3><p>14× completed onboardings. Abandonment from 66% to under 20%.</p></span></a>
+      <a class="sc" href="smartbricks-ai.html" style="--i:1"><span class="sc__tab"><span class="eyebrow">AI · Workflow</span><span class="sc__go" aria-hidden="true">Read the story <span>→</span></span></span><div class="cs-card__media cs-card__media--lime cs-card__media--flow" aria-hidden="true"><span class="step"><i><svg aria-hidden="true" fill="#000" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.854 14.5 5 9.647.854 5.5A.5.5 0 0 0 0 5.854V8.44a.5.5 0 0 0 .146.353L5 13.647l.147.146L9.854 18.5l.146.147v-.049c.065.03.134.049.207.049h2.586a.5.5 0 0 0 .353-.854L9.854 14.5zm0-5-4-4a.487.487 0 0 0-.409-.144.515.515 0 0 0-.356.21.493.493 0 0 0-.089.288V8.44a.5.5 0 0 0 .147.353l9 9a.5.5 0 0 0 .853-.354v-2.585a.5.5 0 0 0-.146-.354l-5-5zm1-4a.5.5 0 0 0-.854.354V8.44a.5.5 0 0 0 .147.353l4 4a.5.5 0 0 0 .853-.354V9.854a.5.5 0 0 0-.146-.354l-4-4zm12.647 11.515a3.863 3.863 0 0 1-2.232-1.1l-4.708-4.707a.5.5 0 0 0-.854.354v6.585a.5.5 0 0 0 .5.5H23.5a.5.5 0 0 0 .5-.5v-.6c0-.276-.225-.497-.499-.532zm-5.394.032a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6zM.854 15.5a.5.5 0 0 0-.854.354v2.293a.5.5 0 0 0 .5.5h2.293c.222 0 .39-.135.462-.309a.493.493 0 0 0-.109-.545L.854 15.501zM5 14.647.854 10.5a.5.5 0 0 0-.854.353v2.586a.5.5 0 0 0 .146.353L4.854 18.5l.146.147h2.793a.5.5 0 0 0 .353-.854L5 14.647z"/></svg></i>PostHog data</span><span class="step"><i><svg aria-hidden="true" fill="#D97757" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></i>Claude</span><span class="step"><i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 4.1 12 6" /> <path d="m5.1 8-2.9-.8" /> <path d="m6 12-1.9 2" /> <path d="M7.2 2.2 8 5.1" /> <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" /> </svg></i>Prototype</span><span class="step step--decision"><i><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></i>Decision</span></div><span class="sc__body"><h3>Designing with <em>AI</em>, without becoming an executor</h3><p>Claude, PostHog and AI prototypes across SmartBricks features, and what it changed for the team.</p></span></a>
+      <a class="sc" href="smartbricks-design-system.html" style="--i:2"><span class="sc__tab"><span class="eyebrow">Design system</span><span class="sc__go" aria-hidden="true">Read the story <span>→</span></span></span><div class="cs-card__media cs-card__media--stack" aria-hidden="true"><span>Brand</span><span>Alias</span><span>Mapped</span><span>Responsive</span></div><span class="sc__body"><h3>Replacing a design system <em>while</em> shipping</h3><p>Tokens first, components as features needed them, and the same names in Figma and code.</p></span></a>
     </div>
   </div>
 </section>
@@ -101,6 +161,18 @@
 <footer class="site-footer"><div class="wrap"><span>© 2026 Radwa Ahmad</span><span><a href="https://www.linkedin.com/in/radwaahmadawad/">LinkedIn</a> · <a href="https://www.behance.net/radwaahmad">Behance</a></span></div></footer>
 <div class="present-hud"><button data-prev aria-label="Previous">←</button><span data-hud-count>1 / 1</span><button data-next aria-label="Next">→</button></div>
 <div class="notes-panel" id="notesPanel" hidden></div>
-<script src="../assets/js/site.js?v=202612271112"></script>
+<script src="../assets/js/site.js?v=202612271419"></script>
+<script>
+(() => {
+  const stack = document.querySelector('[data-stack]'); if (!stack || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cards = [...stack.querySelectorAll('.sc')]; let ticking = false;
+  const update = () => { ticking = false;
+    cards.forEach((c, i) => { const n = cards[i + 1]; if (!n) { c.style.setProperty('--p', 0); return; }
+      const top = parseFloat(getComputedStyle(n).top); const d = n.getBoundingClientRect().top - top;
+      const p = Math.min(1, Math.max(0, 1 - d / c.offsetHeight)); c.style.setProperty('--p', p.toFixed(3)); }); };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); update();
+})();
+</script>
 </body>
 </html>
