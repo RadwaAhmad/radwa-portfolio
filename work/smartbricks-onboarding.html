@@ -6,8 +6,8 @@
 <title>SmartBricks Onboarding: Radwa Ahmad</title>
 <meta name="description" content="Case study: redesigning SmartBricks onboarding from an 18-question chat into a 5-step, two-path flow. 14x more completed onboardings.">
 <link rel="preload" href="../assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/tokens.css?v=202612262332">
-<link rel="stylesheet" href="../assets/css/site.css?v=202612262332">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=202612270406">
+<link rel="stylesheet" href="../assets/css/site.css?v=202612270406">
 </head>
 <body data-theme="dark">
 <a class="skip" href="#main">Skip to content</a>
@@ -255,72 +255,11 @@
   </ul></aside>
 </section>
 
-<!-- 08 DECISION 3: DELIGHT -->
-<section class="chapter" data-theme="light" id="delight">
-  <div class="wrap split split--rev">
-    <div>
-      <div class="chapter-head">
-        <span class="eyebrow">07 · Decision 3 · Micro-interactions</span>
-        <h2 class="reveal">Make every answer <em>feel</em> useful</h2>
-        <p class="lead reveal" data-delay="1">People will answer questions when they can see what they get back.</p>
-      </div>
-      <ul class="list-check reveal" data-delay="2">
-        <li><span><b>"Personalizing feed · % tailored so far".</b> A live progress meter that fills up as you answer, so effort turns into visible value.</span></li>
-        <li><span><b>"Building your AI investment analyst".</b> A short animated moment after the last step: analysing your mandate, understanding your strategy, calibrating your risk model, configuring your opportunity engine.</span></li>
-        <li><span><b>Blurred chips drifting behind it</b> hint at the tags the AI is preparing for your feed.</span></li>
-      </ul>
-    </div>
-    <div class="hero__visual" data-tilt-host>
-      <div class="phone tilt reveal">
-        <video src="../assets/video/onboarding-animation.mp4" poster="../assets/video/onboarding-animation-poster.jpg" muted loop playsinline data-autoplay aria-label="Post-onboarding animation: Building your AI investment analyst"></video>
-      </div>
-    </div>
-  </div>
-  <aside class="notes"><ul>
-    <li>Delight with a purpose: it covers the wait for personalisation and frames the AI as working for you.</li>
-    <li>The steps use the user's own words (mandate, strategy, risk), so it feels earned and not like a generic loader.</li>
-  </ul></aside>
-</section>
-
-<!-- 09 DESIGN SYSTEM -->
-<section class="chapter" data-theme="light" id="design-system">
-  <div class="wrap">
-    <div class="chapter-head">
-      <span class="eyebrow">08 · Design system</span>
-      <h2 class="reveal">The first flow on the <em>new</em> design system</h2>
-      <p class="lead reveal" data-delay="1">Onboarding was where the new SmartBricks design system started. Its buttons, chips, radio buttons and checkboxes were the first components in the library, built on layered tokens so screens stay consistent across mobile, tablet and desktop.</p>
-      <p class="reveal" data-delay="2" style="margin-top:14px"><a class="btn btn--accent" href="smartbricks-design-system.html">Read the design system story →</a></p>
-    </div>
-    <div class="stats stats--words" style="margin-bottom:22px">
-      <div class="stat reveal"><div class="stat__num">Brand</div><div class="stat__label">Primitives: colour scales, font family, weights, scale</div></div>
-      <div class="stat reveal" data-delay="1"><div class="stat__num">Alias</div><div class="stat__label">Tokens that give primitives meaning</div></div>
-      <div class="stat reveal" data-delay="2"><div class="stat__num">Mapped</div><div class="stat__label">What components use: text, icons, surfaces, borders, buttons</div></div>
-      <div class="stat reveal" data-delay="3"><div class="stat__num">Responsive</div><div class="stat__label">Type sizes that adapt per device: mobile, tablet, desktop</div></div>
-    </div>
-    <div class="ds-tabs" role="tablist" aria-label="Design system collections">
-      <button class="ds-tab" role="tab" id="t-brand" aria-controls="p-brand" aria-selected="true">Brand</button>
-      <button class="ds-tab" role="tab" id="t-alias" aria-controls="p-alias" aria-selected="false" tabindex="-1">Alias</button>
-      <button class="ds-tab" role="tab" id="t-mapped" aria-controls="p-mapped" aria-selected="false" tabindex="-1">Mapped</button>
-      <button class="ds-tab" role="tab" id="t-buttons" aria-controls="p-buttons" aria-selected="false" tabindex="-1">Mapped · Buttons</button>
-      <button class="ds-tab" role="tab" id="t-resp" aria-controls="p-resp" aria-selected="false" tabindex="-1">Responsive</button>
-    </div>
-    <div class="ds-panel" role="tabpanel" id="p-brand" aria-labelledby="t-brand"><img src="../assets/img/smartbricks/design-system/ds-brand-primitives.webp" alt="Figma variables: Brand collection with colour primitives" loading="lazy"></div>
-    <div class="ds-panel" role="tabpanel" id="p-alias" aria-labelledby="t-alias" hidden><img src="../assets/img/smartbricks/design-system/ds-alias.webp" alt="Figma variables: Alias collection" loading="lazy"></div>
-    <div class="ds-panel" role="tabpanel" id="p-mapped" aria-labelledby="t-mapped" hidden><img src="../assets/img/smartbricks/design-system/ds-mapped-surface.webp" alt="Figma variables: Mapped surface tokens with light and dark modes" loading="lazy"></div>
-    <div class="ds-panel" role="tabpanel" id="p-buttons" aria-labelledby="t-buttons" hidden><img src="../assets/img/smartbricks/design-system/ds-mapped-buttons.webp" alt="Figma variables: Mapped button tokens" loading="lazy"></div>
-    <div class="ds-panel" role="tabpanel" id="p-resp" aria-labelledby="t-resp" hidden><img src="../assets/img/smartbricks/design-system/ds-responsive-type.webp" alt="Figma variables: Responsive typography for mobile, tablet and desktop" loading="lazy"></div>
-  </div>
-  <aside class="notes"><ul>
-    <li>Brand → Alias → Mapped: change a brand colour once and it flows everywhere.</li>
-    <li>Responsive collection: one heading token resolves to the right size per breakpoint, so engineering hand-off gets simpler.</li>
-  </ul></aside>
-</section>
-
 <!-- 10 OUTCOME -->
 <section class="chapter" data-theme="dark" id="outcome">
   <div class="wrap">
     <div class="chapter-head">
-      <span class="eyebrow">09 · Outcome</span>
+      <span class="eyebrow">07 · Outcome</span>
       <h2 class="reveal">More investors made it <em>into</em> the product</h2>
     </div>
     <div class="stats">
@@ -340,7 +279,7 @@
 <section class="chapter" data-theme="dark" id="reflection">
   <div class="wrap">
     <div class="chapter-head">
-      <span class="eyebrow">10 · Reflection</span>
+      <span class="eyebrow">08 · Reflection</span>
       <h2 class="reveal">What I'd take <em>forward</em></h2>
     </div>
     <div class="grid-3">
@@ -373,6 +312,6 @@
 <div class="present-hud" aria-label="Presentation controls"><button data-prev aria-label="Previous">←</button><span data-hud-count>1 / 1</span><button data-next aria-label="Next">→</button><span style="margin-left:6px">N = notes · Esc</span></div>
 <div class="notes-panel" id="notesPanel" hidden aria-live="polite"></div>
 
-<script src="../assets/js/site.js?v=202612262332"></script>
+<script src="../assets/js/site.js?v=202612270406"></script>
 </body>
 </html>
