@@ -5,9 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radwa Ahmad, Senior Product Designer</title>
 <meta name="description" content="Radwa Ahmad, Senior Product Designer in fintech and real estate. Work from SmartBricks and Thndr.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Radwa Ahmad">
+<meta property="og:title" content="Radwa Ahmad, Senior Product Designer">
+<meta property="og:description" content="Radwa Ahmad, Senior Product Designer in fintech and real estate. Work from SmartBricks and Thndr.">
+<meta property="og:url" content="https://radwaahmad.github.io/radwa-portfolio/">
+<meta property="og:image" content="https://radwaahmad.github.io/radwa-portfolio/assets/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Radwa Ahmad, Senior Product Designer: I turn complex products into simple decisions">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=202612272329">
-<link rel="stylesheet" href="assets/css/site.css?v=202612272329">
+<link rel="stylesheet" href="assets/css/tokens.css?v=202612281527">
+<link rel="stylesheet" href="assets/css/site.css?v=202612281527">
 <style>
   .badge-wrap { position: relative; isolation: isolate; display: grid; place-items: center; perspective: 1200px; }
   .badge-wrap::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 46%; width: min(560px, 120%); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
@@ -86,30 +96,30 @@
   .journey { position: relative; padding: 10px 0 40px; }
   .jpath { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
   .jpath path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
-  .jstop { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(20px, 5vw, 80px); min-height: clamp(300px, 40vw, 440px); }
+  .jstop { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(20px, 5vw, 80px); min-height: clamp(260px, 28vw, 360px); }
   .jstop:nth-child(even) .jart { order: 2; justify-self: start; }
   .jstop:nth-child(odd) .jart { justify-self: end; }
   .jstop:nth-child(odd) .jtxt { justify-self: start; }
   .jstop:nth-child(even) .jtxt { justify-self: end; text-align: right; }
-  .jart { position: relative; width: clamp(150px, 22vw, 270px); aspect-ratio: 1; }
+  .jart { position: relative; width: clamp(130px, 14vw, 190px); aspect-ratio: 1; }
   .jburst { position: absolute; inset: -26%; width: 152%; height: 152%; transition: transform 1.2s var(--ease-spring); }
   .jphoto { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--bc); box-shadow: 0 20px 40px -22px rgba(0,0,0,.45); }
   .jphoto img { width: 100%; height: 100%; object-fit: cover; opacity: .26; }
   .jlogo { position: absolute; inset: 0; display: grid; place-items: center; }
-  .jlogo img { width: 62%; height: 62%; object-fit: contain; }
-  .jlogo--sb img { width: 50%; height: 50%; }
-  .jlogo--wide img { width: 84%; height: 84%; }
+  .jlogo img { width: 46%; height: 46%; object-fit: contain; }
+  .jlogo--sb img { width: 38%; height: 38%; }
+  .jlogo--wide img { width: 66%; height: 66%; }
   .jring { position: absolute; inset: -14%; width: 128%; height: 128%; overflow: visible; transform: rotate(-20deg); pointer-events: none; }
-  .jring text { font-size: 9.5px; font-weight: 700; letter-spacing: .28em; fill: var(--ink); text-transform: uppercase; font-family: var(--font-sans); }
+  .jring text { font-size: 11px; font-weight: 700; letter-spacing: .28em; fill: var(--ink); text-transform: uppercase; font-family: var(--font-sans); }
   .jtxt { max-width: 34ch; }
-  .jyr { display: inline; font-size: clamp(1.8rem, 1.1rem + 2.4vw, 3rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.15; padding: 0 .12em; background: linear-gradient(transparent 52%, var(--lime) 52%, var(--lime) 90%, transparent 90%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  .jdates { margin-top: 12px; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--violet); }
-  .jrole { margin-top: 10px; font-weight: 600; font-size: clamp(.95rem, .8rem + .5vw, 1.15rem); }
+  .jyr { display: inline; font-size: clamp(1.8rem, 1rem + 1.4vw, 2.3rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.15; padding: 0 .12em; background: linear-gradient(transparent 52%, var(--lime) 52%, var(--lime) 90%, transparent 90%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .jdates { margin-top: 10px; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--violet); }
+  .jrole { margin-top: 8px; font-weight: 600; font-size: clamp(.95rem, .85rem + .2vw, 1rem); }
   .jrole span { color: var(--text-muted); font-weight: 500; }
   .jsub { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
-  .jsub li { font-size: clamp(.88rem, .78rem + .35vw, 1rem); font-weight: 600; }
+  .jsub li { font-size: clamp(.88rem, .82rem + .1vw, .92rem); font-weight: 600; }
   .jsub li span { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--violet); margin-top: 2px; }
-  .jline { margin-top: 10px; color: var(--text-muted); font-family: var(--font-serif); font-style: italic; font-size: clamp(1rem, .85rem + .5vw, 1.25rem); line-height: 1.45; }
+  .jline { margin-top: 10px; color: var(--text-muted); font-family: var(--font-serif); font-style: italic; font-size: clamp(1rem, .9rem + .15vw, 1.08rem); line-height: 1.45; text-wrap: pretty; }
   .js .jstop .jart, .js .jstop .jtxt { opacity: 0; transform: translateY(30px) scale(.94); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
   .js .jstop.is-in .jart, .js .jstop.is-in .jtxt { opacity: 1; transform: none; }
   .jstop.is-in .jburst { transform: rotate(18deg); }
@@ -122,6 +132,7 @@
     .jstop:nth-child(odd) .jtxt { justify-self: end; text-align: right; }
     .jstop:nth-child(even) .jtxt { justify-self: start; text-align: left; }
     .jline { font-size: 1rem; } .jring text { font-size: 17px; letter-spacing: .14em; }
+    .jlogo img { width: 62%; height: 62%; } .jlogo--sb img { width: 50%; height: 50%; } .jlogo--wide img { width: 84%; height: 84%; }
   }
   @media (prefers-reduced-motion: reduce) { .js .jstop .jart, .js .jstop .jtxt { opacity: 1; transform: none; transition: none; } }
   .cs-card { display: grid; text-decoration: none; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: transform .5s var(--ease-spring), background-color var(--t-theme); }
@@ -338,7 +349,6 @@
     const pts = [...j.querySelectorAll('.jphoto')].map((e) => { const r = e.getBoundingClientRect(); return [r.left - jr.left + r.width / 2, r.top - jr.top + r.height / 2]; });
     let d = `M${W / 2},0 C${W / 2},${pts[0][1] * .5} ${pts[0][0]},${pts[0][1] * .5} ${pts[0][0]},${pts[0][1]}`;
     for (let i = 1; i < pts.length; i++) { const [x1, y1] = pts[i - 1], [x2, y2] = pts[i], k = (y2 - y1) * .62; d += ` C${x1},${y1 + k} ${x2},${y2 - k} ${x2},${y2}`; }
-    const [lx, ly] = pts[pts.length - 1]; d += ` C${lx},${ly + (H - ly) * .6} ${W / 2},${ly + (H - ly) * .4} ${W / 2},${H}`;
     p.setAttribute('d', d); L = p.getTotalLength(); p.style.strokeDasharray = L; draw(); };
   if (!reduce) { j.classList.add('js');
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .3 });
@@ -349,6 +359,6 @@
   addEventListener('resize', build); addEventListener('load', build); build();
 })();
 </script>
-<script src="assets/js/site.js?v=202612272329"></script>
+<script src="assets/js/site.js?v=202612281527"></script>
 </body>
 </html>
