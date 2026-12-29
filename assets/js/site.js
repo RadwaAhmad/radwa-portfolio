@@ -150,6 +150,40 @@
   }, { threshold: 0.4 });
   document.querySelectorAll('video[data-autoplay]').forEach((v) => vidIO.observe(v));
 
+  /* 8b. Screens sections: device toggle + state list, one screen at a time */
+  document.querySelectorAll('#screens .wrap').forEach((wrap) => {
+    const figs = [...wrap.querySelectorAll('.shots > .shot-fig')];
+    if (figs.length < 2) return;
+    const devOf = (f) => (f.querySelector('.shot--desk, .shot--wide') ? 'd' : 'm');
+    const groups = { m: figs.filter((f) => devOf(f) === 'm'), d: figs.filter((f) => devOf(f) === 'd') };
+    const both = groups.m.length && groups.d.length;
+    const sv = document.createElement('div'); sv.className = 'sv'; sv.dataset.viewerGroup = '';
+    sv.innerHTML = `<div class="sv__head">${both ? '<div class="seg" role="group" aria-label="Device"><button type="button" data-v="m">Mobile</button><button type="button" data-v="d">Desktop</button></div>' : ''}<span class="sv__count" aria-live="polite"></span></div>
+      <div class="sv__body"><div class="sv__list" role="tablist" aria-label="Screens"></div>
+      <div class="sv__stage"><button type="button" class="sv__arrow sv__arrow--prev" aria-label="Previous screen">←</button><div class="sv__screens"></div><button type="button" class="sv__arrow sv__arrow--next" aria-label="Next screen">→</button></div></div>`;
+    const list = sv.querySelector('.sv__list'), screens = sv.querySelector('.sv__screens'), count = sv.querySelector('.sv__count');
+    figs.forEach((f) => { f.classList.remove('reveal'); f.classList.add('sv__fig'); f.dataset.dev = devOf(f); screens.appendChild(f); });
+    const first = wrap.querySelector('.shots'); first.before(sv); wrap.querySelectorAll('.shots').forEach((g) => g.remove());
+    const st = { dev: groups.m.length ? 'm' : 'd', i: 0 };
+    const render = () => {
+      const g = groups[st.dev];
+      sv.dataset.dev = st.dev;
+      sv.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === st.dev));
+      list.innerHTML = g.map((f, i) => `<button type="button" role="tab" aria-selected="${i === st.i}"><span>${String(i + 1).padStart(2, '0')}</span>${f.querySelector('figcaption').innerHTML}</button>`).join('');
+      list.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { st.i = i; render(); }));
+      figs.forEach((f) => { f.hidden = f !== g[st.i]; });
+      count.textContent = `${st.i + 1} / ${g.length}`;
+      sv.querySelector('.sv__arrow--prev').disabled = st.i === 0;
+      sv.querySelector('.sv__arrow--next').disabled = st.i === g.length - 1;
+      const on = list.querySelector('[aria-selected="true"]'); if (on) list.scrollTo({ left: on.offsetLeft - 16, behavior: 'smooth' });
+      requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    };
+    sv.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { st.dev = b.dataset.v; st.i = 0; render(); }));
+    sv.querySelector('.sv__arrow--prev').addEventListener('click', () => { if (st.i > 0) { st.i--; render(); } });
+    sv.querySelector('.sv__arrow--next').addEventListener('click', () => { if (st.i < groups[st.dev].length - 1) { st.i++; render(); } });
+    render();
+  });
+
   /* 9. Long screenshots: hover zones (top = up, bottom = down, middle = stop) + click-to-zoom viewer */
   const shots = [...document.querySelectorAll('.shot')];
   const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;

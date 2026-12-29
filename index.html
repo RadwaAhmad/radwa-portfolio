@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radwa Ahmad, Senior Product Designer</title>
-<meta name="description" content="Radwa Ahmad, Senior Product Designer in fintech and real estate. Work from SmartBricks and Thndr.">
+<meta name="description" content="With 4+ years in product design, I&#39;ve worked across fintech, proptech, and consumer technology. I&#39;m curious about how things work, why they don&#39;t, and how thoughtful design can make them better.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Radwa Ahmad">
 <meta property="og:title" content="Radwa Ahmad, Senior Product Designer">
-<meta property="og:description" content="Radwa Ahmad, Senior Product Designer in fintech and real estate. Work from SmartBricks and Thndr.">
+<meta property="og:description" content="With 4+ years in product design, I&#39;ve worked across fintech, proptech, and consumer technology. I&#39;m curious about how things work, why they don&#39;t, and how thoughtful design can make them better.">
 <meta property="og:url" content="https://radwaahmad.github.io/radwa-portfolio/">
 <meta property="og:image" content="https://radwaahmad.github.io/radwa-portfolio/assets/img/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Radwa Ahmad, Senior Product Designer: I turn complex products into simple decisions">
+<meta property="og:image:alt" content="Radwa Ahmad, Senior Product Designer: I look for what matters. Then design around it.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=202612281527">
-<link rel="stylesheet" href="assets/css/site.css?v=202612281527">
+<link rel="stylesheet" href="assets/css/tokens.css?v=202612290025">
+<link rel="stylesheet" href="assets/css/site.css?v=202612290025">
 <style>
   .badge-wrap { position: relative; isolation: isolate; display: grid; place-items: center; perspective: 1200px; }
   .badge-wrap::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 46%; width: min(560px, 120%); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
@@ -135,6 +135,22 @@
     .jlogo img { width: 62%; height: 62%; } .jlogo--sb img { width: 50%; height: 50%; } .jlogo--wide img { width: 84%; height: 84%; }
   }
   @media (prefers-reduced-motion: reduce) { .js .jstop .jart, .js .jstop .jtxt { opacity: 1; transform: none; transition: none; } }
+  /* Closing contact card */
+  .contact-card { background: #0e0e11; color: #f5f3ee; border-radius: clamp(22px, 3vw, 36px); padding: clamp(32px, 6vw, 80px); display: grid; gap: 18px; position: relative; overflow: hidden; isolation: isolate; }
+  .contact-card::after { content: ""; position: absolute; z-index: -1; right: -12%; top: -40%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(214,246,90,.22), transparent); }
+  .contact-card .eyebrow { color: rgba(245,243,238,.7); }
+  .contact-card h2 { font-size: clamp(2rem, 1.2rem + 3.4vw, 4rem); line-height: 1.02; letter-spacing: -.035em; max-width: 16ch; text-wrap: balance; }
+  .contact-card h2 em { font-family: var(--font-serif); font-weight: 400; font-style: italic; letter-spacing: -.01em; }
+  .contact-card__lead { color: rgba(245,243,238,.7); font-size: clamp(1rem, .9rem + .3vw, 1.15rem); max-width: 44ch; text-wrap: balance; }
+  .contact-card__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .cbtn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(245,243,238,.28); color: #f5f3ee; font-weight: 600; text-decoration: none; transition: transform .3s var(--ease-spring), background-color .3s; }
+  .cbtn:hover { transform: translateY(-2px); background: rgba(245,243,238,.08); }
+  .cbtn--accent { background: var(--lime); color: #0e0e11; border-color: transparent; }
+  .cbtn--accent:hover { background: var(--lime); }
+  .contact-card__links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 6px; font-size: .95rem; }
+  .contact-card__links a { color: rgba(245,243,238,.75); text-decoration: none; }
+  .contact-card__links a:hover { color: #f5f3ee; }
+  @media (max-width: 640px) { .cbtn { width: 100%; justify-content: center; } }
   .cs-card { display: grid; text-decoration: none; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: transform .5s var(--ease-spring), background-color var(--t-theme); }
   .cs-card:hover { transform: translateY(-8px) rotate(-.4deg); }
   .cs-card__media { aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; background: var(--violet); position: relative; }
@@ -200,9 +216,9 @@
   <div class="hero__bg" aria-hidden="true"></div>
   <div class="wrap split">
     <div>
-      <h1 class="reveal grad-text">I turn complex products into <em>simple</em> decisions</h1>
+      <h1 class="reveal grad-text" style="text-wrap: balance">I look for what <em>matters</em>. Then design around&nbsp;it.</h1>
       <div class="hero__meta reveal" data-delay="1">
-        <p class="lead">I work on products with a lot going on: many questions, many numbers, many rules. At SmartBricks I cut onboarding from 18 questions to 5. At Thndr I designed Clouds, a savings feature.</p>
+        <p class="lead">With 4+ years in product design, I&rsquo;ve worked across fintech, proptech, and consumer technology. I&rsquo;m curious about how things work, why they don&rsquo;t, and how thoughtful design can make them better.</p>
       </div>
     </div>
     <div class="badge-wrap reveal" data-delay="2">
@@ -234,19 +250,6 @@
 </section>
 
 
-<section class="chapter" data-theme="light" id="impact">
-  <span class="impact-glow impact-glow--a" aria-hidden="true"></span><span class="impact-glow impact-glow--b" aria-hidden="true"></span><span class="impact-glow impact-glow--c" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="chapter-head">
-      <span class="eyebrow">Impact</span>
-      <h2 class="reveal">What changed after my designs <em>went live</em></h2>
-      <p class="lead reveal" data-delay="1">Each number belongs to one piece of work, measured after it shipped.</p>
-    </div>
-    <div class="impact"><div class="impact__tile"><span class="impact__num">14×</span><span class="impact__label">more investors completed onboarding, SmartBricks</span></div><div class="impact__tile"><span class="impact__num">2% → 30%</span><span class="impact__label">engagement with Thndr Clouds, from the first version to after launch</span></div><div class="impact__tile"><span class="impact__num">66% → &lt;20%</span><span class="impact__label">onboarding abandonment, SmartBricks</span></div><div class="impact__tile"><span class="impact__num">10×</span><span class="impact__label">deposits among Thndr Clouds users compared to non-Cloud users</span></div><div class="impact__tile"><span class="impact__num">3.3% → 25.1%</span><span class="impact__label">of SmartBricks visitors got to see the product, with guest mode</span></div><div class="impact__tile"><span class="impact__num">+33%</span><span class="impact__label">median session time on SmartBricks property pages</span></div></div>
-  </div>
-  <aside class="notes"><ul><li>Lead with 14× and 2% → 30%: one per company.</li><li>Every number here is also on its case-study page, with its time period.</li></ul></aside>
-</section>
-
 <section class="chapter" data-theme="light" id="work">
   <div class="wrap">
     <div class="chapter-head">
@@ -264,6 +267,19 @@
       </a>
     </div>
   </div>
+</section>
+
+<section class="chapter" data-theme="light" id="impact">
+  <span class="impact-glow impact-glow--a" aria-hidden="true"></span><span class="impact-glow impact-glow--b" aria-hidden="true"></span><span class="impact-glow impact-glow--c" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">Impact</span>
+      <h2 class="reveal">What changed after my designs <em>went live</em></h2>
+      <p class="lead reveal" data-delay="1">Each number belongs to one piece of work, measured after it shipped.</p>
+    </div>
+    <div class="impact"><div class="impact__tile"><span class="impact__num">14×</span><span class="impact__label">more investors completed onboarding, SmartBricks</span></div><div class="impact__tile"><span class="impact__num">2% → 30%</span><span class="impact__label">engagement with Thndr Clouds, from the first version to after launch</span></div><div class="impact__tile"><span class="impact__num">66% → &lt;20%</span><span class="impact__label">onboarding abandonment, SmartBricks</span></div><div class="impact__tile"><span class="impact__num">10×</span><span class="impact__label">deposits among Thndr Clouds users compared to non-Cloud users</span></div><div class="impact__tile"><span class="impact__num">3.3% → 25.1%</span><span class="impact__label">of SmartBricks visitors got to see the product, with guest mode</span></div><div class="impact__tile"><span class="impact__num">+33%</span><span class="impact__label">median session time on SmartBricks property pages</span></div></div>
+  </div>
+  <aside class="notes"><ul><li>Lead with 14× and 2% → 30%: one per company.</li><li>Every number here is also on its case-study page, with its time period.</li></ul></aside>
 </section>
 
 <section class="chapter" data-theme="light" id="experience">
@@ -289,6 +305,25 @@
       <div class="jstop" data-burst="asterisk" data-c="#4aa3ff" data-label="Where it started ·">
         <div class="jart" style="--bc:#ffffff"><div class="jphoto"><img src="assets/img/experience/voktech.webp" alt="" loading="lazy" width="400" height="400"></div><span class="jlogo"><img src="assets/img/logos/voktech.webp" alt="Voktech"></span></div>
         <div class="jtxt"><span class="jyr">2020 – 2022</span><div class="jrole">Voktech</div><ul class="jsub"><li>UX Designer<span>Apr 2022 – Jun 2022</span></li><li>Customer Champion, Quality Team<span>Jan 2020 – Apr 2022</span></li></ul><p class="jline">Started by testing products before launch and speaking for the client, then moved into designing them.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" data-theme="light" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <span class="eyebrow">Get in touch</span>
+      <h2>Let&rsquo;s find what <em>matters</em> in your product.</h2>
+      <p class="contact-card__lead">Email is the fastest way to reach me. My CV has the full story.</p>
+      <div class="contact-card__actions">
+        <a class="cbtn cbtn--accent" href="mailto:radwaawad88@gmail.com">radwaawad88@gmail.com</a>
+        <a class="cbtn" href="assets/Radwa-Ahmad-Awad-CV.pdf" download>Download CV ↓</a>
+      </div>
+      <div class="contact-card__links">
+        <a href="https://www.linkedin.com/in/radwaahmadawad/">LinkedIn ↗</a>
+        <a href="https://www.behance.net/radwaahmad">Behance ↗</a>
+        <a href="tel:+201146768213">+20 114 676 8213</a>
       </div>
     </div>
   </div>
@@ -359,6 +394,6 @@
   addEventListener('resize', build); addEventListener('load', build); build();
 })();
 </script>
-<script src="assets/js/site.js?v=202612281527"></script>
+<script src="assets/js/site.js?v=202612290025"></script>
 </body>
 </html>

@@ -13,11 +13,28 @@
 <meta property="og:image" content="https://radwaahmad.github.io/radwa-portfolio/assets/img/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Radwa Ahmad, Senior Product Designer: I turn complex products into simple decisions">
+<meta property="og:image:alt" content="Radwa Ahmad, Senior Product Designer: I look for what matters. Then design around it.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/tokens.css?v=202612281527">
-<link rel="stylesheet" href="../assets/css/site.css?v=202612281527">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=202612290025">
+<link rel="stylesheet" href="../assets/css/site.css?v=202612290025">
+<style>
+  /* Tools, grouped by tool */
+  .tools { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .tool { display: grid; align-content: start; gap: 18px; padding: 24px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+  .tool__head { display: flex; align-items: center; gap: 14px; }
+  .tool__head h4 { margin: 0; font-size: 1.15rem; }
+  .tool__role { display: block; margin-top: 2px; font-size: .8rem; color: var(--text-muted); }
+  .tool__logo { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; }
+  .tool__logo img { width: 26px; height: 26px; }
+  .tool__logo--claude { background: #d97757; }
+  .tool__logo--posthog { background: #f9bd2b; }
+  .tool__logo--figma { background: #fff; } .tool__logo--figma img { width: 18px; height: 27px; }
+  .tool__logo--gpt { background: #2a2a2f; border: 1px solid var(--line); }
+  .tool__uses { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .tool__uses li { position: relative; padding-left: 18px; color: var(--text-muted); font-size: .95rem; line-height: 1.4; }
+  .tool__uses li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+</style>
 </head>
 <body data-theme="dark">
 <a class="skip" href="#main">Skip to content</a>
@@ -79,18 +96,27 @@
       <span class="eyebrow">02 · Tools and why</span>
       <h2 class="reveal">The right tool for each <em>part</em> of the job</h2>
     </div>
-    <div class="grid-3">
-      <div class="card reveal"><span class="chip chip--accent" style="justify-self:start">Claude</span><h4>Research and competitive analysis</h4><p>My main tool. I used it to research markets and competitors and to synthesise findings into principles for most features.</p></div>
-      <div class="card reveal" data-delay="1"><span class="chip chip--accent" style="justify-self:start">Claude + PostHog</span><h4>Data analysis</h4><p>I connected Claude to PostHog to pull and analyse product data myself, without waiting for someone else to build a report.</p></div>
-      <div class="card reveal" data-delay="2"><span class="chip chip--accent" style="justify-self:start">Claude</span><h4>Tailored inspiration</h4><p>Instead of scrolling Mobbin for close-enough references, I generated prototypes curated to exactly the problem I was solving.</p></div>
-      <div class="card reveal"><span class="chip" style="justify-self:start">Figma</span><h4>Where the design happens</h4><p>Every final design was made in Figma, on the design system. AI was for inspiration and exploration, not the final output.</p></div>
-      <div class="card reveal" data-delay="1"><span class="chip" style="justify-self:start">ChatGPT</span><h4>Where it started</h4><p>Earlier in my UX work, before Claude became my main tool.</p></div>
-      <div class="card card--accent reveal" data-delay="2"><h4>What I didn't do</h4><p>Nothing shipped straight from AI-generated code. Moving the workflow from Figma to code with AI needed time the roadmap didn't have.</p></div>
+    <div class="tools">
+      <article class="tool reveal">
+        <div class="tool__head"><span class="tool__logo tool__logo--claude"><img src="../assets/img/tools/claude.svg" alt=""></span><div><h4>Claude</h4><span class="tool__role">My main tool</span></div></div>
+        <ul class="tool__uses"><li>Research markets and competitors</li><li>Turn findings into design principles</li><li>Prototypes made for the exact problem, instead of scrolling Mobbin</li></ul>
+      </article>
+      <article class="tool reveal" data-delay="1">
+        <div class="tool__head"><span class="tool__logo tool__logo--posthog"><img src="../assets/img/tools/posthog.svg" alt=""></span><div><h4>PostHog</h4><span class="tool__role">Connected to Claude</span></div></div>
+        <ul class="tool__uses"><li>Pull and analyse product data myself</li><li>No waiting for someone to build a report</li></ul>
+      </article>
+      <article class="tool reveal" data-delay="2">
+        <div class="tool__head"><span class="tool__logo tool__logo--figma"><img src="../assets/img/tools/figma.svg" alt=""></span><div><h4>Figma</h4><span class="tool__role">Where the design happens</span></div></div>
+        <ul class="tool__uses"><li>Every final design</li><li>Built on the design system</li><li>AI for exploring, Figma for the final</li></ul>
+      </article>
+      <article class="tool reveal" data-delay="3">
+        <div class="tool__head"><span class="tool__logo tool__logo--gpt" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="#f5f3ee" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><h4>ChatGPT</h4><span class="tool__role">Where it started</span></div></div>
+        <ul class="tool__uses"><li>Earlier UX work, before Claude became my main tool</li></ul>
+      </article>
     </div>
   </div>
   <aside class="notes"><ul>
     <li>Explain each "why" in one line: speed of research, data without dependencies, inspiration that fits the problem.</li>
-    <li>Be honest about the limit: no Claude Code shipping. Figma stayed the source of truth.</li>
   </ul></aside>
 </section>
 
@@ -178,7 +204,7 @@
       <div class="card reveal" data-delay="1">
         <span class="chip" style="justify-self:start">What I had to protect</span>
         <ul class="list-check">
-          <li><span><b>Prototypes became specs.</b> PMs arrived with AI-made designs and "stakeholders are aligned, let's do this".</span></li>
+          <li><span><b>Prototypes became specs.</b> AI-made designs looked finished early, so it was easy to skip straight to building them.</span></li>
           <li><span><b>PRDs got neglected.</b> The real problem we were solving was getting lost.</span></li>
         </ul>
       </div>
@@ -192,26 +218,13 @@
 </section>
 
 <!-- 08 OUTCOME -->
-<section class="chapter" data-theme="dark" id="outcome">
-  <div class="wrap">
-    <div class="chapter-head">
-      <span class="eyebrow">07 · Outcome</span>
-      <h2 class="reveal">Faster, and still <em>grounded</em></h2>
-    </div>
-    <div class="grid-3">
-      <div class="card reveal"><h4>Faster research and design</h4><p>Research and data stayed in the process, even at startup speed.</p></div>
-      <div class="card reveal" data-delay="1"><h4>Measured results</h4><p>Features shipped with results I could check myself, by segment.</p></div>
-      <div class="card reveal" data-delay="2"><h4>Design kept its seat</h4><p>The problem first, then the solution, even when the prototype came first.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- 09 REFLECTION -->
 <section class="chapter" data-theme="dark" id="reflection">
   <div class="wrap">
     <div class="chapter-head">
-      <span class="eyebrow">08 · Reflection</span>
+      <span class="eyebrow">07 · Reflection</span>
       <h2 class="reveal">What I'd do <em>next</em></h2>
+      <p class="lead reveal" data-delay="1">The work got faster, and research and data stayed in it. This is what I&rsquo;d build on next.</p>
     </div>
     <div class="grid-3">
       <div class="card reveal"><span class="card__big">01</span><h4>Make AI prototypes part of the process</h4><p>Welcome PM prototypes as early input, with a PRD and the problem attached.</p></div>
@@ -239,6 +252,6 @@
 <div class="present-hud" aria-label="Presentation controls"><button data-prev aria-label="Previous">←</button><span data-hud-count>1 / 1</span><button data-next aria-label="Next">→</button><span style="margin-left:6px">N = notes · Esc</span></div>
 <div class="notes-panel" id="notesPanel" hidden aria-live="polite"></div>
 
-<script src="../assets/js/site.js?v=202612281527"></script>
+<script src="../assets/js/site.js?v=202612290025"></script>
 </body>
 </html>

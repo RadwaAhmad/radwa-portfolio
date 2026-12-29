@@ -13,11 +13,11 @@
 <meta property="og:image" content="https://radwaahmad.github.io/radwa-portfolio/assets/img/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Radwa Ahmad, Senior Product Designer: I turn complex products into simple decisions">
+<meta property="og:image:alt" content="Radwa Ahmad, Senior Product Designer: I look for what matters. Then design around it.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/tokens.css?v=202612281527">
-<link rel="stylesheet" href="../assets/css/site.css?v=202612281527">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=202612290025">
+<link rel="stylesheet" href="../assets/css/site.css?v=202612290025">
 <style>
   .th-cover { margin-top: clamp(32px, 5vw, 56px); border-radius: var(--r-lg); overflow: hidden; }
   .th-cover img { display: block; width: 100%; height: auto; }
@@ -30,6 +30,27 @@
   .th-steps p { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); max-width: 62ch; }
   .th-problem { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; }
   .th-problem li { padding: 14px 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+  /* Usability testing */
+  #testing .ut-fix, #testing .ut-worked { color: var(--text); }
+  .ut-intro { display: grid; gap: 22px; }
+  @media (min-width: 900px) { .ut-intro { grid-template-columns: 1.6fr 1fr; align-items: center; gap: 40px; } }
+  .ut-session { border-radius: 18px; overflow: hidden; background: #1b1b1b; }
+  .ut-session img { display: block; width: 100%; height: auto; }
+  .ut-worked { padding: 22px 24px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 10px; }
+  .ut-worked p { margin: 0; color: var(--text-muted); text-wrap: pretty; }
+  .ut-sub { margin: clamp(48px, 7vw, 80px) 0 22px; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); letter-spacing: -.02em; }
+  .ut-fixes { display: grid; gap: 18px; }
+  .ut-fix { display: grid; gap: 22px; padding: clamp(20px, 3vw, 32px); border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+  @media (min-width: 900px) { .ut-fix { grid-template-columns: 1fr 1.1fr; align-items: center; gap: 40px; } }
+  .ut-fix__txt { display: grid; gap: 12px; align-content: start; }
+  .ut-fix__n { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .ut-fix__found { margin: 0; font-size: clamp(1.02rem, .95rem + .3vw, 1.2rem); line-height: 1.45; text-wrap: pretty; }
+  .ut-fix__change { margin: 0; color: var(--text-muted); text-wrap: pretty; }
+  .ut-fix__change b { color: var(--text); font-weight: 600; }
+  .ut-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: clamp(16px, 2.5vw, 26px); border-radius: 16px; background: #1b1b1f; }
+  .ut-pair figure { margin: 0; display: grid; gap: 8px; justify-items: center; }
+  .ut-pair img { width: 100%; max-width: 220px; height: auto; display: block; filter: drop-shadow(0 14px 20px rgba(0,0,0,.35)); }
+  .ut-pair figcaption { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(245,243,238,.6); }
   .th-two { display: grid; gap: 22px; }
   @media (min-width: 900px) { .th-two { grid-template-columns: 1fr 1fr; align-items: start; } }
   .hero--sky .hero__bg {
@@ -129,14 +150,14 @@
     <div>
       <div class="chapter-head" style="margin-bottom:18px">
         <span class="eyebrow">04 · How I worked</span>
-        <h2 class="reveal">Tested <em>three</em> times before launch</h2>
+        <h2 class="reveal">From the PRD to a <em>tested</em> design</h2>
       </div>
       <ol class="th-steps reveal">
         <li><b>Started from the PRD</b><p>Reviewed it with the PM to agree on goals, scope and user stories.</p></li>
         <li><b>Looked at behaviour and other apps</b><p>Why users left money idle, and how other apps handle saving spaces.</p></li>
         <li><b>Mapped the flows</b><p>Create a Cloud, top up, set a goal: every key action and decision point.</p></li>
         <li><b>Wireframes, then high fidelity</b><p>With feedback from the Design Manager and PM along the way.</p></li>
-        <li><b>Prototype and usability testing</b><p>Three rounds with small groups of real users. Round 1 checked first reactions, rounds 2 and 3 tested the revised flows and copy.</p></li>
+        <li><b>Prototype and usability testing</b><p>One round with 8 users before launch. What they showed us is in the next section.</p></li>
         <li><b>Refined and handed off</b><p>Clearer copy and onboarding, aligned with the Thndr design system, then specs for developers.</p></li>
       </ol>
     </div>
@@ -152,10 +173,64 @@
   <aside class="notes"><ul><li>States beyond the happy path: empty, no goal, skipped steps and similar.</li></ul></aside>
 </section>
 
+<section class="chapter" data-theme="light" id="testing">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="eyebrow">05 · Usability testing</span>
+      <h2 class="reveal">What 8 people <em>showed</em> us before launch</h2>
+      <p class="muted reveal">I tested the prototype with 8 users. Each session had four tasks: understand the onboarding, create a cloud, move money, and change a cloud&rsquo;s settings.</p>
+    </div>
+    <div class="ut-intro">
+      <figure class="th-fig reveal"><div class="ut-session"><img src="../assets/img/thndr/testing/session.webp" alt="Slide from the testing readout: the 8 participants, with faces hidden, above a photo of a session in the office" loading="lazy" width="1600" height="686"></div><figcaption>From the testing readout. Participants&rsquo; faces and names are hidden.</figcaption></figure>
+      <div class="ut-worked reveal" data-delay="1">
+        <span class="eyebrow">What worked</span>
+        <p>The money part was clear. All 8 created a cloud, topped it up, moved money between clouds and back to their wallet, and edited and deleted a cloud without help.</p>
+      </div>
+    </div>
+
+    <h3 class="ut-sub reveal">Where people got stuck, and what I changed</h3>
+    <div class="ut-fixes">
+      <article class="ut-fix reveal">
+        <div class="ut-fix__txt">
+          <span class="ut-fix__n">01 · Onboarding</span>
+          <p class="ut-fix__found">Half of the users didn&rsquo;t use the story navigation, and half couldn&rsquo;t find how to skip it. Every screen ended with the same &ldquo;Create a cloud&rdquo; button.</p>
+          <p class="ut-fix__change"><b>Changed:</b> Next and Back on each screen, &ldquo;Try it now&rdquo; only at the end, and the key action highlighted in the copy.</p>
+        </div>
+        <div class="ut-pair">
+          <figure><img src="../assets/img/thndr/testing/onb-before.webp" alt="Old onboarding screen ending with a Create a cloud button" loading="lazy" width="466" height="1012"><figcaption>Before</figcaption></figure>
+          <figure><img src="../assets/img/thndr/testing/onb-after.webp" alt="New onboarding screen with highlighted key words and a Next button" loading="lazy" width="466" height="1012"><figcaption>After</figcaption></figure>
+        </div>
+      </article>
+      <article class="ut-fix reveal">
+        <div class="ut-fix__txt">
+          <span class="ut-fix__n">02 · Goals</span>
+          <p class="ut-fix__found">2 of 8 weren&rsquo;t sure whether setting a goal moved money out of their wallet. More than one wanted the goal to help them reach it, not only track it.</p>
+          <p class="ut-fix__change"><b>Changed:</b> sliders for how long and how much, a suggested monthly amount to save, and a line that says a goal is only a guide.</p>
+        </div>
+        <div class="ut-pair">
+          <figure><img src="../assets/img/thndr/testing/goal-before.webp" alt="Old goal screen asking for an amount and a due date" loading="lazy" width="574" height="1242"><figcaption>Before</figcaption></figure>
+          <figure><img src="../assets/img/thndr/testing/goal-after.webp" alt="New goal screen with duration and amount sliders and a suggested monthly deposit" loading="lazy" width="572" height="1242"><figcaption>After</figcaption></figure>
+        </div>
+      </article>
+      <article class="ut-fix reveal">
+        <div class="ut-fix__txt">
+          <span class="ut-fix__n">03 · Cashback</span>
+          <p class="ut-fix__found">The 18% cashback is the reason to keep money in a cloud, so people needed to see what it means for their money.</p>
+          <p class="ut-fix__change"><b>Added:</b> a cashback breakdown on the clouds list and inside each cloud: this month&rsquo;s rate, this month&rsquo;s cashback and the total so far.</p>
+        </div>
+        <div class="ut-pair">
+          <figure><img src="../assets/img/thndr/testing/cash-total.webp" alt="Total cashback breakdown sheet for all clouds" loading="lazy" width="376" height="822"><figcaption>All clouds</figcaption></figure>
+          <figure><img src="../assets/img/thndr/testing/cash-cloud.webp" alt="Cashback details sheet inside one cloud" loading="lazy" width="376" height="822"><figcaption>One cloud</figcaption></figure>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="chapter" data-theme="dark" id="impact">
   <div class="wrap">
     <div class="chapter-head">
-      <span class="eyebrow">05 · What changed</span>
+      <span class="eyebrow">06 · What changed</span>
       <h2 class="reveal">Clouds became where the <em>cash</em> lives</h2>
     </div>
     <div class="stats">
@@ -174,6 +249,6 @@
 <footer class="site-footer"><div class="wrap"><span>© 2026 Radwa Ahmad</span><span><a href="https://www.linkedin.com/in/radwaahmadawad/">LinkedIn</a> · <a href="https://www.behance.net/radwaahmad">Behance</a></span></div></footer>
 <div class="present-hud" aria-label="Presentation controls"><button data-prev aria-label="Previous">←</button><span data-hud-count>1 / 1</span><button data-next aria-label="Next">→</button><span style="margin-left:6px">N = notes · Esc</span></div>
 <div class="notes-panel" id="notesPanel" hidden aria-live="polite"></div>
-<script src="../assets/js/site.js?v=202612281527"></script>
+<script src="../assets/js/site.js?v=202612290025"></script>
 </body>
 </html>
