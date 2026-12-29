@@ -457,6 +457,9 @@ html.presenting .present-hud button { cursor: pointer; font: inherit; width: 38p
 .shot img { transition: none; will-change: transform; }
 .shot.is-scrolled img, .shot.is-long:hover img { transform: none; }
 .shot.is-long::after { content: "Hover top or bottom to scroll · click to zoom"; opacity: 1; }
+@media (hover: none), (pointer: coarse) { .shot.is-long::after { content: "Tap to see the full screen"; } }
+.hint-touch { display: none; }
+@media (hover: none), (pointer: coarse) { .hint-hover { display: none; } .hint-touch { display: inline; } }
 .shot.is-long:hover::after { opacity: 0; }
 .shot:not(.is-long)::after { content: "Click to zoom"; position: absolute; right: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px;
   background: rgba(14,14,17,.75); color: #fff; font-size: .7rem; font-weight: 600; opacity: 0; transition: opacity .3s; }
