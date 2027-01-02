@@ -16,24 +16,54 @@
 <meta property="og:image:alt" content="Radwa Ahmad, Senior Product Designer: I look for what matters. Then design around it.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/tokens.css?v=202612290047">
-<link rel="stylesheet" href="../assets/css/site.css?v=202612290047">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=202701021941">
+<link rel="stylesheet" href="../assets/css/site.css?v=202701021941">
 <style>
-  /* Tools, grouped by tool */
-  .tools { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .tool { display: grid; align-content: start; gap: 18px; padding: 24px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
-  .tool__head { display: flex; align-items: center; gap: 14px; }
-  .tool__head h4 { margin: 0; font-size: 1.15rem; }
-  .tool__role { display: block; margin-top: 2px; font-size: .8rem; color: var(--text-muted); }
-  .tool__logo { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; }
-  .tool__logo img { width: 26px; height: 26px; }
-  .tool__logo--claude { background: #d97757; }
-  .tool__logo--posthog { background: #f9bd2b; }
-  .tool__logo--figma { background: #fff; } .tool__logo--figma img { width: 18px; height: 27px; }
-  .tool__logo--gpt { background: #2a2a2f; border: 1px solid var(--line); }
-  .tool__uses { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .tool__uses li { position: relative; padding-left: 18px; color: var(--text-muted); font-size: .95rem; line-height: 1.4; }
-  .tool__uses li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  /* Process steps, with the tools that sped each one up */
+  .psteps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: none; }
+  .pstep { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 20px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+  .pstep__n { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--accent); }
+  .pstep h4 { margin: 0; font-size: 1.2rem; }
+  .pstep p { margin: 0; color: var(--text-muted); font-size: .95rem; line-height: 1.45; }
+  .pstep__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: auto; padding-top: 14px; min-height: 0; border-top: 1px dashed var(--line); }
+  .ptool { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); font-size: .82rem; font-weight: 500; color: var(--text); white-space: nowrap; }
+  .ptool__plus { color: var(--text-muted); font-size: .85rem; }
+  .ptool__logo { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--text); }
+  .ptool__logo img { width: 15px; height: 15px; }
+  .ptool__logo--claude { background: #d97757; }
+  .ptool__logo--posthog { background: #f9bd2b; }
+  .ptool__logo--figma { background: #fff; } .ptool__logo--figma img { width: 11px; height: 16px; }
+  .ptool__logo--doc { background: rgba(255,255,255,.1); }
+  .ptool__logo--gpt { background: #2a2a2f; border: 1px solid var(--line); }
+  .psteps__note { display: flex; align-items: center; gap: 10px; margin: 18px 0 0; font-size: .9rem; color: var(--text-muted); }
+  /* Tool lanes: steps along one axis, a bar per tool across the steps it's used in */
+  .lanes { display: grid; grid-template-columns: 150px repeat(5, 1fr); border: 1px solid var(--line); border-radius: 22px; background: var(--surface); overflow: hidden; }
+  .lanes__step { grid-row: 1; grid-column: var(--s); padding: 22px 18px 20px; border-left: 1px solid var(--line); display: grid; align-content: start; gap: 8px; }
+  .lanes__step h4 { margin: 0; font-size: 1.15rem; }
+  .lanes__step p { margin: 0; font-size: .9rem; line-height: 1.45; color: var(--text-muted); }
+  .lanes__tool { grid-row: var(--t); grid-column: 1; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--line); font-size: .9rem; }
+  .lanes__tool b { font-weight: 600; }
+  .lanes__cell { grid-row: var(--t); grid-column: var(--s); border-top: 1px solid var(--line); border-left: 1px solid var(--line); min-height: 52px; }
+  .lanes__bar { grid-row: var(--t); grid-column: var(--a) / var(--b); align-self: center; height: 10px; margin: 0 18px; border-radius: 999px; position: relative; z-index: 1; }
+  .lanes__bar--claude { background: #d97757; } .lanes__bar--posthog { background: #f9bd2b; } .lanes__bar--mobbin { background: #a9a9b3; }
+  .lanes__bar--figma { background: linear-gradient(90deg, #f24e1e, #a259ff, #1abcfe, #0acf83); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .psteps { display: none; }
+  @media (max-width: 899px) { .lanes { display: none; } .psteps { display: grid; } }
+
+  @media (min-width: 1000px) {
+    .psteps { grid-template-columns: repeat(5, 1fr); gap: 0; }
+    .pstep { border-radius: 0; border-left-width: 0; }
+    .pstep:first-child { border-radius: 22px 0 0 22px; border-left-width: 1px; }
+    .pstep:last-child { border-radius: 0 22px 22px 0; }
+    .pstep:not(:last-child)::after { content: "\2192"; position: absolute; right: -14px; top: 20px; z-index: 1; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #0e0e11; border: 1px solid var(--line); color: var(--accent); font-size: 13px; }
+  }
+  @media (max-width: 999px) {
+    .psteps { gap: 0; padding-left: 26px; position: relative; }
+    .psteps::before { content: ""; position: absolute; left: 8px; top: 24px; bottom: 24px; width: 2px; background: var(--line); }
+    .pstep { margin-bottom: 12px; }
+    .pstep::before { content: ""; position: absolute; left: -24px; top: 26px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px #0e0e11; }
+  }
 </style>
 </head>
 <body data-theme="dark">
@@ -93,63 +123,62 @@
 <section class="chapter" data-theme="dark" id="tools">
   <div class="wrap">
     <div class="chapter-head">
-      <span class="eyebrow">02 · Tools and why</span>
-      <h2 class="reveal">The right tool for each <em>part</em> of the job</h2>
-    </div>
-    <div class="tools">
-      <article class="tool reveal">
-        <div class="tool__head"><span class="tool__logo tool__logo--claude"><img src="../assets/img/tools/claude.svg" alt=""></span><div><h4>Claude</h4><span class="tool__role">My main tool</span></div></div>
-        <ul class="tool__uses"><li>Research markets and competitors</li><li>Turn findings into design principles</li><li>Prototypes made for the exact problem, instead of scrolling Mobbin</li></ul>
-      </article>
-      <article class="tool reveal" data-delay="1">
-        <div class="tool__head"><span class="tool__logo tool__logo--posthog"><img src="../assets/img/tools/posthog.svg" alt=""></span><div><h4>PostHog</h4><span class="tool__role">Connected to Claude</span></div></div>
-        <ul class="tool__uses"><li>Pull and analyse product data myself</li><li>No waiting for someone to build a report</li></ul>
-      </article>
-      <article class="tool reveal" data-delay="2">
-        <div class="tool__head"><span class="tool__logo tool__logo--figma"><img src="../assets/img/tools/figma.svg" alt=""></span><div><h4>Figma</h4><span class="tool__role">Where the design happens</span></div></div>
-        <ul class="tool__uses"><li>Every final design</li><li>Built on the design system</li><li>AI for exploring, Figma for the final</li></ul>
-      </article>
-      <article class="tool reveal" data-delay="3">
-        <div class="tool__head"><span class="tool__logo tool__logo--gpt" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="#f5f3ee" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><h4>ChatGPT</h4><span class="tool__role">Where it started</span></div></div>
-        <ul class="tool__uses"><li>Earlier UX work, before Claude became my main tool</li></ul>
-      </article>
-    </div>
-  </div>
-  <aside class="notes"><ul>
-    <li>Explain each "why" in one line: speed of research, data without dependencies, inspiration that fits the problem.</li>
-  </ul></aside>
-</section>
-
-<!-- 04 PROCESS -->
-<section class="chapter" data-theme="light" id="process">
-  <div class="wrap">
-    <div class="chapter-head">
-      <span class="eyebrow">03 · How the process changed</span>
+      <span class="eyebrow">02 · Process and tools</span>
       <h2 class="reveal">Same steps, <em>faster</em> loops</h2>
-      <p class="lead reveal" data-delay="1">AI didn't replace the design process. It sped up the slowest parts of it, so research and data could stay in, even at startup speed.</p>
+      <p class="lead reveal" data-delay="1">AI didn&rsquo;t replace the design process. It sped up the slowest parts of it, so research and data could stay in, even at startup speed.</p>
     </div>
-    <div class="flow" style="--n:5">
-      <div class="flow__step reveal"><h4>Problem</h4><p>Start from the PRD and the real problem we're solving.</p></div>
-      <div class="flow__step reveal" data-delay="1"><h4>Research</h4><p>Claude for market and competitive analysis.</p></div>
-      <div class="flow__step reveal" data-delay="2"><h4>Data</h4><p>Claude + PostHog to see how people actually use the product.</p></div>
-      <div class="flow__step reveal" data-delay="3"><h4>Explore</h4><p>AI prototypes as tailored inspiration.</p></div>
-      <div class="flow__step reveal"><h4>Design</h4><p>Figma + the design system, then hand-off.</p></div>
-    </div>
+    <div class="lanes reveal"><div class="lanes__step" style="--s:2"><span class="pstep__n">01</span><h4>Problem</h4><p>Start from the PRD. I add it to Claude to understand the real problem behind it.</p><span class="sr-only">Tools: Claude</span></div><div class="lanes__step" style="--s:3"><span class="pstep__n">02</span><h4>Data</h4><p>Double-check the analytics behind the PRD, and see how people actually use the product.</p><span class="sr-only">Tools: Claude, PostHog</span></div><div class="lanes__step" style="--s:4"><span class="pstep__n">03</span><h4>Research</h4><p>Competitive analysis to understand the problem further, and to check that a proposed solution is the right one.</p><span class="sr-only">Tools: Claude</span></div><div class="lanes__step" style="--s:5"><span class="pstep__n">04</span><h4>Explore</h4><p>Different design options with the changes in mind, and inspiration alongside Mobbin.</p><span class="sr-only">Tools: Claude, Mobbin</span></div><div class="lanes__step" style="--s:6"><span class="pstep__n">05</span><h4>Design</h4><p>Every final design in Figma, built on the design system, then hand-off.</p><span class="sr-only">Tools: Figma</span></div><div class="lanes__tool" style="--t:2" aria-hidden="true"><span class="ptool__logo ptool__logo--claude"><img src="../assets/img/tools/claude.svg" alt=""></span><b>Claude</b></div><span class="lanes__cell" style="--t:2;--s:2" aria-hidden="true"></span><span class="lanes__cell" style="--t:2;--s:3" aria-hidden="true"></span><span class="lanes__cell" style="--t:2;--s:4" aria-hidden="true"></span><span class="lanes__cell" style="--t:2;--s:5" aria-hidden="true"></span><span class="lanes__cell" style="--t:2;--s:6" aria-hidden="true"></span><span class="lanes__bar lanes__bar--claude" style="--t:2;--a:2;--b:6" aria-hidden="true"></span><div class="lanes__tool" style="--t:3" aria-hidden="true"><span class="ptool__logo ptool__logo--posthog"><img src="../assets/img/tools/posthog.svg" alt=""></span><b>PostHog</b></div><span class="lanes__cell" style="--t:3;--s:2" aria-hidden="true"></span><span class="lanes__cell" style="--t:3;--s:3" aria-hidden="true"></span><span class="lanes__cell" style="--t:3;--s:4" aria-hidden="true"></span><span class="lanes__cell" style="--t:3;--s:5" aria-hidden="true"></span><span class="lanes__cell" style="--t:3;--s:6" aria-hidden="true"></span><span class="lanes__bar lanes__bar--posthog" style="--t:3;--a:3;--b:4" aria-hidden="true"></span><div class="lanes__tool" style="--t:4" aria-hidden="true"><span class="ptool__logo ptool__logo--doc" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><b>Mobbin</b></div><span class="lanes__cell" style="--t:4;--s:2" aria-hidden="true"></span><span class="lanes__cell" style="--t:4;--s:3" aria-hidden="true"></span><span class="lanes__cell" style="--t:4;--s:4" aria-hidden="true"></span><span class="lanes__cell" style="--t:4;--s:5" aria-hidden="true"></span><span class="lanes__cell" style="--t:4;--s:6" aria-hidden="true"></span><span class="lanes__bar lanes__bar--mobbin" style="--t:4;--a:5;--b:6" aria-hidden="true"></span><div class="lanes__tool" style="--t:5" aria-hidden="true"><span class="ptool__logo ptool__logo--figma"><img src="../assets/img/tools/figma.svg" alt=""></span><b>Figma</b></div><span class="lanes__cell" style="--t:5;--s:2" aria-hidden="true"></span><span class="lanes__cell" style="--t:5;--s:3" aria-hidden="true"></span><span class="lanes__cell" style="--t:5;--s:4" aria-hidden="true"></span><span class="lanes__cell" style="--t:5;--s:5" aria-hidden="true"></span><span class="lanes__cell" style="--t:5;--s:6" aria-hidden="true"></span><span class="lanes__bar lanes__bar--figma" style="--t:5;--a:6;--b:7" aria-hidden="true"></span></div>
+    <ol class="psteps">
+      <li class="pstep reveal">
+        <span class="pstep__n">01</span>
+        <h4>Problem</h4><p>Start from the PRD. I add it to Claude to understand the real problem behind it.</p>
+        <div class="pstep__tools"><span class="ptool"><span class="ptool__logo ptool__logo--doc" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5 M10 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>PRD</span><span class="ptool__plus">+</span><span class="ptool"><span class="ptool__logo ptool__logo--claude"><img src="../assets/img/tools/claude.svg" alt=""></span>Claude</span></div>
+      </li>
+      <li class="pstep reveal" data-delay="1">
+        <span class="pstep__n">02</span>
+        <h4>Data</h4><p>Double-check the analytics behind the PRD, and see how people actually use the product.</p>
+        <div class="pstep__tools"><span class="ptool"><span class="ptool__logo ptool__logo--claude"><img src="../assets/img/tools/claude.svg" alt=""></span>Claude</span><span class="ptool__plus">+</span><span class="ptool"><span class="ptool__logo ptool__logo--posthog"><img src="../assets/img/tools/posthog.svg" alt=""></span>PostHog</span></div>
+      </li>
+      <li class="pstep reveal" data-delay="2">
+        <span class="pstep__n">03</span>
+        <h4>Research</h4><p>Competitive analysis to understand the problem further, and to check that a proposed solution is the right one.</p>
+        <div class="pstep__tools"><span class="ptool"><span class="ptool__logo ptool__logo--claude"><img src="../assets/img/tools/claude.svg" alt=""></span>Claude</span></div>
+      </li>
+      <li class="pstep reveal" data-delay="3">
+        <span class="pstep__n">04</span>
+        <h4>Explore</h4><p>Different design options with the changes in mind, and inspiration alongside Mobbin.</p>
+        <div class="pstep__tools"><span class="ptool"><span class="ptool__logo ptool__logo--claude"><img src="../assets/img/tools/claude.svg" alt=""></span>Claude</span><span class="ptool__plus">+</span><span class="ptool"><span class="ptool__logo ptool__logo--doc" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Mobbin</span></div>
+      </li>
+      <li class="pstep reveal" data-delay="3">
+        <span class="pstep__n">05</span>
+        <h4>Design</h4><p>Every final design in Figma, built on the design system, then hand-off.</p>
+        <div class="pstep__tools"><span class="ptool"><span class="ptool__logo ptool__logo--figma"><img src="../assets/img/tools/figma.svg" alt=""></span>Figma</span></div>
+      </li>
+    </ol>
+    <p class="psteps__note reveal"><span class="ptool__logo ptool__logo--gpt" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="#f5f3ee" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Where it started: ChatGPT, in earlier UX work, before Claude became my main tool.</p>
   </div>
   <aside class="notes"><ul>
+    <li>Walk the steps left to right. The tool sits under the step it sped up.</li>
     <li>Before: research and data were the first things cut under time pressure. After: they became fast enough to keep.</li>
-    <li>No time figures, just "faster".</li>
+    <li>No time figures, just "faster". Figma stayed the source of truth.</li>
   </ul></aside>
 </section>
 
-<!-- 05 EXAMPLE: EXPLORE -->
-<section class="chapter" data-theme="light" id="example-explore">
+
+<!-- 03 RESULTS -->
+<section class="chapter" data-theme="light" id="results">
   <div class="wrap">
     <div class="chapter-head">
-      <span class="eyebrow">04 · Example · Explore</span>
-      <h2 class="reveal">A property card ordered by the <em>investor's</em> questions</h2>
-      <p class="lead reveal" data-delay="1">Research and data shaped the Explore redesign. The card now follows the questions an investor asks, in order: why does it stand out, what and where is it, is the price fair, is it a good investment, does it fit my strategy.</p>
+      <span class="eyebrow">03 · What it did to the results</span>
+      <h2 class="reveal">Results I pulled <em>myself</em></h2>
+      <p class="lead reveal" data-delay="1">With Claude connected to PostHog, I measured each feature after launch, without waiting for someone to build a report. Blended numbers looked better than they were, so I re-ran every comparison within signed-in users. The gains got smaller, but they hold up.</p>
     </div>
+    <div class="stats">
+      <div class="stat reveal"><div class="stat__num">+<span data-count="22">22</span>%</div><div class="stat__label"><b>Explore:</b> median session time, signed-in users (9.8 → 12.0 min)</div></div>
+      <div class="stat reveal" data-delay="1"><div class="stat__num">+<span data-count="33">33</span>%</div><div class="stat__label"><b>Property details:</b> median session time, signed-in users (13.0 → 17.3 min)</div></div>
+      <div class="stat reveal" data-delay="2"><div class="stat__num" style="font-size:clamp(2.2rem, 1.4rem + 2.2vw, 3.6rem);white-space:nowrap"><span data-count="3.3" data-decimals="1">3.3</span>% → <span data-count="25.1" data-decimals="1">25.1</span>%</div><div class="stat__label"><b>Guest mode:</b> visitors who got to see the product</div></div>
+    </div>
+    <div class="chapter-head" style="margin-top:72px"><span class="eyebrow">Example · Explore</span><h3 class="reveal">A property card ordered by the <em>investor's</em> questions</h3><p class="muted">Research and data shaped the redesign. The card now follows the questions an investor asks, in order: why does it stand out, what and where is it, is the price fair, is it a good investment, does it fit my strategy.</p></div>
     <div class="compare reveal">
       <span class="chip compare__tag compare__tag--l">Before</span>
       <span class="chip chip--accent compare__tag compare__tag--r">After</span>
@@ -158,31 +187,11 @@
       <div class="compare__handle" aria-hidden="true"></div>
       <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Slide to compare the property card before and after">
     </div>
-    <div class="stats" style="margin-top:20px">
-      <div class="stat reveal"><div class="stat__num">+<span data-count="22">22</span>%</div><div class="stat__label">median session time, signed-in users (9.8 → 12.0 min)</div></div>
-    </div>
   </div>
   <aside class="notes"><ul>
-    <li>If asked whether people clicked more: no, click-through stayed about the same. The win is time spent, measured within signed-in users only.</li>
-  </ul></aside>
-</section>
-
-<!-- 06 EXAMPLE: MEASURED -->
-<section class="chapter" data-theme="light" id="measured">
-  <div class="wrap">
-    <div class="chapter-head">
-      <span class="eyebrow">05 · Data I could pull myself</span>
-      <h2 class="reveal">Measuring features by <em>segment</em>, caveats included</h2>
-      <p class="lead reveal" data-delay="1">With PostHog connected to Claude, I could check results per feature and per segment and keep the caveats in. Blended before/after numbers flattered the Explore redesign. Re-running each comparison within signed-in users shrank the gains, but made them defensible.</p>
-    </div>
-    <div class="stats">
-      <div class="stat reveal"><div class="stat__num">+<span data-count="33">33</span>%</div><div class="stat__label"><b>Property details:</b> median session time, signed-in users (13.0 → 17.3 min)</div></div>
-      <div class="stat reveal" data-delay="2"><div class="stat__num"><span data-count="3.3" data-decimals="1">3.3</span>% → <span data-count="25.1" data-decimals="1">25.1</span>%</div><div class="stat__label"><b>Guest mode:</b> visitors who got to see the product</div></div>
-    </div>
-  </div>
-  <aside class="notes"><ul>
+    <li>Say it as: Claude + PostHog let me check my own results, and catch the ones that looked too good.</li>
+    <li>If asked whether people clicked more on Explore: no, click-through stayed about the same. The win is time spent, within signed-in users.</li>
     <li>Guest mode caveat if asked: signup rate dipped (7.9% → 5.5%), but 20.5% of browsing guests signed up.</li>
-    <li>The point is the rigour: comparing like with like, and only keeping numbers that hold up.</li>
   </ul></aside>
 </section>
 
@@ -190,7 +199,7 @@
 <section class="chapter" data-theme="light" id="collaboration">
   <div class="wrap">
     <div class="chapter-head">
-      <span class="eyebrow">06 · Impact on collaboration</span>
+      <span class="eyebrow">04 · Impact on collaboration</span>
       <h2 class="reveal">AI changed how the <em>team</em> worked, for better and worse</h2>
     </div>
     <div class="grid-2">
@@ -222,7 +231,7 @@
 <section class="chapter" data-theme="dark" id="reflection">
   <div class="wrap">
     <div class="chapter-head">
-      <span class="eyebrow">07 · Reflection</span>
+      <span class="eyebrow">05 · Reflection</span>
       <h2 class="reveal">What I'd do <em>next</em></h2>
       <p class="lead reveal" data-delay="1">The work got faster, and research and data stayed in it. This is what I&rsquo;d build on next.</p>
     </div>
@@ -252,6 +261,6 @@
 <div class="present-hud" aria-label="Presentation controls"><button data-prev aria-label="Previous">←</button><span data-hud-count>1 / 1</span><button data-next aria-label="Next">→</button><span style="margin-left:6px">N = notes · Esc</span></div>
 <div class="notes-panel" id="notesPanel" hidden aria-live="polite"></div>
 
-<script src="../assets/js/site.js?v=202612290047"></script>
+<script src="../assets/js/site.js?v=202701021941"></script>
 </body>
 </html>
